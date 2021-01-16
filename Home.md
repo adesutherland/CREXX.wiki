@@ -1,4 +1,4 @@
-# CREXX
+# cREXX
 
 _WIKI Documentation - 16 Jan 2021_
 
@@ -17,7 +17,7 @@ essence of REXX:
 
 > to make programming easier than before
 
-CREXX will be targeted to run on VM/370 (a nod to REXX's heritage)
+cREXX will be targeted to run on VM/370 (a nod to REXX's heritage)
 and it will also run on Linux, Windows, OSX, and z/Architecture.
 
 Please see our [project aims](Project-Aims).
@@ -28,14 +28,14 @@ This represents the latest thoughts, aims, architecture, designs and details; so
 
 Key Links:
 
-- [Wiki Home](https://github.com/adesutherland/CREXX/wiki "CREXX Wiki Home")
-- [Issues](https://github.com/adesutherland/CREXX/issues "CREXX Issues")
-- [Discussions](https://github.com/adesutherland/CREXX/discussions "CREXX Discussions")
-- [Project Kanban](https://github.com/adesutherland/CREXX/projects/1 "CREXX Kanban")
-- And of course the [Github Home](https://github.com/adesutherland/CREXX "CREXX Github Home")
+- [cREXX Architecture](cREXX-Architecture "cREXX Architecture")
+- [Issues](https://github.com/adesutherland/CREXX/issues "cREXX Issues")
+- [Discussions](https://github.com/adesutherland/CREXX/discussions "cREXX Discussions")
+- [Project Kanban](https://github.com/adesutherland/CREXX/projects/1 "cREXX Kanban")
+- And of course the [Github Home](https://github.com/adesutherland/CREXX "cREXX Github Home")
 
 ## Release Based Documentation
 
-This is the "As Built" documentation, specific to its release; the current [develop branch](https://adesutherland.github.io/CREXX/) version is availabke as a website. 
+This is the "As Built" documentation, specific to its release; the current [develop branch](https://adesutherland.github.io/CREXX/) version is available as a website. 
 
 The documentation is stored in the code repository/branch under the [/doc](https://github.com/adesutherland/CREXX/tree/develop/docs) directory as markdown files.
