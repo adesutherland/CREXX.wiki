@@ -4,9 +4,9 @@ _Describes an overall cREXX architecture and the major building blocks. It defin
 
 ## REXX Language Levels
 
-As described the [contextual model](Contextual), the cREXX project will be delivered in 4 [project phases](Contextual#project-phases).
+As described the [Contextual Model](Contextual), the cREXX project will be delivered in 4 [project phases](Contextual#project-phases). The project will deliver different flavours (levels) of REXX starting off with a core REXX subset (Level A) delivered in Phase A that will be extended in later phased  
 
-[create an anchor](#anchors-in-markdown)
+The following diagram shows 
 
 [[/images/rexx-levels.svg|REXX Level]]
 
