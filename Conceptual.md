@@ -5,4 +5,4 @@ _Describes an overall cREXX architecture and the major building blocks. It defin
 ## Technology Mapping
 _DRAFT_
 
-[[/images/technology-mapping.jpg|Technology Mapping]]
+[[/images/crexx-technology.svg|Technology Mapping]]

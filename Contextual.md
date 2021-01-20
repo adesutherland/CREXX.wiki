@@ -3,9 +3,14 @@ _Includes motivation, principles, constraints, and assumptions related to cREXX,
 
 ## Project Aims (Motivation)
 
-See [Project Aims](Project-Aims)
+See [Project Aims](Project-Aims.md) for a descriptions for the overall vision of
+the project.
+
+The project will 
 
 ## Principles
+
+1. 
 
 ## Constraints
 
