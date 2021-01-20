@@ -6,7 +6,7 @@ _Includes motivation, principles, constraints, and assumptions related to cREXX,
 See [Project Aims](Project-Aims.md) for a descriptions for the overall vision of
 the project.
 
-The project will 
+## Project Phases
 
 [[/images/project-phases.svg|Project Phases]]
 
