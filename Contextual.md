@@ -8,7 +8,17 @@ the project.
 
 ## Project Phases
 
+The following diagam details how cREXX is planned to be delivered in four phases.
+
 [[/images/project-phases.svg|Project Phases]]
+
+- Phase 0's goal is to prove the approach and the project - a jumping off point. This is where we are now
+
+- Phase 1 will produce a clean Classic REXX implementation
+
+- Phase 2 will produce a true REXX compiler
+
+- Phase 3 will modernise REXX and create REXX-language toolkit infrastructure that will self-host much of cREXX
 
 ## Principles
 
