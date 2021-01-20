@@ -8,15 +8,15 @@ _Describes an overall cREXX architecture and the major building blocks. It defin
 
 ## cREXX Components
 
-[[/images/rexx-components.svg|REXX Components]]
+[[/images/crexx-components.svg|cREXX Components]]
 
 ## cREXX Process Flow
 
-[[/images/rexx-flow.svg|REXX Flow]]
+[[/images/crexx-flow.svg|cREXX Flow]]
 
 ## cREXX Specifications
 
-[[/images/rexx-specifications.svg|REXX Specifications]]
+[[/images/crexx-specifications.svg|cREXX Specifications]]
 
 ## Technology Mapping
 
