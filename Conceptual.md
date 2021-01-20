@@ -30,9 +30,25 @@ Almost all of the cREXX components will eventually be implemented in REXX Level 
 
 ## cREXX Components
 
+The following diagram details the components that make up the cREXX.
+
 [[/images/crexx-components.svg|cREXX Components]]
 
+0. cREXX End2end Controller. Orchestrates and wraps the cREXX components. The command line tool itself.  
+1. REXX Parser. Parses REXX source to an interal representation
+2. REXX Validator. REXX Validation
+3. REXX Optimiser. REXX Optimisations
+4. REXX Assembler Generator. Generated REXX Assembler.
+5. REXX Assembler. Converts REXX Assembler to REXX Bytecode.
+6. REXX Bytecode Interpreter. The Bytecode Interpreter.
+7. REXX Runtime Library. Runtime
+8. REXX LLVM IR Generator. Converts REXX Assembler to LLVM IR
+
+Finally the LLVM Optimiser and Assembler. The LLLVM infrastructure, generates native binaries
+
 ## cREXX Process Flow
+
+The following diagram shows how the cREXX components work to process REXX.
 
 [[/images/crexx-flow.svg|cREXX Flow]]
 
