@@ -8,6 +8,8 @@ the project.
 
 The project will 
 
+[[/images/project-phases.svg|Project Phases]]
+
 ## Principles
 
 1. 
