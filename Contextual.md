@@ -22,7 +22,7 @@ The following diagam details how cREXX is planned to be delivered in four phases
 
 ## Principles
 
-1. 
+1. To allow for multiple implementations of components, the interfaces between components will be fully specified.  
 
 ## Constraints
 
