@@ -34,15 +34,15 @@ The following diagram details the components that make up the cREXX.
 
 [[/images/crexx-components.svg|cREXX Components]]
 
-0. **cREXX End2end Controller.** Orchestrates and wraps the cREXX components. The command line tool itself.  
-1. **REXX Parser.** Parses REXX source to an interal representation
-2. **REXX Validator.** REXX Validation
-3. **REXX Optimiser.** REXX Optimisations
-4. **REXX Assembler Generator.** Generated REXX Assembler.
-5. **REXX Assembler.** Converts REXX Assembler to REXX Bytecode.
-6. **REXX Bytecode Interpreter.** The Bytecode Interpreter.
-7. **REXX Runtime Library.** Runtime
-8. **REXX LLVM IR Generator.** Converts REXX Assembler to LLVM IR
+- **0. cREXX End2end Controller.** Orchestrates and wraps the cREXX components. The command line tool itself.  
+- **1. REXX Parser.** Parses REXX source to an interal representation
+- **2. REXX Validator.** REXX Validation
+- **3. REXX Optimiser.** REXX Optimisations
+- **4. REXX Assembler Generator.** Generated REXX Assembler.
+- **5. REXX Assembler.** Converts REXX Assembler to REXX Bytecode.
+- **6. REXX Bytecode Interpreter.** The Bytecode Interpreter.
+- **7. REXX Runtime Library.** Runtime
+- **8. REXX LLVM IR Generator.** Converts REXX Assembler to LLVM IR
 
 Finally the LLVM Optimiser and Assembler. The LLLVM infrastructure, generates native binaries
 
@@ -76,5 +76,9 @@ The following diagram details the required cREXX specifications.
 - **S7. REXX External Interfaces Specification.**
 
 ## Technology Mapping
+
+Because each component is decoupled, coordinated externally, and with defined interfaces they can be implemented separately and in different technologies. In time there could be alternative implementation for the same component, indeed the need to support different levels of REXX make this inevitable.
+
+The following diagram shows the technology of each component through the 4 project phases - the aim for the final Phase 3, is to have REXX implemented in REXX.
 
 [[/images/crexx-technology.svg|Technology Mapping]]
