@@ -52,6 +52,14 @@ The following diagram shows how the cREXX components work to process REXX.
 
 [[/images/crexx-flow.svg|cREXX Flow]]
 
+One of the project principles [principles](Contextual#principles) is that interfaces between the components be documented. The following are the data formats that support end-to-end processing.
+
+A. **REXX Source Code.** 
+B. **REXX Abstract Syntax Tree.** 
+C. **REXX Symbol Table.** 
+D. **REXX Assembler Code.** 
+E. **REXX Bytecode.** 
+
 ## cREXX Specifications
 
 [[/images/crexx-specifications.svg|cREXX Specifications]]
