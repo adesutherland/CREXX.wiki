@@ -34,7 +34,7 @@ The following diagram details the components that make up the cREXX.
 
 [[/images/crexx-components.svg|cREXX Components]]
 
-0. cREXX End2end Controller. Orchestrates and wraps the cREXX components. The command line tool itself.  
+**0. cREXX End2end Controller.** Orchestrates and wraps the cREXX components. The command line tool itself.  
 1. REXX Parser. Parses REXX source to an interal representation
 2. REXX Validator. REXX Validation
 3. REXX Optimiser. REXX Optimisations
