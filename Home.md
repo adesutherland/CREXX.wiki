@@ -36,6 +36,6 @@ Key Links:
 
 ## Release Based Documentation
 
-This is the "As Built" documentation, specific to its release; the current [develop branch](https://adesutherland.github.io/CREXX/) version is available as a website. 
+This is the "As Built" documentation, specific to its release; the current version is available as a [website](https://adesutherland.github.io/CREXX/). 
 
-The documentation is stored in the code repository/branch under the [/doc](https://github.com/adesutherland/CREXX/tree/develop/docs) directory as markdown files.
+The documentation is stored in the code repository branch under the [/doc](https://github.com/adesutherland/CREXX/tree/develop/docs) directory as markdown files.
