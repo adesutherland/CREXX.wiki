@@ -5,6 +5,6 @@ _Defines the next level of detail; it details implementation considerations for 
 
 ## REXX Grammar
 
-- [Structure](logical-rexx-structure.md) 
-- [Level A](logical-level-a-specification.md)
+- [Structure](logical-rexx-structure) 
+- [Level A](logical-level-a-specification)
 
