@@ -35,7 +35,7 @@ The following diagram details the components that make up the cREXX.
 [[/images/crexx-components.svg|cREXX Components]]
 
 - **0. cREXX End2end Controller.** Orchestrates and wraps the cREXX components. The command line tool itself.  
-- **1. [REXX Parser](#1.-rexx-parser).** Parses REXX source to an interal representation
+- **1. [REXX Parser](#REXX-Parser).** Parses REXX source to an interal representation
 - **2. REXX Validator.** REXX Validation
 - **3. REXX Optimiser.** REXX Optimisations
 - **4. REXX Assembler Generator.** Generated REXX Assembler.
@@ -104,6 +104,6 @@ ByteCode interpreter (or LLVM infrastructure). Specifically this means that
 
 ## Component Details
 
-### 1. REXX Parser
+### REXX Parser
 
 [[/images/parser-conceptual.svg|Parser]]
