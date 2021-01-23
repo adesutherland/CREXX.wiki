@@ -35,7 +35,7 @@ The following diagram details the components that make up the cREXX.
 [[/images/crexx-components.svg|cREXX Components]]
 
 - **0. cREXX End2end Controller.** Orchestrates and wraps the cREXX components. The command line tool itself.  
-- **1. REXX Parser.** Parses REXX source to an interal representation
+- **1. [REXX Parser](#1.-rexx-parser).** Parses REXX source to an interal representation
 - **2. REXX Validator.** REXX Validation
 - **3. REXX Optimiser.** REXX Optimisations
 - **4. REXX Assembler Generator.** Generated REXX Assembler.
@@ -82,3 +82,28 @@ Because each component is decoupled, coordinated externally, and with defined in
 The following diagram shows the technology of each component through the 4 project phases - the aim for the final Phase 3, is to have REXX implemented in REXX.
 
 [[/images/crexx-technology.svg|Technology Mapping]]
+
+## Component Reuse
+
+As described previously cREXX will support multiple levels of REXX and targeting multiple platforms.
+
+To achieve this aim efficiently the architecture is designed to maximise reuse of the same components. This is detailed in the following diagram.
+
+[[/images/crexx-reuse.svg|Component Reuse]]
+
+Even components that cannot not logically shared among REXX levels, 
+for example the Parser and Runtime Library, can be physically implemented to
+allow a single physical component to support multiple levels.
+
+Platform specific integration (e.g. to provide system IO) will be provided by the 
+ByteCode interpreter (or LLVM infrastructure). Specifically this means that
+- System Integration will be implemented via low level ByteCode instructions
+- Level A and B languages may have a very minimal Runtime library as features are 
+  built into the Bytecode instructions
+- The Runtime Library can therefore be implemented in REXX
+
+## Component Details
+
+### 1. REXX Parser
+
+[[/images/parser-conceptual.svg|Parser]]
