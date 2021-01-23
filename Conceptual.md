@@ -106,4 +106,30 @@ ByteCode interpreter (or LLVM infrastructure). Specifically this means that
 
 ### REXX Parser
 
+The target for Phase 3 is to have a PEG based parser (which conceptually can be 
+considered to be a recursive decent parser with infinite look 
+ahead). Conceptually (and a key assumption for the grammar specifications) 
+it is a PEG parser supporting left recursion. This will be implemented either by a Packrat 
+parer or using the new right to left PIKA Parser algorithm.
+
+This parsing capability will be provided in REXX Level L as an extention to 
+the PARSE command.
+
+For Phases 0-2 a 3 stage parsing strategy will be used as detailed in the 
+following diagram.
+
 [[/images/parser-conceptual.svg|Parser]]
+
+This 3 stage approach will deliver a performant solution that 
+will be poweeful enough to handle REXX complexities.
+
+It should be noted this will require the Lexer to be a state
+machine. This is considered an anti-pattern; we will therefore keep this to 
+the minimum needed. And it should be noted that the REXX ANSI standards 
+specification details a state machine lexer.
+
+The 3rd stage will allow error messages to be as useful as possible and
+compliant to specifications.
+
+This will be implemented using the RE2C lexer library and the 
+Lemon Parser generator.
