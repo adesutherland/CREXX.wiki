@@ -4,7 +4,7 @@ _Defines the next level of detail; it details implementation considerations for 
 
 ## GSpecification Format
 
-- The grammars are defined in a [PEG](logical-grammar-specification.md) format
+- The grammars are defined in a [PEG](logical-grammar-specification) format
 
 ## REXX Grammar
 
