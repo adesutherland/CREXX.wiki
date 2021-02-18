@@ -51,4 +51,4 @@ repetition of digit not followed by a general_letter or '.'.
 
 
 
-[link text](6-2-1-1-a).
+[link text](#6-2-1-1-a).
