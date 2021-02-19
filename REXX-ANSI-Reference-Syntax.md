@@ -1,4 +1,4 @@
-# REXX ANSI Reference
+# REXX ANSI Reference (Syntax)
 
 *This are extracted requirements from the ANSI specification used to cross 
 reference and validate compliance. Some bullets and paragraphs have been converted to numbered lists 
