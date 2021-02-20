@@ -40,16 +40,21 @@ For all cREXX Phases and REXX levels - parsing errors will be embedded into the
 AST tree, and it is expected that a AST Manipulation stage (even for phase 3)
 will be needed to ensure that error reporting is useful and standards compliant.
 
-## PEG Format
+## REXX PEG Format
 
-Based (taken) from the
+This extends [the PEG format](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to concisely support REXX constructs, and is inspired by the
 [PIKA Parser Reference implementation on Github](https://github.com/lukehutch/pikaparser).
 
-The rules are of the form `RuleName <- Clause;`. AST node labels may be
-specified in the form `RuleName <- ASTNodeLabel:Clause;`. The rule name may
-be followed by optional square brackets containing the precedence of the
-rule (as an integer), optionally followed by an associativity modifier
-(`,L` or `,R`).
+Currently this is only supported by "human interpretation". In time it is envisaged that this format be developed and used in a REXX Level L PARSE Instruction to allow language parsing and AST tree generation. 
+
+The rules are of the form `RuleName <- Clause;`. 
+
+AST node labels may be specified in the form `RuleName <- ASTNodeLabel:Clause;`. 
+
+Sub-Rules processed in the order specified by the parent rule to get rid of ambiguities 
+
+*Deprecated: The rule name may be followed by optional square brackets containing the precedence of the
+rule (as an integer), optionally followed by an associativity modifier (`,L` or `,R`).*
 
 Nonterminal clauses can be specified using the following notation:
 
@@ -58,7 +63,8 @@ Nonterminal clauses can be specified using the following notation:
 - `X / Y / Z` for ordered choice (`X` should match, or if it doesn't, `Y`
   should match, or if it doesn't' `Z` should match) , i.e. `First`
 - `X+` to indicate that `X` must match one or more times, i.e. `OneOrMore`
-- `X*` to indicate that `X` must match zero or more times, i.e. `ZeroOrMore`
+- `X*` to indicate that `X` must match zero or more times, i.e. `ZeroOrMore` - nongreedy
+- `X**` to indicate that `X` must match zero or more times, i.e. `ZeroOrMore` - greedy
 - `X?` to indicate that `X` may optionally match, i.e. `Optional`
 - `&X` to look ahead and require `X` to match without consuming characters, i.e. `FollowedBy`
 - `!X` to look ahead and require that there is no match (the logical negation of `&X`), i.e. `NotFollowedBy`
@@ -67,20 +73,40 @@ Terminal clauses can be specified using the following notation. Standard
 character escaping is supported, including for Unicode codepoints.
 
 - `'['` for individual characters
-- `"import"` for strings of characters
+- `"import"` for strings of characters (case sensitive)
+- `'import'` for strings of characters (case insensitive)
 - `[0-9]` for character ranges
 - `[+\-*/]` for character sets (note `-` is escaped)
 - `[^\n]` for negated character sets (note that this will slow down the parser,
   since a negated matching rule will spuriously match in many more places)
-  
-### Grammar description file example: `arithmetic.grammar`
+- `\` = Escape character 
+- `.` = wildcard (matches any single character)
 
-```
-Program <- Statement+;
-Statement <- var:[a-z]+ '=' E ';';
-E[4] <- '(' E ')';
-E[3] <- num:[0-9]+ / sym:[a-z]+;
-E[2] <- arith:(op:'-' E);
-E[1,L] <- arith:(E op:('*' / '/') E);
-E[0,L] <- arith:(E op:('+' / '-') E);
-```
+Logic can be used between clauses
+
+- `//` = logical or
+- `&&` = logical and
+- `^` = not
+
+Unordered Sets
+
+- `{a b c}` - Unordered set 1 of each member in any order
+- `{+ a b c}` - Unordered set 1 or more of each member in any order
+- `{* a b c}` - Unordered set 0 or more of each member in any order
+- `{n* a b c}` - Unordered set n or more of each member in any order
+  
+AST Generation
+- Each rule returns a set of ordered nodes (which can be empty)
+- `rule <- a:subrule b:subrule -> *` Any sub-rules AST nodes are are kept as a set of sibling nodes. Equivalent to:
+- `rule <- a:subrule b:subrule` No AST Node is created, any subrules AST nodes are are kept as a set of sibling nodes (for the use of parent rules)
+- `... -> TYPE` Creates an AST node of type TYPE made up of the complete rule selection, any subrules AST nodes are added as children. Equivalent to:
+- `rule <- a:subrule b:subrule -> (TYPE *)` AST Tree with node type TYPE as root and nodes as children == -> TYPE
+- `rule <- subrule subrule -> TYPE *` AST Tree with node type TYPE as root and any nodes as siblings following TYPE
+- `rule <- a:subrule b:subrule -> TYPE a b` AST Tree with node type TYPE as root and a and b nodes as siblings following TYPE
+- `rule <- a:subrule b:subrule -> a b` AST Tree with nodes a and b as siblings 
+- `... -> TYPE[parm]` As `-> TYPE` but with a parameter stored in the node
+- `rule <- a:subrule b:subrule c:subrule ... -> (a b c ...)` AST Tree with rule label a as root and b and c (etc.) nodes as children (b and can be null in which case they are '\\' added.
+- `rule <- a:subrule b:subrule* -> (a b)` AST Tree with rule label a as root and many children from subrule b
+- `rule <- a:subrule b:subrule -> (TYPE a b)` AST Tree with node type TYPE as root and a and b nodes as children
+- `rule <- a:subrule b:subrule c:subrule -> (TYPE (a b) c)` AST Tree with node type TYPE as root and a and c nodes as children b as a grandchild
+- `rule <- subrule -> TYPE / subrule -> TYPE`
