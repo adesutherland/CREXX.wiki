@@ -10,7 +10,7 @@ to aid referencing.*
 | <a name="6.2.1">6.2.1</a>         |    | **Lexical elements**
 | <a name="6.2.1.1">6.2.1.1</a>     |    | **Events** The fully capitalized identifiers in the BNF syntax (see section 6.2.2) represent events. An event is either supplied by the configuration or occurs as result of a look-ahead in left-to-right parsing. The following events are defined:
 | <a name="6.2.1.1.1">6.2.1.1.1</a> |    | - EOL occurs at the end of a line of the source. It is provided by Config_SourceChar, see section 5.4.1.
-| <a name="6.2.1.1.2">6.2.1.1.2</a> |    | - EOS occurs at the end of the source. It is provided by Config_SourceChar.
+| <a name="6.2.1.1.2">6.2.1.1.2</a> | [eos](Level-C-Grammar#eos) | - EOS occurs at the end of the source. It is provided by Config_SourceChar.
 | <a name="6.2.1.1.3">6.2.1.1.3</a> |    | - RADIX occurs when the character about to be scanned is 'X' or 'x' or 'B' or 'b' not followed by a general_letter, or a digit, or '.'.
 | <a name="6.2.1.1.4">6.2.1.1.4</a> |    | - CONTINUE occurs when the character about to be scanned is ',', and the characters after the ',' up to EOL represent a repetition of comment or blank, and the EOL is not immediately followed by an EOS.
 | <a name="6.2.1.1.5">6.2.1.1.5</a> |    | - EXPONENT_SIGN occurs when the character about to be scanned is '+' or '-', and the characters to the left of the sign, currently parsed as part of Const_symbol, represent a plain_number followed by 'E' or 'e', and the characters to the right of the sign represent a repetition of digit not followed by a general_letter or '.'.
