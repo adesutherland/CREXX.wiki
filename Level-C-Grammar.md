@@ -9,7 +9,7 @@
 ## File / Line Endings
 ### eos
     eos <- \eof;           # Platform specific detection of EOF (End of Stream in ANSI REXX)
-| Cross References | [ANSI](REXX-ANSI-Reference-Syntax#6.2.1.1.2) | Level 1 RE2C | 
+| Cross References | [ANSI](REXX-ANSI-Reference-Syntax#6.2.1.1.2) | [Phase 1](physical-phase-1-level-c#simple-tokens) | 
 | --- | --- | --- |
 
 ### eol
