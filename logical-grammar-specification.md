@@ -109,4 +109,4 @@ AST Generation
 - `rule <- a:subrule b:subrule* -> (a b)` AST Tree with rule label a as root and many children from subrule b
 - `rule <- a:subrule b:subrule -> (TYPE a b)` AST Tree with node type TYPE as root and a and b nodes as children
 - `rule <- a:subrule b:subrule c:subrule -> (TYPE (a b) c)` AST Tree with node type TYPE as root and a and c nodes as children b as a grandchild
-- `rule <- subrule -> TYPE / subrule -> TYPE`
+- `rule <- subrule -> TYPE1 / subrule -> TYPE1` Shows how different subrules may lead to a different AST node 
