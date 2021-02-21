@@ -16,12 +16,17 @@
 ## Logical
 - [Logical Home](Logical)
 - [Grammar Specification](Logical-Grammar-Specification)  
-- [AST Specification](Logical-AST-Specification)  
+- [AST Specification](Logical-AST-Specification)
+- [Classic REXX Standard](REXX-ANSI-Reference-Syntax)  
 - [Level C (Classic REXX) Grammar](Level-C-Grammar)
 
 ## Physical
 - [Physical Home](Physical)
 
-### Phase 0 & 1
-- [Level C (Classic REXX)](Physical-Phase-1-Level-C)
+### Phase 0 - POC Prototype
+- [Level "Proto-B"](Physical-Phase-0-Level-B)
+
+### Phase 1
+- [RE2C Lexer](https://re2c.org/)
 - [Lemon Parser](Lemon-Parser-Generator)
+- [Level C (Classic REXX)](Physical-Phase-1-Level-C)
