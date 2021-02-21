@@ -1,27 +1,27 @@
 # CREXX Architecture
 
-- [Project Home](Home.md)
-- [Architecture Home](cREXX-Architecture.md)
+- [Project Home](Home)
+- [Architecture Home](cREXX-Architecture)
 
 ## Contextual
-- [Contextual Home](Contextual.md)
+- [Contextual Home](Contextual)
 
 ## Conceptual
-- [Conceptual Home](Conceptual.md)
-- [REXX built with REXX](Use-of-REXX-to-build-CREXX.md)  
-- [REXX Structure](Conceptual-REXX-Structure.md)
-- [Candidate REXX extensions](REXX-extensions.md)
-- [REXX Level B](Conceptual-REXX-Level-B.md)
+- [Conceptual Home](Conceptual)
+- [REXX built with REXX](Use-of-REXX-to-build-CREXX)  
+- [REXX Structure](Conceptual-REXX-Structure)
+- [Candidate REXX extensions](REXX-extensions)
+- [REXX Level B](Conceptual-REXX-Level-B)
 
 ## Logical
-- [Logical Home](Logical.md)
-- [Grammar Specification](Logical-Grammar-Specification.md)  
-- [AST Specification](Logical-AST-Specification.md)  
-- [Level C (Classic REXX) Grammar](Level-C-Grammar.md)
+- [Logical Home](Logical)
+- [Grammar Specification](Logical-Grammar-Specification)  
+- [AST Specification](Logical-AST-Specification)  
+- [Level C (Classic REXX) Grammar](Level-C-Grammar)
 
 ## Physical
-- [Physical Home](Physical.md)
+- [Physical Home](Physical)
 
 ### Phase 0 & 1
-- [Level C (Classic REXX)](Physical-Phase-1-Level-C.md)
-- [Lemon Parser](Lemon-Parser-Generator.md)
+- [Level C (Classic REXX)](Physical-Phase-1-Level-C)
+- [Lemon Parser](Lemon-Parser-Generator)
