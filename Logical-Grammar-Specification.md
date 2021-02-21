@@ -68,6 +68,7 @@ Nonterminal clauses can be specified using the following notation:
 - `X?` to indicate that `X` may optionally match, i.e. `Optional`
 - `&X` to look ahead and require `X` to match without consuming characters, i.e. `FollowedBy`
 - `!X` to look ahead and require that there is no match (the logical negation of `&X`), i.e. `NotFollowedBy`
+- `&\|` to look ahead (without consuming characters) and require that there is no whitespace before the next token, i.e. `Abuttal`
 
 Terminal clauses can be specified using the following notation. Standard 
 character escaping is supported, including for Unicode codepoints.

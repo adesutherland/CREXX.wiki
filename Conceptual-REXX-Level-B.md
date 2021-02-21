@@ -54,7 +54,7 @@ The following elements are supported in Phase 0:
   - Excluding Objects / Containers / Stems
 - Expressions
     - Operators + - / *
-    - Concat ||
+    - Concat || Abuttal
     - Comparison EQ NE LT GT
 - Comments
 - Assignments
