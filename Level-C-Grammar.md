@@ -59,27 +59,27 @@
                  / ( digit var_symbol_char+)) -> CONST_SYMBOL;                       # Finally could be something like 12BLAH
 
 ### Operators
+    operator_char <- [+\-%/&=></*];
     Operator <- operator_char 
-	/ '/'  ws? '/'
-	/ '/'  ws? '/' 
-	/ '*'  ws? '*' 
-	/ '\\' ws? '='
-	/ '>'  ws? '<' 
-	/ '<'  ws? '>' 
-	/ '>'  ws? '='
-	/ '\\' ws? '<' 
-	/ '<'  ws? '=' 
-	/ '\\' ws? '>'
-	/ '='  ws? '=' 
-	/ '\\' ws? '=' ws? '='
-	/ '>'  ws? '>' 
-	/ '<'  ws? '<'
-	/ '>'  ws? '>' ws? '='
-	/ '\\' ws? '<' ws? '<'
-	/ '<'  ws? '<' ws? '='
-	/ '\\' ws? '>' ws? '>'
-	/ '&'  ws? '&'
-	
+	/ '/' '/'
+	/ '/' '/' 
+	/ '*' '*' 
+	/ '\\' '='
+	/ '>' '<' 
+	/ '<' '>' 
+	/ '>' '='
+	/ '\\' '<' 
+	/ '<' '=' 
+	/ '\\' '>'
+	/ '=' '=' 
+	/ '\\' '=' '='
+	/ '>' '>' 
+	/ '<' '<'
+	/ '>' '>' '='
+	/ '\\' '<' '<'
+	/ '<' '<' '='
+	/ '\\' '>' '>'
+	/ '&' '&';	
 	
 ### TODO - are these needed?
     hex_string <- (hex_digit [break_hex_digit_pair+] / [hex_digit hex_digit [break_hex_digit_pair+]]) / (Msg15.1 / Msg15.3)
@@ -90,13 +90,14 @@
     binary_digit <- '0' / '1' 
     break_binary_digit_quad <- ws binary_digit binary_digit binary_digit binary_digit
 
+
 ### Program
     program <- null_clause* instruction_list? ('END'->ERROR[10.1])? -> PROGRAM;
     end_of_clause <- ';' / eol;
-    null_clause <- _ end_of_clause _ ( label _ end_of_clause _ )* ;
-    ncl <- null_clause+ / ( _ ( (^end_of_clause && ^ws)+ ->ERROR[21.1] ) _ );
+    null_clause <- end_of_clause (label end_of_clause)* ;
+    ncl <- ( null_clause+ ) / ( .->ERROR[21.1] resync ); 
 
-### Resync after an error to the next clause - an addition to the specification
+*Resync after an error to the next clause - an addition to the specification*
     resync <- .* end_of_clause;
 
     instruction_list<- instruction+ -> INSTRUCTIONS;
@@ -105,18 +106,18 @@
 
     single_instruction <- assignment / keyword_instruction / command;
 
-    assignment <-  v:var_symbol _ '=' _ e:expression -> (ASSIGNMENT v e)
-             / t:NUMBER _ '=' resync -> (ERROR[31.1] t) 
-			 / &digit t:CONST_SYMBOL _ '=' resync -> (ERROR[Msg31.2] t)
-			 / &'.' t:CONST_SYMBOL _ '=' resync -> (ERROR[Msg31.3] t);
+    assignment <-  v:var_symbol '=' e:expression -> (ASSIGNMENT v e)
+             / t:NUMBER '=' resync -> (ERROR[31.1] t) 
+			 / &digit t:CONST_SYMBOL '=' resync -> (ERROR[Msg31.2] t)
+			 / &'.' t:CONST_SYMBOL '=' resync -> (ERROR[Msg31.3] t);
 
     keyword_instruction <- address / arg / call / drop / exit / interpret / iterate 
                      / leave / nop / numeric / options / parse / procedure / pull 
-					 / push / queue / return / say / signal / trace 
-					 / t:'THEN' resync -> (ERROR[8.1] t) 
-					 / t:'ELSE' resync -> (ERROR[8.2] t) 
-					 / t:'WHEN' resync -> (ERROR[9.1] t)
-					 / t:'OTHERWISE' resync -> (ERROR[9.2] t);
+		     / push / queue / return / say / signal / trace 
+		     / t:'THEN' resync -> (ERROR[8.1] t) 
+		     / t:'ELSE' resync -> (ERROR[8.2] t) 
+	    	     / t:'WHEN' resync -> (ERROR[9.1] t)
+		     / t:'OTHERWISE' resync -> (ERROR[9.2] t);
 
     command <- expression -> EXPRESSION;
 
@@ -124,40 +125,40 @@
 
 ### DO Group
 *TODO - When should Msg21.1 be raised?*
-    do <- do_specification _ (ncl / t:.+ resync -> (ERROR[27.1] t)) _ instruction_list? _ do_ending -> DO ;
+    do <- do_specification (ncl / t:.+ resync -> (ERROR[27.1] t)) instruction_list? do_ending -> DO ;
 
-    do_ending <-   'END' _ var_symbol? ncl 
+    do_ending <-   'END' var_symbol? ncl 
 			 / eos -> ERROR[14.1]
 			 / t:.+ resync -> (ERROR[35.1] t);
 
     do_specification <- 'DO' dorep 
 			      / 'DO' docond 
 			      / 'DO' dorep docond 
-			      / 'DO' _ 'FOREVER' docond      
-			      / 'DO' _ 'FOREVER' _ t:.+ resync -> (ERROR[25.16, "WHILE UNTIL"] t)
-				  / 'DO' _ 'FOREVER' -> FOREVER;
-				  / 'DO' ;
+			      / 'DO' 'FOREVER' docond      
+			      / 'DO' 'FOREVER' t:.+ resync -> (ERROR[25.16, "WHILE UNTIL"] t)
+			      / 'DO' 'FOREVER' -> FOREVER;
+			      / 'DO' ;
 
-    docond <-   _ 'WHILE' e:expression -> (WHILE e)
-              / _ 'UNTIL' e:expression -> (UNTIL e);
+    docond <-   'WHILE' e:expression -> (WHILE e)
+              / 'UNTIL' e:expression -> (UNTIL e);
 
-    dorep <- ( assignment {? dot dob dof} _ / expression ) -> REPEAT;
+    dorep <- ( assignment {? dot dob dof} / expression ) -> REPEAT;
 
-    dot <- _ 'TO' _ e:expression -> (TO e);
+    dot <- 'TO' e:expression -> (TO e);
 
-    dob <- _ 'BY' _ e:expression -> (BY e);
+    dob <- 'BY' e:expression -> (BY e);
 
-    dof <- _ 'FOR' _ e:expression -> (FOR e);
+    dof <- 'FOR' e:expression -> (FOR e);
 
 ### IF Group
     if <- 'IF' expression ncl? (then / ((. -> ERROR[18.1]) resync )) else? -> IF;
 
-    then <- 'THEN' ncl (instruction -> INSTRUCTIONS / eos -> ERROR{14.3] / 'END' -> ERROR[10.5] _ ) ;
+    then <- 'THEN' ncl (instruction -> INSTRUCTIONS / eos -> ERROR{14.3] / 'END' -> ERROR[10.5] ) ;
 
-    else <- 'ELSE' ncl (instruction -> INSTRUCTIONS / eos -> ERROR[14.4] / 'END' -> ERROR[10.6] _ ) ;
+    else <- 'ELSE' ncl (instruction -> INSTRUCTIONS / eos -> ERROR[14.4] / 'END' -> ERROR[10.6] ) ;
 
 ### SELECT Group
-    select <- 'SELECT' ncl select_body _ ('END' (var_symbol -> ERROR[10.4])? ncl -> SELECT
+    select <- 'SELECT' ncl select_body ('END' (var_symbol -> ERROR[10.4])? ncl -> SELECT
                                      / eos -> ERROR[14.2] 
                 		 / . -> ERROR[7.2] resync );
 
@@ -192,11 +193,9 @@
 
     adei <- error [input] / input [error]
 
-    resources <- 'STREAM' (VAR_SYMBOL / Msg53.1) / 'STEM' (VAR_SYMBOL / Msg53.2)
+    resources <- 'STREAM' (var_symbol / Msg53.1) / 'STEM' (var_symbol / Msg53.2)
 
-    vref <- '(' var_symbol (')' / Msg46.1)
-
-    var_symbol <- VAR_SYMBOL / Msg20.1
+    vref <- '(' (var_symbol / (.->ERROR[20.1]) ) ( ')' / . -> ERROR[46.1] resync)
 
 ### Arg
     arg <- 'ARG' [template_list]
@@ -219,6 +218,8 @@
     interpret <- 'INTERPRET' expression
 
     iterate <- 'ITERATE' [VAR_SYMBOL / Msg20.2 ]
+
+(var_symbol / (.->ERROR[20.1]) )
 
     leave <- 'LEAVE' [VAR_SYMBOL / Msg20.2 ]
 
@@ -318,29 +319,3 @@
     term <- symbol / STRING / function / '(' expr_alias (',' Msg37.1 / ')' / Msg36)
 
     function <- taken_constant '(' [expression_list] (')' / Msg3632
-
-
-### TODO - Are these needed?
-    '\\' <- '\'
-
-    operator_only <- [+\-%/&=><] / '\\'
-
-    operator_or_other <- [/*]
-
-    operator_char <- operator_only / operator_or_other
-
-    operator_char <- [+\-%/&=></*]
-
-    string_or_comment_char <- digit / '.' / special operator_only / general_letter / blank / other_character
-
-    tokenize <- between+ tokenbetween+ EOS Eos
-
-    tokenbetween <- token between+
-
-    token <- operand / Operator / Special
-
-    operand <- string_literal / Var_symbol / Const_symbol
-
-    between <- comment / blank_run Blank / EOL / Msg13.1
-
-    blank_run <- (blank / continuation)+
