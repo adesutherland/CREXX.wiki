@@ -213,17 +213,27 @@
 
     variable_list <- (vref / var_symbol)+
 
+### Exit
+
     exit <- 'EXIT' [expression]
+
+### Interpret
 
     interpret <- 'INTERPRET' expression
 
+### Iterate
+
     iterate <- 'ITERATE' [VAR_SYMBOL / Msg20.2 ]
 
-(var_symbol / (.->ERROR[20.1]) )
+### Leave
 
     leave <- 'LEAVE' [VAR_SYMBOL / Msg20.2 ]
 
+### Nop
+
     nop <- 'NOP'
+
+### Numric
 
     numeric <- 'NUMERIC' (numeric_digits / numeric_form / numeric_fuzz / Msg25.15)
 
@@ -233,7 +243,11 @@
 
     numeric_fuzz <- 'FUZZ' [expression]
 
+### Options
+
     options <- 'OPTIONS' expression
+
+### Parse
 
     parse <- 'PARSE'(parse_type / Msg25.12)[template_list] / 'PARSE' 'UPPER' (parse_type / Msg25.13) [template_list]
 
@@ -245,17 +259,31 @@
 
     parse_var <- 'VAR' var_symbol
 
+### Procedure
+
     procedure <- 'PROCEDURE' ['EXPOSE' variable_list / Msg25.17]
+
+### Pull
 
     pull <- 'PULL' [template_list]
 
+### Push
+ 
     push <- 'PUSH' [expression]
+
+### Queue
 
     queue <- 'QUEUE' [expression]
 
+### Return
+
     return <- 'RETURN' [expression]
 
+### Say
+
     say <- 'SAY' [expression]
+
+### Signal
 
     signal <- 'SIGNAL' (signal_spec / valueexp / taken_constant / Msg19.4)
 
@@ -263,7 +291,11 @@
 
     condition <- callable_condition / 'NOVALUE' / 'SYNTAX' / 'LOSTDIGITS'
 
+### Trace
+
     trace <- 'TRACE' [(taken_constant / Msg19.6) / valueexp]
+
+### Parse Templates
 
     template_list <- template / [template] ',' [template_list]
 
@@ -284,6 +316,8 @@
     relative_positional<- ('+' / '-') position
 
     symbol <- VAR_SYMBOL / CONST_SYMBOL / NUMBER
+
+### Expressions
 
     expression <- expr [(',' Msg37.1) / (')' Msg37.2 )]
 
