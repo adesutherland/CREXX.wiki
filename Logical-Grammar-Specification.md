@@ -108,8 +108,12 @@ Unordered Sets
 - `{+ a b c}` - Unordered set 1 or more of each member in any order
 - `{* a b c}` - Unordered set 0 or more of each member in any order
 - `{n* a b c}` - Unordered set n or more of each member in any order
+
+### Special Rules
+- `\eof` - Platform specific detection of EOF (or End of Stream)
+- `\eol` - Platform specific detection of EOL
   
-AST Generation
+### AST Generation
 - Each rule returns a set of ordered nodes (which can be empty)
 - `rule <- a:subrule b:subrule -> *` Any sub-rules AST nodes are are kept as a set of sibling nodes. Equivalent to:
 - `rule <- a:subrule b:subrule` No AST Node is created, any subrules AST nodes are are kept as a set of sibling nodes (for the use of parent rules)
