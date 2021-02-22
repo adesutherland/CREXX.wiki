@@ -52,9 +52,9 @@ An issue with the PEG Format is the treatment of non-program tokens (i.e. Whites
 
 Our format defines two master rules:
 
-- `/ws` - to indicate whitespace, these are discarded
+- `\ws` - to indicate whitespace, these are discarded
 
-- `/comment` - to indicate comment tokens. These tokens can be considered to have been created but hidden. For human interpretation not different to /ws but at a later date this difference could be used, as an example, for language transformation applications.
+- `\comment` - to indicate comment tokens. These tokens can be considered to have been created but hidden. For human interpretation not different to /ws but at a later date this difference could be used, as an example, for language transformation applications.
 
 In addition, the `&|` notation for (`Abuttal`) - see below - allows langages to detect when there was no whitespace (or comments) between two tokens.
 
