@@ -1,21 +1,27 @@
 # Level C Grammar Specification
 
+*Page Status: This page is work in progress, incomplete, inconsistent and full of errors ... read no further!*
+
 ## Notes 
 - CREXX Level C is Classic REXX!
 - See [the REXX Language Level](Conceptual#rexx-language-levels) descriptions
 - The [REXX PEG format](Logical-Grammar-Specification) is used to define the grammar (implementation independent)
 - This specification includes cross references to the REXX standard and to Phase 1 Implementation details 
 
-## File / Line Endings
+## Global Rules - File / Line Endings / Whitespace / Comments
 ### eos
-    eos <- \eof;           # Platform specific detection of EOF (End of Stream in ANSI REXX)
+    eos <- \eof;           # Platform specific detection of EOF (which is labelled End of Stream in ANSI REXX)
 | Cross References | [ANSI](REXX-ANSI-Reference-Syntax#6.2.1.1.2) | [Phase 1](physical-phase-1-level-c#simple-tokens) | 
 | --- | --- | --- |
 
 ### eol
-    eol <= '\r\n' / '\n';  # Platform specific detection of EOL
+    eol <= \eol; # e.g. '\r\n' / '\n';  # Platform specific detection of EOL
 
-# Characters
+### Whitespace
+
+### Comments
+
+## Characters
 digit <- [0-9];
 special <- [,:;)(]
 operator <- [+\-%/&=><*\\]
