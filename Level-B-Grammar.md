@@ -3,6 +3,7 @@
 *Page Status: This page is work in progress, incomplete, inconsistent and full of errors ... read no further!*
 
 ## Notes 
+- This document **only** covers Phase 0 (PoC Prototype) Scope
 - CREXX Level B is *NOT* Compatible with Classic REXX (Level A/C)
 - See [the REXX Language Level](Conceptual#rexx-language-levels) descriptions
 - The [REXX PEG format](Logical-Grammar-Specification) is used to define the grammar (implementation independent)
