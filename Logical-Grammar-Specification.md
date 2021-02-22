@@ -47,6 +47,19 @@ This extends [the PEG format](https://en.wikipedia.org/wiki/Parsing_expression_g
 
 Currently this is only supported by "human interpretation". In time it is envisaged that this format be developed and used in a REXX Level L PARSE Instruction to allow language parsing and AST tree generation. 
 
+### Whitespace and Comments
+An issue with the PEG Format is the treatment of non-program tokens (i.e. Whitespace and Comments): either they are assumed to have been stripped out (in which case the grammar cannot make use of this information; recalling that REXX uses abuttals as an operator), or they have to be referenced throughout the grammar rules (very messy and not supportive of the common approach of implementing with a separate lexing stage).
+
+Our format defines two master rules:
+
+- `/ws` - to indicate whitespace, these are discarded
+
+- `/comment` - to indicate comment tokens. These tokens can be considered to have been created but hidden. For human interpretation not different to /ws but at a later date this difference could be used, as an example, for language transformation applications.
+
+In addition, the `&|` notation for (`Abuttal`) - see below - allows langages to detect when there was no whitespace (or comments) between two tokens.
+
+### Rule Format
+
 The rules are of the form `RuleName <- Clause;`. 
 
 AST node labels may be specified in the form `RuleName <- ASTNodeLabel:Clause;`. 
