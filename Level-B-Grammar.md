@@ -1,4 +1,4 @@
-# Level B Grammar Specification
+# Level B Grammar Specification (Phase 0 PoC)
 
 *Page Status: This page is work in progress, incomplete, inconsistent and full of errors ... read no further!*
 
@@ -11,88 +11,45 @@
 ## Global Rules - File / Line Endings / Whitespace / Comments
 
 ### Whitespace & Comments
-    \comment <- '/*' .* \comment* .*  ('*/' / eos->ERROR[6.1]); # Get rid of comments
-    ws <- [ \t\v\f]+;                                           # Simple Whitespace Characters
-    continuation <- ',' ws* \eol ^\eof;                         # Continuation - trailing ','. Note: Comments already removed
-    \whitespace <- ws / continuation;                           # Whitespace includes continuation
+    \COMMENT <- '/*' .* \COMMENT* .*  ('*/' / eos->ERROR[6.1]); # Get rid of comments
+    WS <- [ \t\v\f]+;                                           # Simple Whitespace Characters
+    CONTINUATION <- ',' WS* \EOL ^\EOF;                         # Continuation - trailing ','. Note: Comments already removed
+    \WHITESPACE <- WS / CONTINUATION;                           # Whitespace includes continuation
 
-### eos
-    eos <- \eof; # Platform specific detection of EOF (which is labelled End of Stream in ANSI REXX)
+### EOS
+    EOS <- \EOF; # Platform specific detection of EOF (which is labelled End of Stream in ANSI REXX)
 | Cross References | [ANSI](REXX-ANSI-Reference-Syntax#6.2.1.1.2) | [Phase 1](physical-phase-1-level-c#simple-tokens) | 
 | --- | --- | --- |
 
-### eol
-    eol <= \eol; # e.g. '\r\n' / '\n';  # Platform specific detection of EOL
+### EOL
+    EOL <- \EOL; # e.g. '\r\n' / '\n';  # Platform specific detection of EOL
 
 ### Characters
-    digit <- [0-9];
-    special <- [,:;)(]
-    operator <- [+\-%/&=><*\\]
-    general_letter <- [_!?A-Za-z]
-    valid <- digit / special / operator / general_letter / ws / [.'"\[\]] ;
-    invalid <- ^valid -> ERROR[13.1];
-    char <- valid / invalid;
+    DIGIT <- [0-9];
+    LETTER <- [_!?A-Za-z];
+    VAR_CHAR <- LETTER / DIGIT;
 
 ### Strings
-    quotation_mark_string <- '"' char* '"' !'"'; 
-    apostrophe_string <- '\'' char* '\'' !'\'';
-    quoted_string_error  <- ['"] char* eol -> ERROR[6.3]; 
-    string <- quotation_mark_string / apostrophe_string / quoted_string_error;
-    hex_string <- string [xX] ^(general_letter / digit / [.]);
-    binary_string <- string [bB] ^(general_letter / digit / [.]);
-    string_literal <- hex_string / binary_string / string -> STRING;
-
-### Symbols and Labels
-    var_symbol <- general_letter var_symbol_char* -> VAR_SYMBOL;
-    var_symbol_char <- general_letter / digit / [.];
-    label <- general_letter var_symbol_char* ':' -> LABEL;
+    STRING <- ( '"'  ( (EOL -> ERROR[6.3]) / [^"] / '""'  )* '"' ) /
+              ( '\'' ( (EOL -> ERROR[6.3]) / [^'] / '\'\'')* '\''); 
 
 ### Number
-    number <- plain_number exponent?;
-    plain_number <- '.'? digit+ / digit+ '.' digit*;
-    exponent <- 'E' [+\-] digit+; # NOTE the '\' is escaping the '-'
+    NUMBER <- DIGIT+;
 
-    const_symbol <- (  ( plain_number 'E' [+\-] digit+ !(general_letter / [.]) )     # It could be an exponent number
-                 / plain_number                                                      # If not it could be a plain number
-                 / ('.' ( 'MN' &ws / 'RESULT' &ws / 'RC' &ws / 'RS' &ws / 'SIGL' &ws # Starts with a period and is one of the acceptable strings
-                 / var_symbol_char+ ->ERROR[50.1] ) )                                # Otherwise add an error token to the AST
-                 / ( digit var_symbol_char+)) -> CONST_SYMBOL;                       # Finally could be something like 12BLAH
+### Symbols
+    CONST_SYMBOL <- VAR_CHAR+ -> CONST_SYMBOL;
+    VAR_SYMBOL <- LETTER VAR_CHAR* -> VAR_SYMBOL;
+    LABEL <- LETTER VAR_CHAR* ':' -> LABEL;
+
+
 
 ### Operators
-    operator_char <- [+\-%/&=></*];
-    Operator <- operator_char 
-	/ '/' '/'
-	/ '/' '/' 
-	/ '*' '*' 
-	/ '\\' '='
-	/ '>' '<' 
-	/ '<' '>' 
-	/ '>' '='
-	/ '\\' '<' 
-	/ '<' '=' 
-	/ '\\' '>'
-	/ '=' '=' 
-	/ '\\' '=' '='
-	/ '>' '>' 
-	/ '<' '<'
-	/ '>' '>' '='
-	/ '\\' '<' '<'
-	/ '<' '<' '='
-	/ '\\' '>' '>'
-	/ '&' '&';	
-	
-### TODO - are these needed?
-    hex_string <- (hex_digit [break_hex_digit_pair+] / [hex_digit hex_digit [break_hex_digit_pair+]]) / (Msg15.1 / Msg15.3)
-    hex_digit <- digit / 'a' / 'A' / 'b' / 'B' / 'c' / 'C' / 'd' / 'D' / 'e' / 'E' / 'f' / 'F'
-    break_hex_digit_pair <- ws hex_digit hex_digit
-    binary_string <- (binary_digit [break_binary_digit_quad+] / binary_digit binary_digit [break_binary_digit_quad+] / binary_digit binary_digit         
-    binary_digit [break_binary_digit_quad+] / [binary_digit binary_digit binary_digit binary_digit [break_binary_digit_quad+]]) / (Msg15.2 / Msg15.4)
-    binary_digit <- '0' / '1' 
-    break_binary_digit_quad <- ws binary_digit binary_digit binary_digit binary_digit
+operator <- '+' / '/-' / '\/' / '*' / '\|\|' / '=' / '/=' / '>' / '<';
 
 
-### Program
-    program <- null_clause* instruction_list? ('END'->ERROR[10.1])? -> PROGRAM;
+
+### Program & Structure
+    program <- level_b_options instruction_list EOF -> PROGRAM;
     end_of_clause <- ';' / eol;
     null_clause <- end_of_clause (label end_of_clause)* ;
     ncl <- ( null_clause+ ) / ( .->ERROR[21.1] resync ); 
@@ -100,9 +57,9 @@
 *Resync after an error to the next clause - an addition to the specification*
     resync <- .* end_of_clause;
 
-    instruction_list<- instruction+ -> INSTRUCTIONS;
+    instruction_list <- instruction+ -> INSTRUCTIONS;
 
-    instruction <- group / (single_instruction ncl);
+    instruction <- (label end_of_clause)* ( group / ( single_instruction ncl) ) ;
 
     single_instruction <- assignment / keyword_instruction / command;
 
@@ -118,6 +75,7 @@
 		     / t:'ELSE' resync -> (ERROR[8.2] t) 
 	    	     / t:'WHEN' resync -> (ERROR[9.1] t)
 		     / t:'OTHERWISE' resync -> (ERROR[9.2] t);
+                     / t:'END' resync -> ERROR[10.1] t);
 
     command <- expression -> EXPRESSION;
 
