@@ -52,15 +52,19 @@ An issue with the PEG Format is the treatment of non-program tokens (i.e. Whites
 
 Our format defines two master rules:
 
-- `\whitespace` - to indicate whitespace, these are discarded
+- `\WHITESPACE` - to indicate whitespace, these are discarded
 
-- `\comment` - to indicate comment tokens. These tokens can be considered to have been created but hidden. For human interpretation not different to /ws but at a later date this difference could be used, as an example, for language transformation applications.
+- `\COMMENT` - to indicate comment tokens. These tokens can be considered to have been created but hidden. For human interpretation not different to /ws but at a later date this difference could be used, as an example, for language transformation applications.
 
-In addition, the `&|` notation for (`Abuttal`) - see below - allows langages to detect when there was no whitespace (or comments) between two tokens.
+In addition, the `&|` notation for (`Abuttal`) - see below - allows languages to detect when there was no whitespace (or comments) between two tokens.
+
+String (" or ') of characters and rule names that begin with a Capital letter are treated a tokens (see below) in this case white space and comments are NOT ignored. 
 
 ### Rule Format
 
 The rules are of the form `RuleName <- Clause;`. 
+
+If a rule name starts with a capital (recommendation: capitalise the whole rule name) then it is considered to be a TOKEN. This just means that whitespaces and comments are included in the matching / token rather than being supressed. 
 
 AST node labels may be specified in the form `RuleName <- ASTNodeLabel:Clause;`. 
 
