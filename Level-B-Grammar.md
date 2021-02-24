@@ -39,16 +39,17 @@
     CONST_SYMBOL <- VAR_CHAR+ -> CONST_SYMBOL;
     VAR_SYMBOL <- LETTER VAR_CHAR* -> VAR_SYMBOL;
     LABEL <- LETTER VAR_CHAR* ':' -> LABEL;
+    symbol <- VAR_SYMBOL / CONST_SYMBOL / NUMBER;
 
 ### Program & Structure
     program <- level_b_options instruction_list? EOS -> PROGRAM;
     end_of_clause <- ';' / EOL;
     ncl <- end_of_clause / ( .->ERROR[21.1] resync ); 
-    resync <- .* end_of_clause; # Resync after an error
+    resync <- .* &end_of_clause; # Resync after an error
 
     instruction_list <- labeled_instruction+ -> INSTRUCTIONS;
 
-    labeled_instruction <- label? ( group / ( single_instruction ncl ) / ncl );
+    labeled_instruction <- LABEL? ( group / ( single_instruction ncl ) / ncl );
 
     instruction <- group / ( single_instruction ncl );
 
@@ -93,87 +94,58 @@
     else <- 'ELSE' ncl* (instruction -> INSTRUCTIONS / eos -> ERROR[14.4] / 'END' -> ERROR[10.6] ) ;
 
 ### ADDRESS
-    address <- 'ADDRESS' 'COMMAND' expression ;
-
-    taken_constant <- symbol / STRING
+    address <- 'ADDRESS' taken_constant expression ;
+    taken_constant <- symbol;
 
 ### Arg
-    arg <- 'ARG' [template_list]
+    arg <- 'ARG' template_list?;
 
 ### Call
-    call <- 'CALL' (callon_spec/ (taken_constant/Msg19.2)[expression_list])
-
-    callon_spec <- 'ON' (callable_condition / Msg25.1) ['NAME' (taken_constant / Msg19.3)] / 'OFF' (callable_condition / Msg25.2)
-
-    callable_condition<- 'ERROR' / 'FAILURE' / 'HALT' / 'NOTREADY'
-
-    expression_list <- expr / [expr] ',' [expression_list]
+    call <- 'CALL' (taken_constant / ( (. -> ERROR[19.2]) resync) ) expression_list?
+    expression_list <- expr (',' expr)*;
 
 ### Iterate
-
-    iterate <- 'ITERATE' [VAR_SYMBOL / Msg20.2 ]
+    iterate <- 'ITERATE' ( VAR_SYMBOL / (. -> ERROR[20.2]) resync) )?;
 
 ### Leave
-
-    leave <- 'LEAVE' [VAR_SYMBOL / Msg20.2 ]
+    leave <- 'LEAVE' ( VAR_SYMBOL / (. -> ERROR[20.2]) resync) )?;
 
 ### Nop
-
-    nop <- 'NOP'
-
+    nop <- 'NOP';
 
 ### Parse
-
-    parse <- 'PARSE'(parse_type / Msg25.12)[template_list] / 'PARSE' 'UPPER' (parse_type / Msg25.13) [template_list]
-
-    parse_type <- parse_key / parse_value / parse_var
-
-    parse_key <- 'ARG' / 'PULL' / 'SOURCE' / 'LINEIN' / 'VERSION'
-
-    parse_value <- 'VALUE' [expression] ('WITH' / Msg38.3)
-
-    parse_var <- 'VAR' var_symbol
+    parse <- ('PARSE' (parse_type / (. -> ERROR[25.12]) resync)) template_list?) 
+           / ('PARSE' 'UPPER' (parse_type / (. -> ERROR[25.13]) resync)) template_list?);
+    parse_type <- parse_key;
+    parse_key <- 'ARG' / 'PULL';
 
 ### Procedure
-
-    procedure <- 'PROCEDURE' ['EXPOSE' variable_list / Msg25.17]
+    procedure <- 'PROCEDURE';
 
 ### Pull
-
-    pull <- 'PULL' [template_list]
+    pull <- 'PULL' template_list?;
 
 ### Return
-
-    return <- 'RETURN' [expression]
+    return <- 'RETURN' expression?;
 
 ### Say
-
-    say <- 'SAY' [expression]
+    say <- 'SAY' expression?;
 
 ### Parse Templates
-
-    template_list <- template / [template] ',' [template_list]
-
-    template <- (trigger / target / Msg38.1)+
-
-    target <- VAR_SYMBOL / '.'
-
-    trigger <- pattern / positional
-
-    pattern <- STRING / vrefp
-
-    vrefp <- '(' (VAR_SYMBOL / Msg19.7) (')' / Msg46.1)
-
-    positional <- absolute_positional / relative_positional absolute_positional<- NUMBER / '=' position
-
-    position <- NUMBER / vrefp / Msg38.2
-
-    relative_positional<- ('+' / '-') position
-
-    symbol <- VAR_SYMBOL / CONST_SYMBOL / NUMBER
+    template_list <- template (',' template)* ;
+    template <- (trigger / target / ((. -> ERROR[38.1]) resync);
+    target <- VAR_SYMBOL / '.';
+    trigger <- pattern / positional;
+    pattern <- STRING / vrefp;
+    vrefp <- '(' 
+                ( VAR_SYMBOL / ((. -> ERROR[19.7]) resync) ) 
+                ( ')' / ((. -> ERROR[46.1]) resync) );
+    positional <- absolute_positional / relative_positional; 
+    absolute_positional <- NUMBER / '=' position;
+    position <- NUMBER / vrefp / ((. -> ERROR[38.2]) resync);
+    relative_positional <- ('+' / '-') position;
 
 ### Expressions
-
     operator <- '+' / '/-' / '\/' / '*' / '\|\|' / '=' / '/=' / '>' / '<';
 
     expression <- expr [(',' Msg37.1) / (')' Msg37.2 )]
