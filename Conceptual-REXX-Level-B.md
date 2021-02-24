@@ -64,12 +64,13 @@ The following elements are supported in Phase 0:
   - DO TO ("for loop")
   - LEAVE
   - ITERATE
+  - NOP
 - Input / Output
   - PARSE PULL
   - SAY
   - ADDRESS COMMAND  
 - Functions
-  - CALL / PROCEDURE
+  - CALL / PROCEDURE / RETURN
   - PARSE ARG
   - Core Functions: CONFIG_SUBSTR CONFIG_LENGTH CONFIG_PULL  
   - REXX BiF: SUBSTR, WORD, WORDS, LENGTH
