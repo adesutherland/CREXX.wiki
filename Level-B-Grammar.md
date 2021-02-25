@@ -146,39 +146,37 @@
     relative_positional <- ('+' / '-') position;
 
 ### Expressions
-    operator <- '+' / '/-' / '\/' / '*' / '\|\|' / '=' / '/=' / '>' / '<';
+    expression <- expr ( (',' -> ERROR[37.1] resync) / (')' -> ERROR[37.2] resync) )? ;
 
-    expression <- expr [(',' Msg37.1) / (')' Msg37.2 )]
+    expr <- expr_alias;
 
-    expr <- expr_alias
+    expr_alias <- and_expression / expr_alias or_operator and_expression;
 
-    expr_alias <- and_expression / expr_alias or_operator and_expression
+    or_operator <- '/' / '&&';
 
-    or_operator <- '/' / '&&'
+    and_expression <- comparison / and_expression '&' comparison;
 
-    and_expression <- comparison / and_expression '&' comparison
+    comparison <- concatenation / comparison comparison_operator concatenation;
 
-    comparison <- concatenation / comparison comparison_operator concatenation
+    comparison_operator <- normal_compare / strict_compare;
 
-    comparison_operator<- normal_compare / strict_compare
+    normal_compare<- '=' / '\\=' / '<>' / '><' / '>' / '<' / '>=' / '<=' / '\\>' / '\\<';
 
-    normal_compare<- '=' / '\=' / '<>' / '><' / '>' / '<' / '>=' / '<=' / '\>' / '\<'
+    strict_compare<- '==' / '\\==' / '>>' / '<<' / '>>=' / '<<=' / '\\>>' / '\\<<';
 
-    strict_compare<- '==' / '\==' / '>>' / '<<' / '>>=' / '<<=' / '\>>' / '\<<'
+    concatenation <- addition / concatenation addition / concatenation &| addition / concatenation '||' addition;
+    addition <- multiplication / addition additive_operator multiplication;
 
-    concatenation <- addition / concatenation (' ' / '//') addition
-    addition <- multiplication / addition additive_operator multiplication
+    additive_operator<- '+' / '\-';
 
-    additive_operator<- '+' / '-'
+    multiplication <- power_expression / multiplication multiplicative_operator power_expression;
 
-    multiplication <- power_expression / multiplication multiplicative_operator power_expression
+    multiplicative_operator<- '*' / '/' / '//' / '%';
 
-    multiplicative_operator<- '*' / '/' / '//' / '%'
+    power_expression <- prefix_expression / power_expression '**' prefix_expression;
 
-    power_expression <- prefix_expression / power_expression '**' prefix_expression
+    prefix_expression <- ('+' / '-' / '\') prefix_expression / term / ((. -> ERROR[35.1]) resync);
 
-    prefix_expression <- ('+' / '-' / '\') prefix_expression / term / Msg35.1
+    term <- symbol / STRING / function / '(' expr_alias (',' -> ERROR[37.1] resync / ')' / ((. -> ERROR[36]) resync) );
 
-    term <- symbol / STRING / function / '(' expr_alias (',' Msg37.1 / ')' / Msg36)
-
-    function <- taken_constant '(' [expression_list] (')' / Msg3632
+    function <- taken_constant '(' expression_list? (')' / ((. -> ERROR[36]) resync);
