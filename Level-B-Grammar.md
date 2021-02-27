@@ -42,9 +42,9 @@
     symbol <- VAR_SYMBOL / CONST_SYMBOL / NUMBER;
 
 ### Program & Structure
-    program <- level_b_options instruction_list? EOS -> PROGRAM;
+    program <- level_b_options instruction_list? EOS -> PROGRAM_FILE;
     end_of_clause <- ';' / EOL;
-    ncl <- end_of_clause / ( .->ERROR[21.1] resync ); 
+    ncl <- end_of_clause / ( e:.->(ERROR["21.1"] e) resync ); 
     resync <- .* &end_of_clause; # Resync after an error
 
     instruction_list <- labeled_instruction+ -> INSTRUCTIONS;
@@ -70,7 +70,12 @@
 
     command <- expression -> COMMAND;
 
-    group <- do / if ; 
+    group <- do / if ;
+
+### Language Options (Level B)
+    level_b_options <- 'REXXLEVEL' level:CONST_SYMBOL end_of_clause
+                       'REXXOPTION' options:CONST_SYMBOL* end_of_clause
+                        -> (REXX level options);
 
 ### DO Group
     do <- do_specification (ncl / t:. resync -> (ERROR[27.1] t)) instruction_list? do_ending -> DO ;
@@ -146,37 +151,51 @@
     relative_positional <- ('+' / '-') position;
 
 ### Expressions
-    expression <- expr ( (',' -> ERROR[37.1] resync) / (')' -> ERROR[37.2] resync) )? ;
+    expression <- expr  
+               ( (',' -> ERROR[37.1] resync) / (')' -> ERROR[37.2] resync) )? ;
 
-    expr <- expr_alias;
+    expr <- and_expression / 
+            ( (a:expr op:or_operator b:and_expression)->(op a b) );
+    or_operator <- ('|' / '&&') -> OP_OR ;
 
-    expr_alias <- and_expression / expr_alias or_operator and_expression;
+    and_expression <- comparison / 
+            ( (a:and_expression op:and_operator b:comparison)->(op a b) );
+    and_operator <- ('&') -> OP_AND ;
 
-    or_operator <- '/' / '&&';
-
-    and_expression <- comparison / and_expression '&' comparison;
-
-    comparison <- concatenation / comparison comparison_operator concatenation;
-
-    comparison_operator <- normal_compare / strict_compare;
-
+    comparison <- concatenation / 
+            ( (a: comparison op:comparison_operator b:concatenation)->(op a b) );
+    comparison_operator <- (normal_compare / strict_compare) -> OP_COMPARE;
     normal_compare<- '=' / '\\=' / '<>' / '><' / '>' / '<' / '>=' / '<=' / '\\>' / '\\<';
-
     strict_compare<- '==' / '\\==' / '>>' / '<<' / '>>=' / '<<=' / '\\>>' / '\\<<';
 
-    concatenation <- addition / concatenation addition / concatenation &| addition / concatenation '||' addition;
-    addition <- multiplication / addition additive_operator multiplication;
+    concatenation <- addition 
+                    / ( (a:concatenation &| b:addition)->(OP_CONCAT a b) ) 
+                    / ( (a:concatenation b:addition)->(OP_SCONCAT a b) )  
+                    / ( (a:concatenation op:concat_operator b:addition)->(op a b) );
+    concat_operator <- '||' -> OP_CONCAT ;
 
-    additive_operator<- '+' / '\-';
+    addition <- multiplication 
+                    / ( (a:addition op:additive_operator b:multiplication)->(op a b) );
+    additive_operator <- ('+' / '\-')->OP_ADD;
 
-    multiplication <- power_expression / multiplication multiplicative_operator power_expression;
+    multiplication <- power_expression 
+                    / (a:multiplication op:multiplicative_operator b:power_expression)->(op a b) );
+    multiplicative_operator <- ('*' / '/' / '//' / '%')->OP_MULT;
 
-    multiplicative_operator<- '*' / '/' / '//' / '%';
+    power_expression <- prefix_expression 
+                    / ( (a:power_expression op:power_operator b:prefix_expression)->(op a b) );
+    power_operator <- '**' -> OP_POWER ;
 
-    power_expression <- prefix_expression / power_expression '**' prefix_expression;
+    prefix_expression <- ( (op:prefix_operator a:prefix_expression)->(op a) ) 
+               / term 
+               / ( ( e:.->(ERROR["35.1"] e) ) resync);
+    prefix_operator <- ('+' / '-' / '\') -> OP_PREFIX ;
 
-    prefix_expression <- ('+' / '-' / '\') prefix_expression / term / ((. -> ERROR[35.1]) resync);
+    term <- symbol 
+          / STRING 
+          / function 
+          / '(' expr ( (e:',' -> (ERROR["37.1"] e) ) resync) / ')' 
+          / ( ( e:. -> (ERROR["36"] e) ) resync) );
 
-    term <- symbol / STRING / function / '(' expr_alias (',' -> ERROR[37.1] resync / ')' / ((. -> ERROR[36]) resync) );
-
-    function <- taken_constant '(' expression_list? (')' / ((. -> ERROR[36]) resync);
+    function <- (f:taken_constant '(' p:expression_list? (')') -> (FUNCTION[f] p)
+              / ((e:. -> (ERROR["36"] e)) resync);

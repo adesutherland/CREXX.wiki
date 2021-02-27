@@ -1,4 +1,6 @@
-# CREXX Physical Architecture - Phase 1 (Bootstrap) Level C (Classic REXX) 
+# CREXX Physical Architecture - Phase 0 (Bootstrap) Level B 
+
+# REXX Level B
 
 ## Stage 1 - Lexer (C / RE2C)
 
