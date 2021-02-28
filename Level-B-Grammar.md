@@ -1,6 +1,7 @@
 # Level B Grammar Specification (Phase 0 PoC)
 
-*Page Status: This page is work in progress, incomplete, inconsistent and full of errors ... read no further!*
+*Page Status: This page is ready for review for Phase 0 (PoC). It may have errors
+and be changed based on feedback and implementation experience*
 
 ## Notes 
 - This document **only** covers Phase 0 (PoC Prototype) Scope
@@ -30,10 +31,11 @@
     VAR_CHAR <- LETTER / DIGIT;
 
 ### Strings
-    STRING <- ( '"'  ( (EOL -> ERROR[6.3]) / [^"] / '""'  )* '"' ) /
-              ( '\'' ( (EOL -> ERROR[6.3]) / [^'] / '\'\'')* '\''); 
+    STRING <- ( ( '"'  ( (EOL -> ERROR[6.3]) / [^"] / '""'  )* '"' ) /
+                ( '\'' ( (EOL -> ERROR[6.3]) / [^'] / '\'\'')* '\'') )
+           -> STRING; 
 ### Number
-    NUMBER <- DIGIT+;
+    NUMBER <- DIGIT+ -> NUMBER;
 
 ### Symbols
     CONST_SYMBOL <- VAR_CHAR+ -> CONST_SYMBOL;
@@ -47,7 +49,8 @@
     ncl <- end_of_clause / ( e:.->(ERROR["21.1"] e) resync ); 
     resync <- .* &end_of_clause; # Resync after an error
 
-    instruction_list <- labeled_instruction+ -> INSTRUCTIONS;
+    instruction_list <- i:(procedure / labeled_instruction)+ 
+                     -> (INSTRUCTIONS i?);
 
     labeled_instruction <- LABEL? ( group / ( single_instruction ncl ) / ncl );
 
@@ -55,100 +58,127 @@
 
     single_instruction <- assignment / keyword_instruction / command;
 
-    assignment <-  v:var_symbol '=' e:expression -> (ASSIGNMENT v e)
+    procedure <- LABEL 'PROCEDURE' ncl 
+                 ( !(EOS / procedure) i:labeled_instruction )*
+              -> (PROCEDURE LABEL (INSTRUCTIONS i));
+
+    assignment <-  v:var_symbol '=' e:expression -> (ASSIGN v e)
                  / t:NUMBER '=' resync -> (ERROR[31.1] t) 
 	         / &digit t:CONST_SYMBOL '=' resync -> (ERROR[Msg31.2] t)
 		 / &'.' t:CONST_SYMBOL '=' resync -> (ERROR[Msg31.3] t);
 
     keyword_instruction <- address / arg / call / iterate 
-                     / leave / nop / parse / procedure / pull / return / say  
+             / leave / nop / parse / pull / return / say  
 		     / t:'THEN' resync -> (ERROR[8.1] t) 
 		     / t:'ELSE' resync -> (ERROR[8.2] t) 
-	    	     / t:'WHEN' resync -> (ERROR[9.1] t)
+	    	 / t:'WHEN' resync -> (ERROR[9.1] t)
 		     / t:'OTHERWISE' resync -> (ERROR[9.2] t);
-                     / t:'END' resync -> ERROR[10.1] t);
+             / t:'END' resync -> ERROR[10.1] t);
 
-    command <- expression -> COMMAND;
+    command <- c:expression -> (ADDRESS c);
 
-    group <- do / if ;
+    group <- simple_do / do / if ;
 
 ### Language Options (Level B)
     level_b_options <- 'REXXLEVEL' level:CONST_SYMBOL end_of_clause
                        'REXXOPTION' options:CONST_SYMBOL* end_of_clause
                         -> (REXX level options);
 
+### Simple DO Group
+    do <- 'DO' (ncl / t:. resync -> (ERROR[27.1] t)) i:instruction_list? simple_do_ending 
+       -> i;
+
+    simple_do_ending <- 'END' ncl 
+		 / EOS -> ERROR[14.1]
+		 / t:. resync -> (ERROR[35.1] t);
+
 ### DO Group
-    do <- do_specification (ncl / t:. resync -> (ERROR[27.1] t)) instruction_list? do_ending -> DO ;
+    do <- 'DO' r:dorep (ncl / t:. resync -> (ERROR[27.1] t)) i:instruction_list? do_ending 
+       -> (DO r i);
 
     do_ending <- 'END' VAR_SYMBOL? ncl 
 		 / EOS -> ERROR[14.1]
 		 / t:. resync -> (ERROR[35.1] t);
 
-    do_specification <- 'DO' dorep 
-	              / 'DO' ;
-    dorep <- ( assignment {? dot dob dof} ) -> REPEAT;
+    dorep <- ( a:assignment {? t:dot b:dob f:dof} ) 
+          -> (REPEAT a t? b? f?);
     dot <- 'TO' e:expression -> (TO e);
     dob <- 'BY' e:expression -> (BY e);
     dof <- 'FOR' e:expression -> (FOR e);
 
 ### IF Group
-    if <- 'IF' expression ncl* (then / ((. -> ERROR[18.1]) resync )) else? -> IF;
+    if <- 'IF' e:expression ncl* (t:then / ((. -> ERROR[18.1]) resync )) f:else? 
+    -> (IF e t f?);
 
-    then <- 'THEN' ncl* (instruction -> INSTRUCTIONS / eos -> ERROR{14.3] / 'END' -> ERROR[10.5] ) ;
+    then <- 'THEN' ncl* (i:instruction -> (INSTRUCTIONS i) / eos -> ERROR{14.3] / 'END' -> ERROR[10.5] ) ;
 
-    else <- 'ELSE' ncl* (instruction -> INSTRUCTIONS / eos -> ERROR[14.4] / 'END' -> ERROR[10.6] ) ;
+    else <- 'ELSE' ncl* (i:instruction -> (INSTRUCTIONS i) / eos -> ERROR[14.4] / 'END' -> ERROR[10.6] ) ;
 
 ### ADDRESS
-    address <- 'ADDRESS' taken_constant expression ;
+    address <- 'ADDRESS' e:taken_constant c:expression? -> (ADDRESS ENVIRONMENT[e] c);
     taken_constant <- symbol;
 
 ### Arg
-    arg <- 'ARG' template_list?;
+    arg <- 'ARG' t:template_list?
+        -> (PARSE (OPTIONS UPPER?) ARG t?)
 
 ### Call
-    call <- 'CALL' (taken_constant / ( (. -> ERROR[19.2]) resync) ) expression_list?
+    call <- 'CALL' (f:taken_constant / ( (. -> ERROR[19.2]) resync) ) e:expression_list?
+         -> (CALL CONST_SYMBOL[f] e);
     expression_list <- expr (',' expr)*;
 
 ### Iterate
-    iterate <- 'ITERATE' ( VAR_SYMBOL / (. -> ERROR[20.2]) resync) )?;
+    iterate <- 'ITERATE' ( v:VAR_SYMBOL / (. -> ERROR[20.2]) resync) )?
+            -> (ITERATE v?)
 
 ### Leave
-    leave <- 'LEAVE' ( VAR_SYMBOL / (. -> ERROR[20.2]) resync) )?;
+    leave <- 'LEAVE' ( v:VAR_SYMBOL / (. -> ERROR[20.2]) resync) )?
+          -> (LEAVE v?);
 
 ### Nop
     nop <- 'NOP';
 
 ### Parse
-    parse <- ('PARSE' (parse_type / (. -> ERROR[25.12]) resync)) template_list?) 
-           / ('PARSE' 'UPPER' (parse_type / (. -> ERROR[25.13]) resync)) template_list?);
-    parse_type <- parse_key;
-    parse_key <- 'ARG' / 'PULL';
+    parse <- ('PARSE' (in:parse_type / (. -> ERROR[25.12]) resync)) out:template_list?)
+             -> (PARSE OPTIONS in out)
 
-### Procedure
-    procedure <- 'PROCEDURE';
+           / ('PARSE' 'op:UPPER' (in:parse_type / (. -> ERROR[25.13]) resync)) out:template_list?)
+             -> (PARSE (OPTIONS op) in out);
+
+    parse_type <- parse_key;
+    parse_key <- 'ARG'->ARG / 'PULL'->PULL;
+
 
 ### Pull
-    pull <- 'PULL' template_list?;
+    pull <- 'PULL' t:template_list?
+         -> (PARSE (OPTIONS UPPER?) PULL t?);
 
 ### Return
-    return <- 'RETURN' expression?;
+    return <- 'RETURN' e:expression?
+           -> (RETURN e?);
 
 ### Say
-    say <- 'SAY' expression?;
+    say <- 'SAY' e:expression?
+        -> (SAY e?);
 
 ### Parse Templates
-    template_list <- template (',' template)* ;
-    template <- (trigger / target / ((. -> ERROR[38.1]) resync);
-    target <- VAR_SYMBOL / '.';
+    template_list <- t:template (',' t:template)* 
+                  -> (TEMPLATES t+);
+    template <- (trigger / target / ((. -> ERROR[38.1]) resync)+;
+    target <- (VAR_SYMBOL / '.') 
+           -> TARGET;
     trigger <- pattern / positional;
-    pattern <- STRING / vrefp;
+    pattern <- STRING / vrefp 
+            -> PATTERN;
     vrefp <- '(' 
                 ( VAR_SYMBOL / ((. -> ERROR[19.7]) resync) ) 
                 ( ')' / ((. -> ERROR[46.1]) resync) );
     positional <- absolute_positional / relative_positional; 
-    absolute_positional <- NUMBER / '=' position;
+    absolute_positional <- (NUMBER / '=' position)
+                        -> ABS_POS;
     position <- NUMBER / vrefp / ((. -> ERROR[38.2]) resync);
-    relative_positional <- ('+' / '-') position;
+    relative_positional <- s:('+' / '-') position
+                        -> (REL_POS SIGN[s] position);
 
 ### Expressions
     expression <- expr  

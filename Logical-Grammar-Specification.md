@@ -1,5 +1,8 @@
 # Grammar Specification 
 
+*Page Status: This page is ready for review for Phase 0 (PoC). It may have errors
+and be changed based on feedback and implementation experience*
+
 ## ANSI Standard
 
 The current REXX ANSI specification describes the grammar in terms of

@@ -1,6 +1,7 @@
 # Conceptual REXX Level B
 
-*Page Status: This page is ready for review for Phase 0 (PoC)*
+*Page Status: This page is ready for review for Phase 0 (PoC). It may have errors 
+and be changed based on feedback and implementation experience*
 
 This level is equivalent to REXX Level A except that the syntax has been updated without 
 attempting backward compatibility.

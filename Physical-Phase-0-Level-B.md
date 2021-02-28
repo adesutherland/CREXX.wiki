@@ -1,4 +1,6 @@
-# CREXX Physical Architecture - Phase 0 (Bootstrap) Level B 
+# CREXX Physical Architecture - Phase 0 (Bootstrap) Level B
+
+*Page Status: This page is work in progress, incomplete, inconsistent and full of errors ... read no further!*
 
 # REXX Level B
 
