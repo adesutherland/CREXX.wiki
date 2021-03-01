@@ -11,6 +11,24 @@ and be changed based on feedback and implementation experience*
 
 ## Global Rules - File / Line Endings / Whitespace / Comments
 
+### Keywords
+    keywords <- 'ADDRESS' / 'ARG' / 'BY' / 'CALL' / 'DO' / 'ELSE' / 'END' /
+                'FOR' / 'IF' / 'ITERATE' / 'LEAVE' / 'NOP' / 'OTHERWISE' /
+                'PARSE' / 'PULL' / 'PROCEDURE' / 'RETURN' / 'REXXLEVEL' /
+                'REXXOPTION' / 'SAY' / 'THEN' / 'TO' / 'WHEN' / 'UPPER' 
+                'MOD' / 'IDIV';
+
+### Symbols
+- misc symbols: ',' / ')' / '('
+- logic operator: '|' / '&&' / '&'
+- normal compare: '=' / '\\=' / '<>' / '><' / '>' / '<' / '>=' / '<=' / '\\>' / '\\<'
+- strict compare: '==' / '\\==' / '>>' / '<<' / '>>=' / '<<=' / '\\>>' / '\\<<'
+- concat operator: '||'
+- additive operator:  '+' / '\-'
+- multiplicative operator: '*' / '/' / '//' / '%'
+- power operator: '**'
+- prefix operator: '+' / '-' / '\'
+
 ### Whitespace & Comments
     \COMMENT <- '/*' .* \COMMENT* .*  ('*/' / eos->ERROR[6.1]); # Get rid of comments
     WS <- [ \t\v\f]+;                                           # Simple Whitespace Characters
@@ -19,8 +37,6 @@ and be changed based on feedback and implementation experience*
 
 ### EOS
     EOS <- \EOF; # Platform specific detection of EOF (which is labelled End of Stream in ANSI REXX)
-| Cross References | [ANSI](REXX-ANSI-Reference-Syntax#6.2.1.1.2) | [Phase 1](physical-phase-1-level-c#simple-tokens) | 
-| --- | --- | --- |
 
 ### EOL
     EOL <- \EOL; # e.g. '\r\n' / '\n';  # Platform specific detection of EOL
@@ -38,12 +54,12 @@ and be changed based on feedback and implementation experience*
     NUMBER <- DIGIT+ -> NUMBER;
 
 ### Symbols
-    CONST_SYMBOL <- VAR_CHAR+ -> CONST_SYMBOL;
-    VAR_SYMBOL <- LETTER VAR_CHAR* -> VAR_SYMBOL;
-    LABEL <- LETTER VAR_CHAR* ':' -> LABEL;
+    CONST_SYMBOL <- !keyword VAR_CHAR+ -> CONST_SYMBOL;
+    VAR_SYMBOL <- !keyword LETTER VAR_CHAR* -> VAR_SYMBOL;
+    LABEL <- (!keyword LETTER VAR_CHAR*) ':' -> LABEL;
     symbol <- VAR_SYMBOL / CONST_SYMBOL / NUMBER;
 
-### Program & Structure
+## Program & Structure
     program <- level_b_options instruction_list? EOS -> PROGRAM_FILE;
     end_of_clause <- ';' / EOL;
     ncl <- end_of_clause / ( e:.->(ERROR["21.1"] e) resync ); 
@@ -79,10 +95,12 @@ and be changed based on feedback and implementation experience*
 
     group <- simple_do / do / if ;
 
-### Language Options (Level B)
+## Language Options (Level B)
     level_b_options <- 'REXXLEVEL' level:CONST_SYMBOL end_of_clause
                        'REXXOPTION' options:CONST_SYMBOL* end_of_clause
                         -> (REXX level options);
+
+## Groups
 
 ### Simple DO Group
     do <- 'DO' (ncl / t:. resync -> (ERROR[27.1] t)) i:instruction_list? simple_do_ending 
@@ -113,6 +131,8 @@ and be changed based on feedback and implementation experience*
     then <- 'THEN' ncl* (i:instruction -> (INSTRUCTIONS i) / eos -> ERROR{14.3] / 'END' -> ERROR[10.5] ) ;
 
     else <- 'ELSE' ncl* (i:instruction -> (INSTRUCTIONS i) / eos -> ERROR[14.4] / 'END' -> ERROR[10.6] ) ;
+
+## Instructions
 
 ### ADDRESS
     address <- 'ADDRESS' e:taken_constant c:expression? -> (ADDRESS ENVIRONMENT[e] c);
@@ -180,7 +200,7 @@ and be changed based on feedback and implementation experience*
     relative_positional <- s:('+' / '-') position
                         -> (REL_POS SIGN[s] position);
 
-### Expressions
+## Expressions
     expression <- expr  
                ( (',' -> ERROR[37.1] resync) / (')' -> ERROR[37.2] resync) )? ;
 

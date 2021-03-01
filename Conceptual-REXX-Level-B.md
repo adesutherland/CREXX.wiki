@@ -1,5 +1,4 @@
 # Conceptual REXX Level B
-
 *Page Status: This page is ready for review for Phase 0 (PoC). It may have errors 
 and be changed based on feedback and implementation experience*
 
@@ -19,6 +18,10 @@ The key differences with Level A (and therefore Classic REXX) are:
 - Typed language
 - Object support
 - Tighter syntax rules designed to highlight potential REXX bugs quickly
+- Other Changes
+
+Where REXX Level C (Classic REXX) is built on Level A (i.e. with the complete
+classic runtime library), REXX Level G (TypeREXX) is built on Level B.  
 
 ## Language Level
 By default the language processor assumes Level C (Classic REXX) syntax. 
@@ -46,8 +49,87 @@ therefore need to be included before other commands in the program.
 `REXXOPTION` is not available for REXX Level A and related levels (including 
 Level C - Classic REXX).
 
-## Phase 0 (PoC Prototype) Scope
+## Keywords
+Keywords (instructions and operators) cannot be used for variables or constant
+names.
 
+## Typed Variables
+This approach has been proposed to be be as simple and REXX-like as possible 
+but introduce type safety which allows more bugs to be highlighted before
+runtime.
+
+## Declaration
+Variables will be implicitly declared to be of a certain type on their first
+assignment. E.g
+
+- Integer `Variable = 0;`
+- Float `Variable = 0.0;`
+- String `Variable = ""`
+
+Once a variable has been assigned a type, then the type cannot be changed.
+
+### Type promotion/safety
+REXX will automatically convert / promote variable types between Integer, Float
+and String - **this may cause a compile time or run time error (signal)**.
+
+### Constants
+Constants are symbols that are unassigned REXX variables, these are readonly and
+have a value equal to their name.
+
+If a symbol is used as a constant it cannot be subsequently used as a variable:
+
+    SAY CONSTANT_SYM; /* Prints "CONSTANT_SYM" */
+    CONSTANT_SYM = 1; /* "CONSTANT_SYM is a constant" error */ 
+
+## Objects
+This proposal is a simple but powerful object scheme which aligns to classic 
+REXX's philosophy.
+
+- Object access syntax extends Classic REXX's stem concept
+  - This includes class methods that can accept arbitrary compound values (i.e. 
+    in `stem.xxx`, the `xxx`)
+- Objects are created by a class factory function
+- Classes and Objects can implement one or more interface specifications
+- There is no class hierarchy
+- Abstract classes are supported but they need the missing methods added on 
+  creation. The aim is to have a simple syntax to support "anonymous" classes 
+  and "injection" patterns. 
+- Classic STEMs will be implemented by a REXX class, this will use:
+- A foundation/native STEM-like array object will be used as the base mechanism 
+  for storing collections 
+ 
+### Object Access Syntax
+
+### Defining Classes
+
+### Defining Interfaces
+
+### Creating Objects
+
+### Abstract Classes
+
+### Arrays
+
+### The Classic STEM object
+
+### Other Standards Classes
+
+
+## Tighter Syntax Rules
+*Syntax Changes to be confirmed once the tge Phase 0 PoC implementation has been 
+reviewed.*
+
+## Other Changes
+*Changes to be confirmed once the tge Phase 0 PoC implementation has been
+reviewed.*
+
+Known changes to date:
+
+- % (Int Div) and // (Remainder) deprecated with alternative operators (mod and idiv) 
+  added as replacements. Note that REXX and C like languages have divergent 
+  meaning for %.
+
+## Phase 0 (PoC Prototype) Scope
 The following elements are supported in Phase 0:
 
 - REXXLEVEL
