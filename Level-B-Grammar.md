@@ -57,7 +57,8 @@ and be changed based on feedback and implementation experience*
     CONST_SYMBOL <- !keyword VAR_CHAR+ -> CONST_SYMBOL;
     VAR_SYMBOL <- !keyword LETTER VAR_CHAR* -> VAR_SYMBOL;
     LABEL <- (!keyword LETTER VAR_CHAR*) ':' -> LABEL;
-    symbol <- VAR_SYMBOL / CONST_SYMBOL / NUMBER;
+    value <- VAR_SYMBOL / CONST_SYMBOL / NUMBER / STRING;
+    taken_constant <- (VAR_SYMBOL / CONST_SYMBOL);
 
 ## Program & Structure
     program <- level_b_options instruction_list? EOS -> PROGRAM_FILE;
@@ -68,7 +69,7 @@ and be changed based on feedback and implementation experience*
     instruction_list <- i:(procedure / labeled_instruction)+ 
                      -> (INSTRUCTIONS i?);
 
-    labeled_instruction <- LABEL? ( group / ( single_instruction ncl ) / ncl );
+    labeled_instruction <- LABEL? / group / ( single_instruction ncl ) / ncl;
 
     instruction <- group / ( single_instruction ncl );
 
@@ -136,7 +137,6 @@ and be changed based on feedback and implementation experience*
 
 ### ADDRESS
     address <- 'ADDRESS' e:taken_constant c:expression? -> (ADDRESS ENVIRONMENT[e] c);
-    taken_constant <- symbol;
 
 ### Arg
     arg <- 'ARG' t:template_list?
@@ -241,8 +241,7 @@ and be changed based on feedback and implementation experience*
                / ( ( e:.->(ERROR["35.1"] e) ) resync);
     prefix_operator <- ('+' / '-' / '\') -> OP_PREFIX ;
 
-    term <- symbol 
-          / STRING 
+    term <- value
           / function 
           / '(' expr ( (e:',' -> (ERROR["37.1"] e) ) resync) / ')' 
           / ( ( e:. -> (ERROR["36"] e) ) resync) );

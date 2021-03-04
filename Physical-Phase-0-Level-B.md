@@ -88,26 +88,27 @@ tokens for this implementation.
 - OP_DIV('/')
 - OP_MODULO('mod' / '//')
 - OP_IDIV('idiv' / '%')
-- power operator: '**'
-- prefix operator: '+' / '-' / '\'
+- OP_POWER('**')
+- OP_NOT('\')
 
 #### Whitespace & Comments
 These are NOT sent to the Stage 2 Parser.
-- COMMENT
-- CONTINUATION
-- WHITESPACE
+- SY_COMMENT
+- SY_CONTINUATION
+- SY_WHITESPACE
 
 #### Other Symbols
-- EOS (End of Stream/File)
-- EOC (End of Clause ';' or EOL)  
-- STRING 
-- NUMBER (Integer only in Phase 0)
-- CONST_SYMBOL
-- VAR_SYMBOL
-- LABEL
-- COMMA
-- CLOSE_BRACKET
-- OPEN_BRACKET
+- SY_EOS (End of Stream/File)
+- SY_EOC (End of Clause ';' or EOL)  
+- SY_STRING 
+- SY_NUMBER (Integer only in Phase 0)
+- SY_CONST_SYMBOL
+- SY_VAR_SYMBOL
+- SY_LABEL
+- SY_COMMA
+- SY_STOP(.)  
+- SY_CLOSE_BRACKET
+- SY_OPEN_BRACKET
 
 ## Stage 2 - Parser (C / Lemon)
 - This stage used the Lemon generated parser to parse the token stream into an 
@@ -117,6 +118,9 @@ These are NOT sent to the Stage 2 Parser.
 
 ## Stage 3 - AST Fixup (C)
 Key Responsibilities of this stage are:
+- Validate Procedures are in the right place and reorg AST
+- Error message fixes:
+  - 31.2 -> 31.3
 - Constant Table Build
 - Symbol Table Build and Validation
 - Expression Type Safety

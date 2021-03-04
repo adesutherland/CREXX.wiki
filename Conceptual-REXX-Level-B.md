@@ -66,7 +66,29 @@ assignment. E.g
 - Float `Variable = 0.0;`
 - String `Variable = ""`
 
+We will also allow 
+- Integer `Variable = .INT` where INT is the integer built in type (value 0).
+- Class `Instance = .ACLASS` Class with via the default factory
+- Class `Instance = .ACLASS()` Class with via the default factory
+- Class `Instance = .ACLASS(ARG1,ARG2)` via a factory function with 2 arguments 
+  
 Once a variable has been assigned a type, then the type cannot be changed.
+
+## Function Arguments
+Arguments will be treated as per OOREXX USE STRICT (i.e. passing objects)
+
+By example:
+
+`ARG a1 = 0, a2 = .Int, a3? = .ACLASS, a3 = .ACLASS(), ... = .STRING`
+
+- Arg 1 is an optional int (and 0 if not specified in the call)
+- Arg 2 is a mandatory int
+- Arg 3 is a mandatory ACLASS
+- Arg 4 ia a optional ACLASS (value from the default factory if not specified in the call)
+- ... means there are additional string arguments
+
+PARSE ARG is more like Classic REXX (converts to strings), and using ARG() and "..." 
+allows a user to be bypass argument number checking  
 
 ### Type promotion/safety
 REXX will automatically convert / promote variable types between Integer, Float
@@ -100,20 +122,157 @@ REXX's philosophy.
  
 ### Object Access Syntax
 
+Stem like syntax 
+
+`ACLASS.ATTRIBUTE`
+
+or 
+
+`ACLASS.METHOD()`
+
 ### Defining Classes
+
+    ACLASS: CLASS EXPOSE APUBLIC_MEMBER APUBLIC_VIRTUAL_MEMBER APUBLIC_METHOD
+
+        ACLASS: FACTORY /* Default Factory */
+            RETURN INSTANCE
+
+        SPECIAL: FACTORY /* Special Factory - usage: Instance = .ACLASS.SPECIAL */
+            RETURN INSTANCE
+
+        AMEMBER = 0; /* Integer member */
+        APUBLIC_MEMBER = 0.0; /* PUBLIC MEMBER */
+
+        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+            ARG ...
+            RETURN ret
+
+        APRIVATE_METHOD: METHOD = 0 /* Returns an int */
+            ARG ...
+            RETURN ret
+
+        APUBLIC_VIRTUAL_MEMBER: GETMETHOD = .STRING
+            ...
+            RETURN val
+
+        APUBLIC_VIRTUAL_MEMBER: SETMETHOD
+            ARG val = .STRING
+            ...
+            RETURN
+
+        *: METHOD /* Called / matches any method call e.g. Instance.blahblah()
+        *: GETMETHOD
+        *: SETMETHOD
+     
+    END`
+
+This makes a default Interface called `ACLASS`
 
 ### Defining Interfaces
 
-### Creating Objects
+    ABEHAVOUR: INTERFACE EXPOSE APUBLIC_MEMBER APUBLIC_METHOD
+
+        APUBLIC_MEMBER = .FLOAT; 
+
+        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+            ARG ...
+    END`
+
+### Using an Interface
+
+    ACLASS: CLASS EXPOSE .ABEHAVOUR
+      ...
+    END
+
+Also for Anonymous Classes
+
+    Instance = .ABEHAVOUR WITH
+        APUBLIC_MEMBER = 3.5;
+
+        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+            ...
+            RETURN result
+    END
+
+And (most useful) with Args
+
+    ARG Arg1 = .ABEHAVOUR
+
+Note a Class can support multiple interfaces as long as there is no "overlap"
 
 ### Abstract Classes
 
+Created by a class with a method declared (directly or via a Interface) but with no body
+
+    AACLASS: CLASS EXPOSE APUBLIC_METHOD
+
+        AACLASS: FACTORY /* Default Factory */
+            RETURN INSTANCE
+
+        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+    END
+
+When Instantiated the missing methods need adding
+
+    Instance = .AACLASS WITH
+        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+            ...
+            RETURN result
+        END
+
+The use case is injection - e.g. logic for a UI Widget
+
+    MyForm.ADD_WIDGET(.BUTTON WITH 
+              Colour = "RED"
+              Label = "Alarm"
+              ONPRESS: METHOD
+                  /* Do stuff when the red button is presed */
+                  Call Panic
+                  RETURN
+              END
+          )
+
 ### Arrays
+
+These look like STEMS but actually are a 1 based array with .0 as the array size.
+
+Designed to be simple and fast and cover many use cases.
+
+    ARRAY.0 = 2
+    ARRAY.1 = "Value"
+    ARRAY.2 = "Last Value"
+
+Declared by
+
+    arrayInstance. = "";             /* Array of Strings */
+    arrayInstance. = .STRING;        /* Array of Strings */
+
+Usage
+   
+    array.0 = 10 /* [re]sizes */
+    array.100 = "Hey 100>10!"; /* Will grow the array automatically if need be */
+    say array.101; /* ERROR - reading out of bounds will case a SIGNAL */
+    array.1.0 = 3  /* Automatically adds dimentions */
 
 ### The Classic STEM object
 
+Implemented in REXX, of course, as a class.
+
+Declaring
+
+    stem_instance = .STEM(.STRING, .STRING)
+
+or
+    stem_instance = .STEM("",""); 
+
+Then usage is "Classic"
+
+    stem_instance.PING = PONG
+
+
 ### Other Standards Classes
 
+*TBC!*
 
 ## Tighter Syntax Rules
 *Syntax Changes to be confirmed once the tge Phase 0 PoC implementation has been 
