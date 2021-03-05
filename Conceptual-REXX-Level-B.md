@@ -307,6 +307,7 @@ Declaring
     stem_instance = .STEM; /* By default stems store Strings */
 
 or
+
     stem_instance = .STEM(.Int); /* Stem storing Integers */
     stem_instance = .STEM("Default Value"); /* Stem storing Strings with a default value */
 
