@@ -26,28 +26,36 @@ classic runtime library), REXX Level G (TypeREXX) is built on Level B.
 ## Language Level
 By default the language processor assumes Level C (Classic REXX) syntax. 
 
-- This default behaviour may be overridden by the "level" command line option `-level xyz`, or by build or other site wide configuration (to be defined).
+- This default behaviour may be overridden by the "level" command line option `-level xyz`,
+or by build options or other site wide configuration (to be defined).
 
 Level B Programs must start with the command
 
-    REXXLEVEL B
+    OPTIONS REXXLEVELB
 
-This must be the first command (i.e. non-whitespace and non-comment text in the file). 
+This must be the first command (i.e. non-whitespace and non-comment text in the file) and
+have no other options. There can only be one `OPTIONS REXXLEVELB` command in the program file.
+
+`OPTIONS REXXLEVELA` etc. will be available for REXX Level A and related levels (including 
+Level C - Classic REXX), although it is not recommended that `OPTIONS REXXLEVELC` is used 
+for Classic REXX programs unless there are specific use cases because other REXX processors 
+will not understand `OPTIONS REXXLEVELC` and it is the default anyway.
+
+In Level 0 & 1, REXXLEVEL and Module options (see next) will be processed by the tokeniser, 
+hence the constrained syntax.
 
 ## Module Management
-Language sub-options can be loaded using the command
+The cREXX processor's other REXX language sub-options can be loaded using the command
 
-    REXXOPTION option1 option2 ...
+    OPTIONS option1 option2 ...
 
-This must be directly after the `REXXLEVEL` command (except comments / whitespace). 
-There can only be one `REXXOPTION` command in the program file.
+This must be directly after the `OPTIONS REXXLEVELB` command (except comments / whitespace). 
 
 It is envisaged that the REXX options will either be built in to the language 
 processor or be supplied by external files. These will effect program parsing and 
 therefore need to be included before other commands in the program.
 
-`REXXOPTION` is not available for REXX Level A and related levels (including 
-Level C - Classic REXX).
+*Note: Currently no sub-options have been defined*
 
 ## Keywords
 Keywords (instructions and operators) cannot be used for variables or constant
@@ -62,9 +70,17 @@ runtime.
 Variables will be implicitly declared to be of a certain type on their first
 assignment. E.g
 
-- Integer `Variable = 0;`
-- Float `Variable = 0.0;`
-- String `Variable = ""`
+- Integer 
+
+    Variable = 0;
+
+- Float 
+
+    Variable = 0.0;
+
+- String 
+
+    Variable = ""
 
 We will also allow 
 - Integer `Variable = .INT` where INT is the integer built in type (value 0).
@@ -164,19 +180,19 @@ or
         *: GETMETHOD
         *: SETMETHOD
      
-    END`
+    END
 
 This makes a default Interface called `ACLASS`
 
 ### Defining Interfaces
 
-    ABEHAVOUR: INTERFACE EXPOSE APUBLIC_MEMBER APUBLIC_METHOD
+    ABEHAVOUR: INTERFACE /* Note: EXPOSE not needed as all members are exposed in an interface */
 
         APUBLIC_MEMBER = .FLOAT; 
 
         APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
             ARG ...
-    END`
+    END
 
 ### Using an Interface
 
@@ -194,11 +210,11 @@ Also for Anonymous Classes
             RETURN result
     END
 
-And (most useful) with Args
+And (most useful) with Args so a function can get an object with a known specification but not caring about the implementation.
 
     ARG Arg1 = .ABEHAVOUR
 
-Note a Class can support multiple interfaces as long as there is no "overlap"
+Note a Class can support multiple interfaces as long as there is no "overlap", no exposed methods or attributes duplicated.
 
 ### Abstract Classes
 
@@ -209,28 +225,51 @@ Created by a class with a method declared (directly or via a Interface) but with
         AACLASS: FACTORY /* Default Factory */
             RETURN INSTANCE
 
-        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float - abstract, no body */
     END
 
 When Instantiated the missing methods need adding
 
     Instance = .AACLASS WITH
         APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
-            ...
+            ... /* Here is the missing functionality */
             RETURN result
         END
 
-The use case is injection - e.g. logic for a UI Widget
+Why? The use case is injection - e.g. logic for a UI Widget
 
     MyForm.ADD_WIDGET(.BUTTON WITH 
               Colour = "RED"
               Label = "Alarm"
               ONPRESS: METHOD
-                  /* Do stuff when the red button is presed */
+                  /* Panic when the red button is pressed! */
                   Call Panic
                   RETURN
               END
           )
+
+### Classes as Classes - *Advanced Shit!*
+The .CLASS class represents the class (rather than an object / instance and is expected to be 
+only used in specialist use cases. For example, passing class instances to a function or for
+introspection.
+
+    class = .CLASS(.MYCLASS); /* class is a variable of type CLASS and has a value of .MYCLASS */
+    class = .CLASS(aninstance); /* class is a variable of type CLASS and has a value of the class of the aninstance */
+
+    num_of_methods = class.method.0 /* Introspection will look like this - details TBC */
+
+    CALL SPECIAL_FUNCTION class /* We can pass class as an argument
+    EXIT
+
+    SPECIAL_FUNCTION: PROCEDURE
+       ARG c = .CLASS        /* Any class at all */
+       ARG c = .ANINTERFACE  /* or perhaps, any class implementing ANINTERFACE */         
+
+       /* Lets make an instance of this class */
+       Instance = C.FACTORY;
+       Instance2 = C.FACTORY("SPECIALFACTORY", arg1, arg2); /* Gets complex when you want to use a specific factory ... */
+       /* Note using a string for the method name - otherwise we would have to have a METHOD object and that is losing 
+          sight of the need to try and keep it simple ... */
 
 ### Arrays
 
@@ -246,33 +285,39 @@ Declared by
 
     arrayInstance. = "";             /* Array of Strings */
     arrayInstance. = .STRING;        /* Array of Strings */
+    arrayInstance. = 0;              /* Array of Integers */
 
 Usage
    
     array.0 = 10 /* [re]sizes */
     array.100 = "Hey 100>10!"; /* Will grow the array automatically if need be */
     say array.101; /* ERROR - reading out of bounds will case a SIGNAL */
-    array.1.0 = 3  /* Automatically adds dimentions */
+
+    array.1.0 = 3  /* Automatically adds dimensions - so dimension 2 has 3 elements (1.1), (1.2) and (1.3) */
 
 ### The Classic STEM object
 
 Implemented in REXX, of course, as a class.
 
+*Note: With the correct algorithm this should be performant, however if we have performance issues we will
+implement this class natively - either way it will look like a REXX class for users*
+
 Declaring
 
-    stem_instance = .STEM(.STRING, .STRING)
+    stem_instance = .STEM; /* By default stems store Strings */
 
 or
-    stem_instance = .STEM("",""); 
+    stem_instance = .STEM(.Int); /* Stem storing Integers */
+    stem_instance = .STEM("Default Value"); /* Stem storing Strings with a default value */
 
 Then usage is "Classic"
 
-    stem_instance.PING = PONG
+    stem_instance.INDEX = VALUE
 
 
 ### Other Standards Classes
 
-*TBC!*
+*TBC*
 
 ## Tighter Syntax Rules
 *Syntax Changes to be confirmed once the tge Phase 0 PoC implementation has been 
