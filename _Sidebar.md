@@ -17,6 +17,7 @@
 - [Logical Home](Logical)
 - [Grammar Specification](Logical-Grammar-Specification)  
 - [AST Specification](Logical-AST-Specification)
+- [REXX Assembler Specification](REXX-Assembler)  
 - [Classic REXX Standard](REXX-ANSI-Reference-Syntax)  
 - [Level B Grammar](Level-B-Grammar)
 - [Level C (Classic REXX) Grammar](Level-C-Grammar)
