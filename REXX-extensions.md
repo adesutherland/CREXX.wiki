@@ -21,3 +21,5 @@ This document describes the candidates for extensions to the existing REXX Stand
 - word(string,index,delimiter) - adding the delimiter - e.g. to parse CSV files; default would be " "
 
 - an OPTION statement, e.g. to specify decimal or binary arithmetic
+
+- a LOOP statement following ooRexx and NetRexx practice
