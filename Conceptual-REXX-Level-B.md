@@ -31,17 +31,17 @@ or by build options or other site wide configuration (to be defined).
 
 Level B Programs must start with the command
 
-    OPTIONS REXXLEVELB
+    OPTIONS LEVELB
 
 This must be the first command (i.e. non-whitespace and non-comment text in the file) and
-have no other options. There can only be one `OPTIONS REXXLEVELB` command in the program file.
+have no other options. There can only be one `OPTIONS LEVELB` command in the program file.
 
-`OPTIONS REXXLEVELA` etc. will be available for REXX Level A and related levels (including 
-Level C - Classic REXX), although it is not recommended that `OPTIONS REXXLEVELC` is used 
+`OPTIONS LEVELA` etc. will be available for REXX Level A and related levels (including 
+Level C - Classic REXX), although it is not recommended that `OPTIONS LEVELC` is used 
 for Classic REXX programs unless there are specific use cases because other REXX processors 
-will not understand `OPTIONS REXXLEVELC` and it is the default anyway.
+will not understand `OPTIONS LEVELC` and it is the default anyway.
 
-In Level 0 & 1, REXXLEVEL and Module options (see next) will be processed by the tokeniser, 
+In Level 0 & 1, LEVEL and Module options (see next) will be processed by the tokeniser, 
 hence the constrained syntax.
 
 ## Module Management
@@ -49,7 +49,7 @@ The cREXX processor's other REXX language sub-options can be loaded using the co
 
     OPTIONS option1 option2 ...
 
-This must be directly after the `OPTIONS REXXLEVELB` command (except comments / whitespace). 
+This must be directly after the `OPTIONS LEVELB` command (except comments / whitespace). 
 
 It is envisaged that the REXX options will either be built in to the language 
 processor or be supplied by external files. These will effect program parsing and 
@@ -91,17 +91,17 @@ We will also allow
 Once a variable has been assigned a type, then the type cannot be changed.
 
 ## Function Arguments
-Arguments will be treated as per OOREXX USE STRICT (i.e. passing objects)
+Arguments can be pass by reference or pass by value
 
 By example:
 
-`ARG a1 = 0, a2 = .Int, a3? = .ACLASS, a3 = .ACLASS(), ... = .STRING`
+`ARG a1 = 0, a2 = .Int, a3 .ACLASS, a3 = .ACLASS(), ... = .STRING`
 
 - Arg 1 is an optional int (and 0 if not specified in the call)
-- Arg 2 is a mandatory int
-- Arg 3 is a mandatory ACLASS
-- Arg 4 ia a optional ACLASS (value from the default factory if not specified in the call)
-- ... means there are additional string arguments
+- Arg 2 is a mandatory int (pass by value)
+- Arg 3 is a mandatory ACLASS pass by reference (no "=")
+- Arg 4 is a optional ACLASS pass by value, value from the default factory if not specified in the call
+- "... =" means there are additional string pass by value arguments. Without the '=' they would be pass by reference
 
 PARSE ARG is more like Classic REXX (converts to strings), and using ARG() and "..." 
 allows a user to be bypass argument number checking  
@@ -111,7 +111,7 @@ REXX will automatically convert / promote variable types between Integer, Float
 and String - **this may cause a compile time or run time error (signal)**.
 
 ### Constants
-Constants are symbols that are unassigned REXX variables, these are readonly and
+Constants are symbols that are unassigned REXX variables, these are read-only and
 have a value equal to their name.
 
 If a symbol is used as a constant it cannot be subsequently used as a variable:
@@ -159,26 +159,25 @@ or
         AMEMBER = 0; /* Integer member */
         APUBLIC_MEMBER = 0.0; /* PUBLIC MEMBER */
 
-        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+        APUBLIC_METHOD: PROCEDURE = 0.0 /* Returns a float */
             ARG ...
             RETURN ret
 
-        APRIVATE_METHOD: METHOD = 0 /* Returns an int */
+        APRIVATE_METHOD: PROCEDURE = 0 /* Returns an int */
             ARG ...
             RETURN ret
 
-        APUBLIC_VIRTUAL_MEMBER: GETMETHOD = .STRING
+        APUBLIC_VIRTUAL_MEMBER: GETMEMBER = .STRING
             ...
             RETURN val
 
-        APUBLIC_VIRTUAL_MEMBER: SETMETHOD
+        APUBLIC_VIRTUAL_MEMBER: SETMEMBER
             ARG val = .STRING
             ...
             RETURN
 
-        *: METHOD /* Called / matches any method call e.g. Instance.blahblah()
-        *: GETMETHOD
-        *: SETMETHOD
+        *: GETMEMBER
+        *: SETMEMBER
      
     END
 
@@ -190,7 +189,7 @@ This makes a default Interface called `ACLASS`
 
         APUBLIC_MEMBER = .FLOAT; 
 
-        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+        APUBLIC_METHOD: PROCEDURE = 0.0 /* Returns a float */
             ARG ...
     END
 
@@ -205,7 +204,7 @@ Also for Anonymous Classes
     Instance = .ABEHAVOUR WITH
         APUBLIC_MEMBER = 3.5;
 
-        APUBLIC_METHOD: METHOD = 0.0 /* Returns a float */
+        APUBLIC_METHOD: PROCEDURE = 0.0 /* Returns a float */
             ...
             RETURN result
     END
@@ -215,6 +214,32 @@ And (most useful) with Args so a function can get an object with a known specifi
     ARG Arg1 = .ABEHAVOUR
 
 Note a Class can support multiple interfaces as long as there is no "overlap", no exposed methods or attributes duplicated.
+
+### Defining a Singleton 
+
+    STRATEGY: INTERFACE EXPOSE CONFIF_VALUE DO_SOMETHING
+       CONFIF_VALUE = .INT
+       DO_SOMETHING: PROCEDURE = 0
+
+       ...
+
+    END
+
+    AN_IMPLEMENTATION: CLASS EXPOSE .STRATEGY
+      CONFIG_VALUE = 12
+      DO_SOMETHING: PROCEDURE = 0
+         ... Actual Implementation
+      ...
+    END
+
+Then the following sets an singleton instance for the interface.
+
+    STRATEGY = .AN_IMPLEMENTATION()  
+
+We can then do
+
+    SAY .STRATEGY.CONFIG_VALUE
+    .STRATEGY.DO_SOMETHING()
 
 ### Abstract Classes
 
