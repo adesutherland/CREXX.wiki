@@ -21,7 +21,7 @@
 - [Classic REXX Standard](REXX-ANSI-Reference-Syntax)  
 - [Level B Grammar](Level-B-Grammar)
 - [Level C (Classic REXX) Grammar](Level-C-Grammar)
-- [REXX VM and Assembler](Logical-REXX-VM-Assembler)
+- [REXX VM](Logical-REXX-VM)
 
 ## Physical
 - [Physical Home](Physical)
