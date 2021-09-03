@@ -18,20 +18,13 @@ The REXX interpreter simulates a computer with the following components:
 - ip register: The instruction pointer is a special-purpose “register” that
   points into code memory at the next instruction to execute.
 
-- Variable Pool: Holds slots for variables, each function/procedure has its own
-  pool, and a function/procedure can "link" to variables from the parents pool (to
-  support dynamic expose scenarios).
-  The memory slots can point at Integer, Float, String, and struct instances.
-  Variables are accessed via a linked register. This linking can be done statically
-  or dynamically via a variable search capability
-
 - CPU: To execute instructions, the interpreter has a simulated CPU that
   conceptually amounts to a loop around a giant “switch on bytecode” statement.
   This is called the instruction dispatcher. We will use a Threaded VM instead.
 
 - Constant pool: Anything that we can’t store as an integer operand
   goes into the constant pool. This includes strings, arbitrary precision numbers,
-  and function symbols. Instructions like `sconst` and `fconst` use an index into
+  and function symbols. Instructions like `say [STRING]` and use an index into
   the constant pool instead of the actual operand.
 
 - Function call stack: The interpreter has a stack to hold function call return
@@ -43,8 +36,19 @@ The REXX interpreter simulates a computer with the following components:
 
 - An infinite and regular register set per function call. Functions can access
   any element in the register array, whereas a stack can only access elements
-  at the end. Our register machine implementation uses
-  register 0 to hold function return values.
+  at the end. Registers hold integer, float, string and object values, plus flags 
+  that can be used to dynamically store which value formats are valid.
+
+The following capabilities will be implemented in REXX Level B - REXX called by the virtual machine
+
+- Variable Pool: Holds slots for variables, each function/procedure has its own
+  pool, and a function/procedure can "link" to variables from the parents pool (to
+  support dynamic expose scenarios).
+  The memory slots can point at Integer, Float, String, and struct instances.
+  Variables are accessed via a linked register. This linking can be done statically
+  or dynamically via a variable search capability
+
+- Runtime libraries that care used as "exits"; for example, REXX code to format error messages.
 
 ## REXX Machine Architecture
 
