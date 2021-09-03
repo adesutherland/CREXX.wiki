@@ -1,4 +1,4 @@
-# REXX VM and Assembler Specification
+# REXX VM Specification
 
 *Page Status: This page is work in progress, incomplete, inconsistent and full of errors ... read with care!*
 
@@ -231,82 +231,3 @@ For 32-bit machines we can use two options
 
 We will explore the different options here including looking at program size
 and performance.
-
-## Procedures, Registers, Arguments and REXX Variables
-Each time a procedure/function is called a new "stack frame" is provided. This 
-means that the called function has its own set of registers.
-
-The function header (see Assembler Language) defines how many registers (called
-locals) the function can access - for practical purposes we can consider that 
-any number of registers can be assigned to a function (especially on a 
-64-bit system!).
-
-In a function with `n` locals
-- R1 ... Rn - are registers to be used by the function
-- R0 is used to hold the return value
-- R(n+1) holds the number of arguments (a)
-- R(n+2) ... R(n+a+1) holds the arguments
-
-This ordering allows a dynamic numbers of arguments. 
-
-*Note that all arguments are pass by reference, therefore arguments needs to be copied
-to another register by the caller or the callee if pass by reference is not wanted. 
-This approach is a way to support moves rather than copies - especially 
-important to avoid slow object and string copies.*
-
-### REXX Language Consideration
-The previous is how the Assembler works; at the REXX level the argument list starts with
-exposed variables (exposed variables are essentially pass by reference arguments). 
-
-After the fixed number of exposed variables, the are the actual arguments.
-
-So if we had
-    
-    CALL FUNC D
-    ...
-    FUNC: PROCEDURE EXPOSE A B.
-    ...
- 
-The first argument would be A, then B. and then D - again to allow a dynamic number 
-of `CALL` arguments.
-
-In addition, to support wildcard exposed `EXPOSE (a)` there are instructions to 
-dynamically line a register to a variable of the function or from the callers 
-variable pool. 
-
-*Note: If we need to support a dynamic list of EXPOSED variables then we need
-to define a protocol to support this*
-
-### Register Mapping in a Call
-
-A functions Registers are independent to the caller's registers.
-
-What happens is that the VM maps its registers to the registers in the caller.
-
-This example demonstrates the process
-
-```
-.def main: locals=3 ;
-  ... 
-  iconst r1, 10 ; put 10 into r1
-  iconst r2, 5  ; put 5 into r2
-  call2 f(), r3, r1, r2 ; call f with 2 arguments, arguments are r1, r2. result goes in r3
-  print r3 ; print return value
-  ...
-  halt
-  
-.def f: locals=2, minargs=2 ; return 2*(a+b) 
-  ; Note that r3 is 2, the number of arguments 
-  ; - not used here but this would be needed in dynamic senarios
-  iconst r1,2 ; 
-  iadd r2,r4,r5 ; a+b - r4 is the first arg, result put in r2
-  imult r0,r1,r2 ; mult by 2 and put the result in r0 
-  ret ; return value in r0
-```
-
-In the above caller's r1 is mapped to callee's r4, and caller's
-r2 is mapped to callee's r5.
-
-As well as a stack frame a variable pool is created for each function. 
-A register can be mapped to a rexx variable either statically
-or dynamically via an instruction.
