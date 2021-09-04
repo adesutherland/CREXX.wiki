@@ -16,12 +16,12 @@
 ## Logical
 - [Logical Home](Logical)
 - [Grammar Specification](Logical-Grammar-Specification)  
-- [AST Specification](Logical-AST-Specification)
-- [REXX Assembler Specification](REXX-Assembler)  
+- [AST Specification](Logical-AST-Specification)  
 - [Classic REXX Standard](REXX-ANSI-Reference-Syntax)  
 - [Level B Grammar](Level-B-Grammar)
 - [Level C (Classic REXX) Grammar](Level-C-Grammar)
 - [REXX VM](Logical-REXX-VM)
+- [REXX Assembler Specification](REXX-Assembler)
 
 ## Physical
 - [Physical Home](Physical)
