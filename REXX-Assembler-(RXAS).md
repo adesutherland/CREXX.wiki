@@ -4,20 +4,30 @@ See also [the cREXX VM logical level details](Logical-REXX-VM).
 
 ## Features Required to Support cREXX Languages
 
-The following table maps REXX features to RXAS capabilities to explain the motivation for RXAS capabilities and approach for implementing REXX features. Details of the REXX Features themselves are documented in the REXX specifications.
+The following table maps REXX features to RXAS capabilities to explain the motivation for RXAS capabilities and approach for implementing REXX features. Details of the REXX Features themselves are documented in the REXX specifications, and more details of the RXAS capabilities listed follow.
+| REXX Features | RXAS Capabilities | REXX Implementation Approach / Notes | Available in RXAS |
+| --- | --- | --- | --- |
+| Error Reporting | Source line annotation and debug pool | Source line information stored in a "debug" pool to allow source line error reporting | No |
+| Program Flow (e.g. Loops, IF, SELECT) | conditional and unconditional branches | Compiler to code REXX Loops in RXAS code | Yes |
+| Simple Variables | Local Registers | | Yes |
+| STEM Variables | See Classes | STEMs implemented as a REXXb class | N/A |
+| PROCEDURES | procedures || Yes |
+| SIGNAL / Labels | branches / labels | Issue: Compiler may need to duplicate code if jumps between procedures are required | Yes |
+| Static EXPOSE | pass by reference arguments | EXPOSED variables are passed by reference as arguments | Yes |
+| Dynamic EXPOSE | No Additional | Supported by a variable pool implemented in REXX | N/A |
+| VALUE() | No Additional | Supported by a variable pool implemented in REXX | N/A |
+| INTERPRET | Dynamic Creation/linking of RXBIN Code | Complex. Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will requires advanced REXX parsing | No |
+| REXXb Classes | Registers contain sub-registers | Class Attributes (always private) are stored in sub-registers. Member functions are statically linked and use a naming convention "class.member". The first argument to the member is the object | No |
+| REXXc Singleton Classes | global registers | Singleton Classes replace static classes / members in other languages. The singleton is stored in a global register and exposed with a naming convention "class.@1". Note that "@" cannot be used from REXX programs directly | Yes |
+| REXXb Interface | - Registers can hold a function pointer which can be called dynamically<br />- The constant pool can hold a function lookup table (used by special lookup instructions) | Classes can implement multiple interfaces. When calling an interface instance's member the correct function can be looked up (using a naming convention "object_class_name:interface_name.member") from the static lookup table | No |
+| Dynamic / Late binding | Registers can hold a function pointer which can be called dynamically | Dynamic Lookups will be done by REXXb class(s) | No | 
+| Arbitrary Precision Maths | No Additional | Implemented in REXXb class(s) | N/A |
+| ADDRESS | Generic RXAS instructions with platform specific implementations | | No |
+| External Functions | Generic RXAS instructions with platform/call type specific implementations | Dynamic discovery and linking, call-backs to access variable pool. Classic REXX implementation will need to ensure all required variables are available in the variable pool | No |
+  
 
-| REXX Features | RXAS Capabilities | REXX Implementation Approach / Notes |
-| --- | --- | --- |
-| Error Reporting | Source line annotation and debug pool | Source line information stored in a "debug" pool to allow source line error reporting |
-| Program Flow (e.g. Loops, IF, SELECT) | conditional and unconditional branches | Compiler to code REXX Loops in RXAS code |
-| Simple Variables | Local Registers | |
-| STEM Variables | See Classes | STEMs implemented as a REXXb class |
-| PROCEDURES | procedures ||
-| SIGNAL / Labels | branches / labels | Issue: Compiler may need to duplicate code if jumps between procedures are required |
-| Static EXPOSE | pass by reference arguments | EXPOSED variables are passed by reference as arguments |
-| Dynamic EXPOSE | Not Applicable | Supported by a variable pool implemented in REXX |
-| VALUE() | Not Applicable | Supported by a variable pool implemented in REXX |
-| INTERPRET | Dynamic Creation of Code | Complex. Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will requires advanced REXX parsing | 
+ 
+   
 
 ## Registers
 
