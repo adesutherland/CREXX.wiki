@@ -4,10 +4,10 @@ See also [the cREXX VM logical level details](Logical-REXX-VM).
 
 ## Features Required to Support cREXX Languages
 
-The following table maps REXX features to RXAS capabilities to explain the motivation for RXAS capabilities and approach for implementing REXX features. Details of the REXX Features themselves are documented in the REXX specifications, and more details of the RXAS capabilities listed follow.
+The following table maps REXX features to RXAS capabilities to explain the motivation for RXAS capabilities and approach for implementing REXX features. Details of the REXX Features themselves are documented in the REXX specifications, and more details of the RXAS capabilities follow.
 | REXX Features | RXAS Capabilities | REXX Implementation Approach / Notes | Available in RXAS |
 | --- | --- | --- | --- |
-| Error Reporting | Source line annotation and debug pool | Source line information stored in a "debug" pool to allow source line error reporting | No |
+| Error Reporting | - Source line annotation and debug pool<br />- Runtime Error Exits | Source line information stored in a "debug" pool to allow source line error reporting. Run time error conditions (signals) call REXX Exit functions | No |
 | Program Flow (e.g. Loops, IF, SELECT) | conditional and unconditional branches | Compiler to code REXX Loops in RXAS code | Yes |
 | Simple Variables | Local Registers | | Yes |
 | STEM Variables | See Classes | STEMs implemented as a REXXb class | N/A |
@@ -22,12 +22,41 @@ The following table maps REXX features to RXAS capabilities to explain the motiv
 | REXXb Interface | - Registers can hold a function pointer which can be called dynamically<br />- The constant pool can hold a function lookup table (used by special lookup instructions) | Classes can implement multiple interfaces. When calling an interface instance's member the correct function can be looked up (using a naming convention "object_class_name:interface_name.member") from the static lookup table | No |
 | Dynamic / Late binding | Registers can hold a function pointer which can be called dynamically | Dynamic Lookups will be done by REXXb class(s) | No | 
 | Arbitrary Precision Maths | No Additional | Implemented in REXXb class(s) | N/A |
-| ADDRESS | Generic RXAS instructions with platform specific implementations | | No |
-| External Functions | Generic RXAS instructions with platform/call type specific implementations | Dynamic discovery and linking, call-backs to access variable pool. Classic REXX implementation will need to ensure all required variables are available in the variable pool | No |
+| ADDRESS | Generic RXAS shell instructions with platform specific implementations | | No |
+| External Functions | Generic RXAS external functions instructions with platform/call type specific implementations | Dynamic discovery and linking, call-backs to access variable pool. Classic REXX implementation will need to ensure all required variables are available in the variable pool | No |
   
-
- 
+## RXAS Source Syntax and Structure  
    
+## RXAS Capabilities (alphabetical) 
+
+### Branching and Labels
+
+### Code Annotation and Debug Pool
+
+### Constant Pool
+
+### Dynamic Access to Registers (including Arguments)
+
+### Dynamic Procedure Pointers
+
+### External Functions 
+
+### Injecting Dynamic Code
+
+### Procedures and Arguments
+
+### Procedure Lookup Tables
+
+### Registers
+
+### Runtime Error Conditions and Exit Functions 
+
+### Shell Instructions
+
+### Sub-Registers
+
+
+
 
 ## Registers
 
