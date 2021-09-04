@@ -1,5 +1,22 @@
 # REXX Assembler Specification
 
+See also [the cREXX VM logical level details](Logical-REXX-VM).
+
+## Features Required to Support cREXX Languages
+
+The following table maps REXX features to RXAS capabilities to explain the motivation for RXAS capabilities and approach for implementing REXX features. Details of the REXX Features themselves are documented in the REXX specifications.
+
+| REXX Features | RXAS Capabilities | REXX Implementation Approach / Notes |
+| --- | --- | --- |
+| Error Reporting | Source line annotation |
+| Program Flow (e.g. Loops, IF, SELECT) | conditional and unconditional branches | Compiler to code REXX Loops in RXAS code |
+| Simple Variables | Local Registers | |
+| STEM Variables | See Classes | STEMs implemented as a REXXb class |
+| PROCEDURES | procedures ||
+| SIGNAL / Labels | branches / labels | Issue: Compiler may need to duplicate code if jumps between procedures are required |
+
+
+
 ## Registers
 
 1. Each register holds 5 values (more to be added w.r.t. objects later) - String, float, integer and object, and a type flag which indicates which values are valid. Note that arbitrary position maths is handled as objects,
