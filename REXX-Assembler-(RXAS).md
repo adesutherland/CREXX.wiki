@@ -37,42 +37,69 @@ The following table maps REXX features to RXAS capabilities to explain the motiv
 
 ### Dynamic Access to Registers (including Arguments)
 
+### Dynamic Type Instructions
+
+The compiler will be able to manage which registers have what values most of the time but there will be certain dynamic situations where the value type is not known (we will know details of this better with experience but let's predict the future problem now!)
+
+To handle this the compiler can use the reisters type flag,
+
+- gettp reg - This gets the type flag value (combined 0=unset, 1=string, 2=decimal, 4=float, 8=integer, 16=object)
+
+- getandtp reg, reg - This gets the flag value and does a bitwise AND on it so that a particular type can be checked
+
+- settp reg - sets the flag
+
+- setortp reg - sets the flag by doing a bitwise OR on it so that an additional particular type can be set
+
+The following instructions are the only ones that actually use the flag. Other than these it is up to the compiler to generate the right code to process the type flag.
+
+These convert the value to integer, string etc. from whatever is the most appropriate value determined by the type flag
+- toi reg
+- tos reg
+- tof reg
+- tod reg
+
 ### Dynamic Procedure Pointers
 
 ### External Functions 
 
 ### Injecting Dynamic Code
 
+### Instructions
+
+#### Type coding
+Instructions have prefix to determine type: s=string, i=integer, f-float, d-decimal
+
+#### Maths
+As an example, the add family will have 
+- iadd reg,reg,reg  
+- fadd reg,reg,reg
+- etc. 
+
+Each function just uses the corresponding registers value (int, float, etc).
+
+#### Load
+- [s/i/f/d]load - lost loads the corresponding type value only
+- load (i.e. with no prefix) copies all values and the type flag to the target register
+
+#### Conversion
+Converting means setting a value for a type based on the value on another type in the same register, e.g.
+- itos reg - sets the string value to the string representation of the integer value of reg 
+- ftos reg
+- stof reg - This converts the string to a float, or triggers a signal if it can't
+
+Note: this replaces prime/master.
+
+#### SAY / ADDRESS etc.
+Where an instruction needs a string it will only have a string "version". For clarity we will have
+
+ - say
+ - address
+
+but there will not be a isay etc. Instead the compiler might need to do a "itos" first.
+
 ### Procedures and Arguments
 
-### Procedure Lookup Tables
-
-### Registers
-
-### Runtime Error Conditions and Exit Functions 
-
-### Shell Instructions
-
-### Sub-Registers
-
-
-
-
-## Registers
-
-1. Each register holds 5 values (more to be added w.r.t. objects later) - String, float, integer and object, and a type flag which indicates which values are valid. Note that arbitrary position maths is handled as objects,
-
-2. In most cases it is for the compiler to decide what values to use, and how/if to set the type flag. Only a few dynamic scenarios will need some extended functions (see following).
-
-3. The type values are 0=unset, 1=string, 2=decimal, 4=float, 8=integer, 16=object (tbc). This means type promotion is guaranteed to work high-low (i.e. you can always convert an integer->float->decimal->string). Each register can have multiple types set as valid.
-
-4. The compiler sets the valid types explicitly with instructions - this is not an automatic runtime capability.
-
-5. All registers will be initialized on entry to a procedure on the register "stack". The rationale is that all the memory can be malloced at once which is faster/safer. Registers hold references to their parent/owner for memory freeing purposes, the owner can change for example the owner of a returned register.
-
-6. At runtime the VM has no need nor the *ability* to validate data - no "ifs" are needed to decide if a string value has been cached. Any caching has to be achieved by compiler logic.
-
-## Procedures, Registers, Arguments and REXX Variables
 Each time a procedure/function is called a new "stack frame" is provided. This 
 means that the called function has its own set of registers.
 
@@ -93,7 +120,7 @@ to another register by the caller or the callee if pass by reference is not want
 This approach is a way to support moves rather than copies - especially 
 important to avoid slow object and string copies.*
 
-### REXX Language Consideration
+#### REXX Language Consideration
 The previous is how the Assembler works; at the REXX level the argument list starts with
 exposed variables (exposed variables are essentially pass by reference arguments). 
 
@@ -116,7 +143,7 @@ variable pool.
 *Note: If we need to support a dynamic list of EXPOSED variables then we need
 to define a protocol to support this*
 
-### Register Mapping in a Call
+#### Register Mapping in a Call
 
 A functions Registers are independent to the caller's registers.
 
@@ -150,265 +177,242 @@ As well as a stack frame a variable pool is created for each function.
 A register can be mapped to a rexx variable either statically
 or dynamically via an instruction.
 
-## Static Type Instructions
+### Procedure Lookup Tables
 
-### Type coding
-Instructions have prefix to determine type: s=string, i=integer, f-float, d-decimal
+### Registers
 
-### Maths
-As an example, the add family will have 
-- iadd reg,reg,reg  
-- fadd reg,reg,reg
-- etc. 
+1. Each register holds 5 values (more to be added w.r.t. objects later) - String, float, integer and object, and a type flag which indicates which values are valid. Note that arbitrary position maths is handled as objects,
 
-Each function just uses the corresponding registers value (int, float, etc).
+2. In most cases it is for the compiler to decide what values to use, and how/if to set the type flag. Only a few dynamic scenarios will need some extended functions (see following).
 
-### Load
-- [s/i/f/d]load - lost loads the corresponding type value only
-- load (i.e. with no prefix) copies all values and the type flag to the target register
+3. The type values are 0=unset, 1=string, 2=decimal, 4=float, 8=integer, 16=object (tbc). This means type promotion is guaranteed to work high-low (i.e. you can always convert an integer->float->decimal->string). Each register can have multiple types set as valid.
 
-### Conversion
-Converting means setting a value for a type based on the value on another type in the same register, e.g.
-- itos reg - sets the string value to the string representation of the integer value of reg 
-- ftos reg
-- stof reg - This converts the string to a float, or triggers a signal if it can't
+4. The compiler sets the valid types explicitly with instructions - this is not an automatic runtime capability.
 
-Note: this replaces prime/master.
+5. All registers will be initialized on entry to a procedure on the register "stack". The rationale is that all the memory can be malloced at once which is faster/safer. Registers hold references to their parent/owner for memory freeing purposes, the owner can change for example the owner of a returned register.
 
-### SAY / ADDRESS etc.
-Where an instruction needs a string it will only have a string "version". For clarity we will have
+6. At runtime the VM has no need nor the *ability* to validate data - no "ifs" are needed to decide if a string value has been cached. Any caching has to be achieved by compiler logic.
 
- - say
- - address
+### Runtime Error Conditions and Exit Functions 
 
-but there will not be a isay etc. Instead the compiler might need to do a "itos" first.
+### Shell Instructions
 
-## Dynamic Type Instructions
+### Sub-Registers
 
-The compiler will be able to manage which registers have what values most of the time but there will be certain dynamic situations where the value type is not known (we will know details of this better with experience but let's predict the future problem now!)
-
-To handle this the compiler can use the reisters type flag,
-
-- gettp reg - This gets the type flag value (combined 0=unset, 1=string, 2=decimal, 4=float, 8=integer, 16=object)
-
-- getandtp reg, reg - This gets the flag value and does a bitwise AND on it so that a particular type can be checked
-
-- settp reg - sets the flag
-
-- setortp reg - sets the flag by doing a bitwise OR on it so that an additional particular type can be set
-
-The following instructions are the only ones that actually use the flag. Other than these it is up to the compiler to generate the right code to process the type flag.
-
-These convert the value to integer, string etc. from whatever is the most appropriate value determined by the type flag
-- toi reg
-- tos reg
-- tof reg
-- tod reg
-
-## Super Instructions
+### Super Instructions
 
 Once we see what the code generated by the compiler looks like we may combine some of these instructions in to super instructions for performance reasons.
 
-# Variable Pool
 
-## Overview
+
+
+
+
+
+## Variable Pool in REXX
+
 In the current code for the VM we have registers which point to a variable structure (that can contain string, integers etc). These can be considered to be “anonymous variables” – the compiler will assign a register to hold a variable at compile time.
 
 In this way “80%” of the needs for REXX programs will be handled – but not all. Some aspects of REXX needs dynamic variable names – e.g. Some EXPOSE scenarios, INTERPRET, VALUE, and the REXXCOMM / SAA API. When these are needed the compiler needs to work in what I am calling “Pedantic” mode. In this mode variables are also given a string index in a variable pool, this index can be searched for dynamically at runtime.
 
-## Variable Pool
-Each stack frame will also include its own variable pool. This is a name/value index (via a HASH or TREE) whereby a variable can be found via the index string.
+Each stack frame will also include its own variable pool. This is a name/value index (via a HASH or TREE) whereby a variable can be found via the index string. *This will be implemented in REXXb.*
 
 - When a procedure exits and the stack frame is torn down, the corresponding variable pool and variables also need freeing.
-- To facilitate EXPOSE, a variable pool index can be linked to a parent pool variable. This is a future requirement.
-- A register can point to an anonymous variable (as implemented today in the code) or to a variable in the variable pool. This is why we don’t initiate the registers automatically because we don’t know if they should be initiated anonymously or not.
-- For the moment we are ignoring stem names – this is because STEMS may be implemented as objects (tbc)
+- To facilitate EXPOSE, a variable pool index can be linked to a parent pool variable. 
+- A register can point to an anonymous variable (as implemented today in the code) or mapped to a variable in the variable pool.
 
-## Instructions
-(Apologies if these rename existing instructions – the name does not matter but hopefully this explains what is needed).
 
-### Anonymous Variables
+# Instructions
 
-- `INIT REG` – Initiates a register with memory
-
-- `LOAD REG, VALUE` – Puts the value into an initiated register
-  (Obviously, these are just one of many instructions in the same family (e.g. LOAD REG, INT, LOAD REG STRING, etc)
-
-- `FREE REG` – Clears and deletes the variable (only really relevant for variable pool variables as anonymous ones are automatically freed)
-
-- `MOVE REG, REG` – this moves the variable (i.e. the pointer of the target is set to that of the source – and the source pointer is set to zero – uninitialized).
-
-- `LINK REG, REG` – I envisaged this to make both registers point to the same variable. HOWEVER I think this will lead to memory leaks and it probably a very bad idea!! Lets drop it!
-
-This implies we should have (I think this is what we have implemented today under the “wrong” name)
-
-- `S_LOAD REG, VALUE` - This check if the variable is initiated, and if not initiates it, and then puts the value into it.
-
-### Variable Pool Variables
-(Again, obviously, these are just one of many instructions in the same family)
-
-- `MAPFROM REG, STRING` – This takes an existing (or makes a new) variable in the variable pool and maps it the register. Note 1/ that if the register is already initialised then the existing variable needs to be freed. 2/ This is inevitably quite a slow instruction anyway, so don’t worry, we can add safety checks without performance concerns.
-
-- `MAPTO REG,STRING` – This replaces the variable pool entry with the one from the register. Note 1/ The existing variable pool entry will need freeing 2/ The ownership (for memory management) of the variable moved to the variable pool. 3/ This is inevitably quite a slow instruction anyway, so don’t worry, we can add safety checks without performance concerns.
-
-- `FREE REG` – As above (in the Anonymous Variables section) – this deletes the variable mapped to the register
-
-- `FREE STRING` – deletes the variable with the name.
-
-- `UNMAP REG` – this disassociates the register from the variable in the variable pool. At this point the register in not initiated anymore.
-
-## Usage Examples
-
-### REXX
-
-```
-a = 1
-b = 2
-say a + b
-```
-
-### Fast mode
-```
-S_LOAD R1,1
-S_LOAD R2,2
-IADD R0,R1,R2
-SAY R0
-```
-
-### Pedantic mode
-```
-MAPFROM R1, “a”
-MAPFROM R2, “b”
-LOAD R1,1
-LOAD R1,2
-IADD R0,R1,R2
-SAY R0
-```
-
-Note that (as can be seen) even in Pedantic mode the vast majority of 
-variable access will be via direct access of the correct register.
-
-# PoC 2 - Instructions
-
-* REXX Assembly Instruction List
+* REXX Assembly Instruction List (4 Sept 2021)
 ```  
-  0x0001 addf       {REG,REG,REG}        Convert and Add to Float (op1=op2+op3)
-  0x0002 addf       {REG,REG,FLOAT}      Convert and Add to Float (op1=op2+op3)
-  0x0003 addi       {REG,REG,REG}        Convert and Add to Integer (op1=op2+op3)
-  0x0004 addi       {REG,REG,INT}        Convert and Add to Integer (op1=op2+op3)
-  0x0005 amap       {REG,REG}            Map op1 to arg register index in op2
-  0x0006 amap       {REG,INT}            Map op1 to arg register index  op2
-  0x0007 br         {ID}                 Branch to op1
-  0x0008 brf        {ID,REG}             Branch to op1 if op2 false
-  0x0009 brt        {ID,REG}             Branch to op1 if op2 true
-  0x000a call       {REG,FUNC}           Call procedure (op1=op2())
-  0x000b call       {REG,FUNC,REG}       Call procedure (op1=op2(op3...) )
-  0x000c call       {FUNC}               Call procedure (op1())
-  0x000d concats    {REG,REG,REG}        Convert and Concat to String (op1=op2||op3)
-  0x000e concats    {REG,REG,STRING}     Convert and Concat to String (op1=op2||op3)
-  0x000f concats    {REG,STRING,REG}     Convert and Concat to String (op1=op2||op3)
-  0x0010 copy       {REG,REG}            Copy op2 to op1
-  0x0011 cprime     {REG}                Char Prime op1
-  0x0012 dec        {REG}                Decrement Int (op1--)
-  0x0013 dec0       no operand           Decrement R0-- Int
-  0x0014 dec1       no operand           Decrement R0-- Int
-  0x0015 dec2       no operand           Decrement R0-- Int
-  0x0016 divf       {REG,REG,REG}        Convert and Divide to Float (op1=op2/op3)
-  0x0017 divf       {REG,REG,FLOAT}      Convert and Divide to Float (op1=op2/op3)
-  0x0018 divf       {REG,FLOAT,REG}      Convert and Divide to Float (op1=op2/op3)
-  0x0019 divi       {REG,REG,REG}        Convert and Divide to Integer (op1=op2/op3)
-  0x001a divi       {REG,REG,INT}        Convert and Divide to Integer (op1=op2/op3)
-  0x001b exit       no operand           Exit
-  0x001c exit       {REG}                Exit op1
-  0x001d exit       {INT}                Exit op1
-  0x001e fadd       {REG,REG,REG}        Float Add (op1=op2+op3)
-  0x001f fadd       {REG,REG,FLOAT}      Float Add (op1=op2+op3)
-  0x0020 fdiv       {REG,REG,REG}        Float Divide (op1=op2/op3)
-  0x0021 fdiv       {REG,REG,FLOAT}      Float Divide (op1=op2/op3)
-  0x0022 fdiv       {REG,FLOAT,REG}      Float Divide (op1=op2/op3)
-  0x0023 fmult      {REG,REG,REG}        Float Multiply (op1=op2*op3)
-  0x0024 fmult      {REG,REG,FLOAT}      Float Multiply (op1=op2*op3)
-  0x0025 fprime     {REG}                Float Prime op1
-  0x0026 fsub       {REG,REG,REG}        Float Subtract (op1=op2-op3)
-  0x0027 fsub       {REG,REG,FLOAT}      Float Subtract (op1=op2-op3)
-  0x0028 fsub       {REG,FLOAT,REG}      Float Subtract (op1=op2-op3)
-  0x0029 gmap       {REG,REG}            Map op1 to global var name in op2
-  0x002a gmap       {REG,STRING}         Map op1 to global var name op2
-  0x002b iadd       {REG,REG,REG}        Integer Add (op1=op2+op3)
-  0x002c iadd       {REG,REG,INT}        Integer Add (op1=op2+op3)
-  0x002d idiv       {REG,REG,REG}        Integer Divide (op1=op2/op3)
-  0x002e idiv       {REG,REG,INT}        Integer Divide (op1=op2/op3)
-  0x002f ieq        {REG,REG,REG}        Int Equals op1=(op2==op3)
-  0x0030 ieq        {REG,REG,INT}        Int Equals op1=(op2==op3)
-  0x0031 igt        {REG,REG,REG}        Int Greater than op1=(op2>op3)
-  0x0032 igt        {REG,REG,INT}        Int Greater than op1=(op2>op3)
-  0x0033 igt        {REG,INT,REG}        Int Greater than op1=(op2>op3)
-  0x0034 igte       {REG,REG,REG}        Int Greater than equals op1=(op2>=op3)
-  0x0035 igte       {REG,REG,INT}        Int Greater than equals op1=(op2>=op3)
-  0x0036 igte       {REG,INT,REG}        Int Greater than equals op1=(op2>=op3)
-  0x0037 ilt        {REG,REG,REG}        Int Less than op1=(op2<op3)
-  0x0038 ilt        {REG,REG,INT}        Int Less than op1=(op2<op3)
-  0x0039 ilt        {REG,INT,REG}        Int Less than op1=(op2<op3)
-  0x003a ilte       {REG,REG,REG}        Int Less than equals op1=(op2<=op3)
-  0x003b ilte       {REG,REG,INT}        Int Less than equals op1=(op2<=op3)
-  0x003c ilte       {REG,INT,REG}        Int Less than equals op1=(op2<=op3)
-  0x003d imaster    {REG}                Make int the master value for op1
-  0x003e imult      {REG,REG,REG}        Integer Multiply (op1=op2*op3)
-  0x003f imult      {REG,REG,INT}        Integer Multiply (op1=op2*op3)
-  0x0040 inc        {REG}                Increment Int (op1++)
-  0x0041 inc0       no operand           Increment R0++ Int
-  0x0042 inc1       no operand           Increment R0++ Int
-  0x0043 inc2       no operand           Increment R0++ Int
-  0x0044 ine        {REG,REG,REG}        Int Not equals op1=(op2!=op3)
-  0x0045 ine        {REG,REG,INT}        Int Not equals op1=(op2!=op3)
-  0x0046 iprime     {REG}                Int Prime op1
-  0x0047 isub       {REG,REG,REG}        Integer Subtract (op1=op2-op3)
-  0x0048 isub       {REG,REG,INT}        Integer Subtract (op1=op2-op3)
-  0x0049 link       {REG,REG}            Link op2 to op1
-  0x004a load       {REG,INT}            Load op1 with op2
-  0x004b load       {REG,FLOAT}          Load op1 with op2
-  0x004c load       {REG,CHAR}           Load op1 with op2
-  0x004d load       {REG,STRING}         Load op1 with op2
-  0x004e map        {REG,REG}            Map op1 to var name in op2
-  0x004f map        {REG,STRING}         Map op1 to var name op2
-  0x0050 move       {REG,REG}            Move op2 to op1
-  0x0051 multf      {REG,REG,REG}        Convert and Multiply to Float (op1=op2*op3)
-  0x0052 multf      {REG,REG,FLOAT}      Convert and Multiply to Float (op1=op2*op3)
-  0x0053 multi      {REG,REG,REG}        Convert and Multiply to Integer (op1=op2*op3)
-  0x0054 multi      {REG,REG,INT}        Convert and Multiply to Integer (op1=op2*op3)
-  0x0055 nsmap      {REG,REG,REG}        Map op1 to namespace in op2 var name in op3
-  0x0056 nsmap      {REG,REG,STRING}     Map op1 to namespace in op2 var name op3
-  0x0057 nsmap      {REG,STRING,REG}     Map op1 to namespace op2 var name in op3
-  0x0058 nsmap      {REG,STRING,STRING}  Map op1 to namespace op2 var name op3
-  0x0059 null       {REG}                Null op1
-  0x005a pmap       {REG,REG}            Map op1 to parent var name in op2
-  0x005b pmap       {REG,STRING}         Map op1 to parent var name op2
-  0x005c ret        no operand           Return NULL
-  0x005d ret        {REG}                Return op1
-  0x005e ret        {INT}                Return op1
-  0x005f ret        {FLOAT}              Return op1
-  0x0060 ret        {CHAR}               Return op1
-  0x0061 ret        {STRING}             Return op1
-  0x0062 say        {REG}                Say op1
-  0x0063 say        {INT}                Say op1
-  0x0064 say        {FLOAT}              Say op1
-  0x0065 say        {CHAR}               Say op1
-  0x0066 say        {STRING}             Say op1
-  0x0067 sconcat    {REG,REG,REG}        String Concat (op1=op2||op3)
-  0x0068 sconcat    {REG,REG,STRING}     String Concat (op1=op2||op3)
-  0x0069 sconcat    {REG,STRING,REG}     String Concat (op1=op2||op3)
-  0x006a sprime     {REG}                String Prime op1
-  0x006b str2char   {REG,REG,REG}        String to Char op1 = op2[op3]
-  0x006c str2int    {REG,REG,REG}        String to Int op1 = op2[op3]
-  0x006d strlen     {REG,REG}            String Length op1 = length(op2)
-  0x006e subf       {REG,REG,REG}        Convert and Subtract to Float (op1=op2-op3)
-  0x006f subf       {REG,REG,FLOAT}      Convert and Subtract to Float (op1=op2-op3)
-  0x0070 subf       {REG,FLOAT,REG}      Convert and Subtract to Float (op1=op2-op3)
-  0x0071 subi       {REG,REG,REG}        Convert and Subtract to Integer (op1=op2-op3)
-  0x0072 subi       {REG,REG,INT}        Convert and Subtract to Integer (op1=op2-op3)
-  0x0073 time       {REG}                Put time into op1
-  0x0074 triml      {REG,REG}            Trim String (op1) from Left by (op2) Chars
-  0x0075 trimr      {REG,REG}            Trim String (op1) from Right by (op2) Chars
-  0x0076 unlink     {REG}                Unlink op1
-  0x0077 unmap      {REG}                Unmap op1
+* REXX Assembly Instruction List
+0x0013 addf       {REG,REG,REG}        Convert and Add to Float (op1=op2+op3)
+0x0014 addf       {REG,REG,FLOAT}      Convert and Add to Float (op1=op2+op3)
+0x0003 addi       {REG,REG,REG}        Convert and Add to Integer (op1=op2+op3)
+0x0004 addi       {REG,REG,INT}        Convert and Add to Integer (op1=op2+op3)
+0x0075 amap       {REG,REG}            Map op1 to arg register index in op2
+0x0076 amap       {REG,INT}            Map op1 to arg register index  op2
+0x0070 and        {REG,REG,REG}        Logical (int) and op1=(op2 && op3)
+0x0033 appendchar {REG,REG}            Append Concat Char op2 (as int) on op1
+0x0089 br         {ID}                 Branch to op1
+0x008b brf        {ID,REG}             Branch to op1 if op2 false
+0x008a brt        {ID,REG}             Branch to op1 if op2 true
+0x0081 call       {REG,FUNC}           Call procedure (op1=op2())
+0x0082 call       {REG,FUNC,REG}       Call procedure (op1=op2(op3...) )
+0x0080 call       {FUNC}               Call procedure (op1())
+0x0030 concat     {REG,REG,REG}        String Concat (op1=op2||op3)
+0x0031 concat     {REG,REG,STRING}     String Concat (op1=op2||op3)
+0x0032 concat     {REG,STRING,REG}     String Concat (op1=op2||op3)
+0x008e copy       {REG,REG}            Copy op2 to op1
+0x0026 dec        {REG}                Decrement Int (op1--)
+0x0028 dec0       no operand           Decrement R0-- Int
+0x002a dec1       no operand           Decrement R0-- Int
+0x002c dec2       no operand           Decrement R0-- Int
+0x0022 divf       {REG,REG,REG}        Convert and Divide to Float (op1=op2/op3)
+0x0023 divf       {REG,REG,FLOAT}      Convert and Divide to Float (op1=op2/op3)
+0x0024 divf       {REG,FLOAT,REG}      Convert and Divide to Float (op1=op2/op3)
+0x000f divi       {REG,REG,REG}        Convert and Divide to Integer (op1=op2/op3
+)
+0x0010 divi       {REG,REG,INT}        Convert and Divide to Integer (op1=op2/op3
+)
+0x009f exit       no operand           Exit
+0x00a0 exit       {REG}                Exit op1
+0x00a1 exit       {INT}                Exit op1
+0x0011 fadd       {REG,REG,REG}        Float Add (op1=op2+op3)
+0x0012 fadd       {REG,REG,FLOAT}      Float Add (op1=op2+op3)
+0x0090 fcopy      {REG,REG}            Copy Float op2 to op1
+0x001f fdiv       {REG,REG,REG}        Float Divide (op1=op2/op3)
+0x0020 fdiv       {REG,REG,FLOAT}      Float Divide (op1=op2/op3)
+0x0021 fdiv       {REG,FLOAT,REG}      Float Divide (op1=op2/op3)
+0x0050 feq        {REG,REG,REG}        Float Equals op1=(op2==op3)
+0x0051 feq        {REG,REG,FLOAT}      Float Equals op1=(op2==op3)
+0x0054 fgt        {REG,REG,REG}        Float Greater than op1=(op2>op3)
+0x0055 fgt        {REG,REG,FLOAT}      Float Greater than op1=(op2>op3)
+0x0056 fgt        {REG,FLOAT,REG}      Float Greater than op1=(op2>op3)
+0x0057 fgte       {REG,REG,REG}        Float Greater than equals op1=(op2>=op3)
+0x0058 fgte       {REG,REG,FLOAT}      Float Greater than equals op1=(op2>=op3)
+0x0059 fgte       {REG,FLOAT,REG}      Float Greater than equals op1=(op2>=op3)
+0x005a flt        {REG,REG,REG}        Float Less than op1=(op2<op3)
+0x005b flt        {REG,REG,FLOAT}      Float Less than op1=(op2<op3)
+0x005c flt        {REG,FLOAT,REG}      Float Less than op1=(op2<op3)
+0x005d flte       {REG,REG,REG}        Float Less than equals op1=(op2<=op3)
+0x005e flte       {REG,REG,FLOAT}      Float Less than equals op1=(op2<=op3)
+0x005f flte       {REG,FLOAT,REG}      Float Less than equals op1=(op2<=op3)
+0x001b fmult      {REG,REG,REG}        Float Multiply (op1=op2*op3)
+0x001c fmult      {REG,REG,FLOAT}      Float Multiply (op1=op2*op3)
+0x0052 fne        {REG,REG,REG}        Float Not equals op1=(op2!=op3)
+0x0053 fne        {REG,REG,FLOAT}      Float Not equals op1=(op2!=op3)
+0x0015 fsub       {REG,REG,REG}        Float Subtract (op1=op2-op3)
+0x0016 fsub       {REG,REG,FLOAT}      Float Subtract (op1=op2-op3)
+0x0017 fsub       {REG,FLOAT,REG}      Float Subtract (op1=op2-op3)
+0x00a5 ftoi       {REG}                Set register int value from its float valu
+e
+0x00a3 ftos       {REG}                Set register string value from its float v
+alue
+0x003e getstrpos  {REG,REG}            Get String (op2) charpos into op1
+0x0079 gmap       {REG,REG}            Map op1 to global var name in op2
+0x007a gmap       {REG,STRING}         Map op1 to global var name op2
+0x0001 iadd       {REG,REG,REG}        Integer Add (op1=op2+op3)
+0x0002 iadd       {REG,REG,INT}        Integer Add (op1=op2+op3)
+0x008f icopy      {REG,REG}            Copy Integer op2 to op1
+0x000d idiv       {REG,REG,REG}        Integer Divide (op1=op2/op3)
+0x000e idiv       {REG,REG,INT}        Integer Divide (op1=op2/op3)
+0x0040 ieq        {REG,REG,REG}        Int Equals op1=(op2==op3)
+0x0041 ieq        {REG,REG,INT}        Int Equals op1=(op2==op3)
+0x0044 igt        {REG,REG,REG}        Int Greater than op1=(op2>op3)
+0x0045 igt        {REG,REG,INT}        Int Greater than op1=(op2>op3)
+0x0046 igt        {REG,INT,REG}        Int Greater than op1=(op2>op3)
+0x0047 igte       {REG,REG,REG}        Int Greater than equals op1=(op2>=op3)
+0x0048 igte       {REG,REG,INT}        Int Greater than equals op1=(op2>=op3)
+0x0049 igte       {REG,INT,REG}        Int Greater than equals op1=(op2>=op3)
+0x004a ilt        {REG,REG,REG}        Int Less than op1=(op2<op3)
+0x004b ilt        {REG,REG,INT}        Int Less than op1=(op2<op3)
+0x004c ilt        {REG,INT,REG}        Int Less than op1=(op2<op3)
+0x004d ilte       {REG,REG,REG}        Int Less than equals op1=(op2<=op3)
+0x004e ilte       {REG,REG,INT}        Int Less than equals op1=(op2<=op3)
+0x004f ilte       {REG,INT,REG}        Int Less than equals op1=(op2<=op3)
+0x0009 imult      {REG,REG,REG}        Integer Multiply (op1=op2*op3)
+0x000a imult      {REG,REG,INT}        Integer Multiply (op1=op2*op3)
+0x0025 inc        {REG}                Increment Int (op1++)
+0x0027 inc0       no operand           Increment R0++ Int
+0x0029 inc1       no operand           Increment R0++ Int
+0x002b inc2       no operand           Increment R0++ Int
+0x0042 ine        {REG,REG,REG}        Int Not equals op1=(op2!=op3)
+0x0043 ine        {REG,REG,INT}        Int Not equals op1=(op2!=op3)
+0x00a6 ipow       {REG,REG,REG}        op1=op2**op3
+0x00a7 ipow       {REG,REG,INT}        op1=op2**op3
+0x0005 isub       {REG,REG,REG}        Integer Subtract (op1=op2-op3)
+0x0006 isub       {REG,REG,INT}        Integer Subtract (op1=op2-op3)
+0x00a4 itof       {REG}                Set register float value from its int valu
+e
+0x00a2 itos       {REG}                Set register string value from its int val
+ue
+0x0092 link       {REG,REG}            Link op2 to op1
+0x0095 load       {REG,INT}            Load op1 with op2
+0x0096 load       {REG,FLOAT}          Load op1 with op2
+0x0098 load       {REG,CHAR}           Load op1 with op2
+0x0097 load       {REG,STRING}         Load op1 with op2
+0x0073 map        {REG,REG}            Map op1 to var name in op2
+0x0074 map        {REG,STRING}         Map op1 to var name op2
+0x008c move       {REG,REG}            Move op2 to op1 (Deprecated use swap)
+0x001d multf      {REG,REG,REG}        Convert and Multiply to Float (op1=op2*op3
+)
+0x001e multf      {REG,REG,FLOAT}      Convert and Multiply to Float (op1=op2*op3
+)
+0x000b multi      {REG,REG,REG}        Convert and Multiply to Integer (op1=op2*o
+p3)
+0x000c multi      {REG,REG,INT}        Convert and Multiply to Integer (op1=op2*o
+p3)
+0x007b nsmap      {REG,REG,REG}        Map op1 to namespace in op2 var name in op
+3
+0x007c nsmap      {REG,REG,STRING}     Map op1 to namespace in op2 var name op3
+0x007e nsmap      {REG,STRING,REG}     Map op1 to namespace op2 var name in op3
+0x007d nsmap      {REG,STRING,STRING}  Map op1 to namespace op2 var name op3
+0x0094 null       {REG}                Null op1
+0x0071 or         {REG,REG,REG}        Logical (int) or op1=(op2 || op3)
+0x0077 pmap       {REG,REG}            Map op1 to parent var name in op2
+0x0078 pmap       {REG,STRING}         Map op1 to parent var name op2
+0x0083 ret        no operand           Return VOID
+0x0084 ret        {REG}                Return op1
+0x0085 ret        {INT}                Return op1
+0x0086 ret        {FLOAT}              Return op1
+0x0087 ret        {CHAR}               Return op1
+0x0088 ret        {STRING}             Return op1
+0x0099 say        {REG}                Say op1 (as string)
+0x009b say        {INT}                Say op1
+0x009c say        {FLOAT}              Say op1
+0x009e say        {CHAR}               Say op1
+0x009d say        {STRING}             Say op1
+0x002d sconcat    {REG,REG,REG}        String Concat with space (op1=op2||op3)
+0x002e sconcat    {REG,REG,STRING}     String Concat with space (op1=op2||op3)
+0x002f sconcat    {REG,STRING,REG}     String Concat with space (op1=op2||op3)
+0x0091 scopy      {REG,REG}            Copy String op2 to op1
+0x0060 seq        {REG,REG,REG}        String Equals op1=(op2==op3)
+0x0061 seq        {REG,REG,STRING}     String Equals op1=(op2==op3)
+0x003d setstrpos  {REG,REG}            Set String (op1) charpos set to op2
+0x0064 sgt        {REG,REG,REG}        String Greater than op1=(op2>op3)
+0x0065 sgt        {REG,REG,STRING}     String Greater than op1=(op2>op3)
+0x0066 sgt        {REG,STRING,REG}     String Greater than op1=(op2>op3)
+0x0067 sgte       {REG,REG,REG}        String Greater than equals op1=(op2>=op3)
+0x0068 sgte       {REG,REG,STRING}     String Greater than equals op1=(op2>=op3)
+0x0069 sgte       {REG,STRING,REG}     String Greater than equals op1=(op2>=op3)
+0x006a slt        {REG,REG,REG}        String Less than op1=(op2<op3)
+0x006b slt        {REG,REG,STRING}     String Less than op1=(op2<op3)
+0x006c slt        {REG,STRING,REG}     String Less than op1=(op2<op3)
+0x006d slte       {REG,REG,REG}        String Less than equals op1=(op2<=op3)
+0x006e slte       {REG,REG,STRING}     String Less than equals op1=(op2<=op3)
+0x006f slte       {REG,STRING,REG}     String Less than equals op1=(op2<=op3)
+0x0062 sne        {REG,REG,REG}        String Not equals op1=(op2!=op3)
+0x0063 sne        {REG,REG,STRING}     String Not equals op1=(op2!=op3)
+0x009a ssay       {REG}                String Say op1 (Deprecated use 'say reg')
+0x003c strchar    {REG,REG}            op1 (as int) = op2[charpos]
+0x003b strchar    {REG,REG,REG}        op1 (as int) = op2[op3]
+0x003a strlen     {REG,REG}            String Length op1 = length(op2)
+0x0018 subf       {REG,REG,REG}        Convert and Subtract to Float (op1=op2-op3
+)
+0x0019 subf       {REG,REG,FLOAT}      Convert and Subtract to Float (op1=op2-op3
+)
+0x001a subf       {REG,FLOAT,REG}      Convert and Subtract to Float (op1=op2-op3
+)
+0x0007 subi       {REG,REG,REG}        Convert and Subtract to Integer (op1=op2-o
+p3)
+0x0008 subi       {REG,REG,INT}        Convert and Subtract to Integer (op1=op2-o
+p3)
+0x003f substr     {REG,REG,REG}        op1 = op2[charpos]...op2[charpos+op3-1]
+0x008d swap       {REG,REG}            Swap op1 and op2
+0x0072 time       {REG}                Put time into op1
+0x0034 triml      {REG,REG}            Trim String (op1) from Left by (op2) Chars
+
+0x0037 triml      {REG,REG,REG}        Trim String (op2) from Left by (op3) Chars
+ into op1
+0x0035 trimr      {REG,REG}            Trim String (op1) from Right by (op2) Char
+s
+0x0038 trimr      {REG,REG,REG}        Trim String (op2) from Right by (op3) Char
+s into op1
+0x0036 trunc      {REG,REG}            Trunc String (op1) to (op2) Chars
+0x0039 trunc      {REG,REG,REG}        Trunc String (op2) to (op3) Chars into op1
+
+0x0093 unlink     {REG}                Unlink op1
+0x007f unmap      {REG}                Unmap op1
 ```
