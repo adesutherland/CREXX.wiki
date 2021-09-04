@@ -8,14 +8,16 @@ The following table maps REXX features to RXAS capabilities to explain the motiv
 
 | REXX Features | RXAS Capabilities | REXX Implementation Approach / Notes |
 | --- | --- | --- |
-| Error Reporting | Source line annotation |
+| Error Reporting | Source line annotation and debug pool | Source line information stored in a "debug" pool to allow source line error reporting |
 | Program Flow (e.g. Loops, IF, SELECT) | conditional and unconditional branches | Compiler to code REXX Loops in RXAS code |
 | Simple Variables | Local Registers | |
 | STEM Variables | See Classes | STEMs implemented as a REXXb class |
 | PROCEDURES | procedures ||
 | SIGNAL / Labels | branches / labels | Issue: Compiler may need to duplicate code if jumps between procedures are required |
-
-
+| Static EXPOSE | pass by reference arguments | EXPOSED variables are passed by reference as arguments |
+| Dynamic EXPOSE | Not Applicable | Supported by a variable pool implemented in REXX |
+| VALUE() | Not Applicable | Supported by a variable pool implemented in REXX |
+| INTERPRET | Dynamic Creation of Code | Complex. Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will requires advanced REXX parsing | 
 
 ## Registers
 
