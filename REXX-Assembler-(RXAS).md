@@ -2,7 +2,7 @@
 
 ## Overview
 
-
+[Work in Progress]
 
 [Additional details of the RXVM virtual machine](Logical-REXX-VM)
 
@@ -199,6 +199,34 @@ These convert the value to integer, string etc. from whatever is the most approp
 - tod reg
 
 ### Dynamic Procedure Pointers
+
+This capability is to support interfaces. Where the compiler knows the object's class it can link statically to the correct member by using the procedure name (i.e. class_name.member_name(), however when the object is only known to implement an interface (the class is not known) then the VM needs to dynamically link interface members to the object's class specific implementation.
+
+Each register, that contains an object whose call implements an interface, has a pointer to a entry in the constant pool. This entry allows the the interface name and member number to be searched at runtime, returning its implementation procedure pointer. This is known as the register's static ptable.
+
+*Note: Where an object members are dynamically assigned at runtime (not an immediately required capability) the dynamic mapping from member name to procedure pointer will be done within the REXX runtime library (i.e. not applicable to RXAS).*
+
+A directive defines the entry
+
+    .ptable class_name interface1_name(impl1_1(), impl1_2(), ...) interface2_name(impl2_1() ...) ...
+
+This creates the entry into the constant pool with links to the procedure implementing an interfaces members #1,#2 etc.
+
+The object is linked to the entry with an instruction:
+
+    setptable r1,class_name
+
+This sets the register r1 ptable to the entry "class_name" in the constant pool.
+
+Finally the entry can be used at runtime:
+
+    getproc r2,"interface_name",3
+
+In this example r2 is a class instance (object) implementing interface "interface_name". This instruction looks up the object's procedure implementing member #3 of interface "interface_name" and sets the procedure pointer of r2 to this. Then
+
+    call r0, r2, r3
+
+calls the procedure in r2, with arguments from r3 and puts the result in r0. 
 
 ### External Functions 
 
