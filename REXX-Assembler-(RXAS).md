@@ -51,7 +51,18 @@ These have the format OP_CODE [ARG1[,ARG2[,ARG3]]] where each argument can be a
 - Integer - e.g. 5
 - Float - e.g. 5.0
 - Function - e.g. proc()
-- Label - e.g. label1
+- Identifiers / Label - e.g. label1
+
+### Directives
+RXAS supports the following directives. 
+| Directive | Description | Status |
+| --- | --- | --- |
+| .globals = {INT} | Defines the number of globals defined for the file | Implemented |
+| .locals = {INT} | Defines the number of local registers in a procedure | Implemented | 
+| .expose = {ID} | Defines the exposed index of a global register or procedure. These are used for linking between files/modules | Implemented |
+| .file = {STRING} | Defines the logical source file name for error reporting and debugging purposes | Not Implemented |  
+| .line = {INT} [{STRING}] | Defines the logical source line number for error reporting and debugging purposes | Not Implemented |
+| .clause | Defines a clause boundary for debugging purposes | Not Implemented |
 
 ### File Scope Global Registers
 
@@ -134,6 +145,32 @@ l37:                     * Loop end Label
 ```
 
 ### Code Annotation and Debug Pool
+
+NOT IMPLEMENTED
+
+cREXX needs to support appropriate error messages (including source line number / text), breakpoints, and tracing. RXAS directives (.file and .line) allow the source file, source line to be defined. The .clause directive allow clause boundaries to be defined. 
+
+```
+.file = "testfile.rexx"   * Source file name 
+proc()   .locals=3
+   .line 9 "a=5; b=6"     * The line number and source string
+   .clause                * REXX clause boundary
+   load r1,5
+   .clause
+   load r2,6
+   .line 10 "say a+b"
+   .clause
+   iadd r0,r1,r2
+   itos r0
+   say r0
+   .line 11 "return"
+   .clause
+   ret
+```
+
+The directives are processed at "build time" and the debug constant pool is created which allow assembler instructions to be mapped back to source lines. In this way error messages can be generated as if the source file was being interpreted "classically" but with no run-time overhead.
+
+In addition, tracing/debugging is implemented by the VM machine using the clause boundaries stored in the debug pool. The VM can set a breakpoint by replacing the instruction at the appropriate address with a breakpoint instruction. When the breakpoint is reached it uses the clause boundary information to determine where the next breakpoint should be set. Tools can be made available to allow a REXX programmer to set a breakpoint at a REXX source code line number.
 
 ### Constant Pool
 
