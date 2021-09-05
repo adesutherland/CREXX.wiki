@@ -119,6 +119,20 @@ and in the target.
 
 ### Branching and Labels
 
+Within a procedure labels can be defined as branch targets. Conditional and unconditional branch instructions can target these labels. The following example shows a loop structure.
+
+```
+   ...                   * Code before loop
+l75:                     * Loop start label
+   igt r0,r1,r4          * Does a integer compare of r1 and r4 - puts true (1) or false (0) into r0
+   brt l37,r0            * Branch if true to l37 (i.e. branch out of the loop)
+   ...                   * Instructions in the loop
+   inc r1                * Increment r1 (the loop counter)
+   br l75                * Unconditional Branch to the start of the loop
+l37:                     * Loop end Label 
+   ...                   * Instructions following the loop
+```
+
 ### Code Annotation and Debug Pool
 
 ### Constant Pool
