@@ -1,6 +1,10 @@
 # REXX Assembler Specification
 
-See also [the cREXX VM logical level details](Logical-REXX-VM).
+## Overview
+
+
+
+[Additional details of the RXVM virtual machine](Logical-REXX-VM)
 
 ## Features Required to Support cREXX Languages
 
@@ -222,9 +226,12 @@ Each stack frame will also include its own variable pool. This is a name/value i
 - A register can point to an anonymous variable (as implemented today in the code) or mapped to a variable in the variable pool.
 
 
-# Instructions
+# RXAS Instructions (4 Sept 2021)
 
-* REXX Assembly Instruction List (4 Sept 2021)
+Note: Get an updated list with the command
+
+    rxas -i
+
 ```  
 * REXX Assembly Instruction List
 0x0013 addf       {REG,REG,REG}        Convert and Add to Float (op1=op2+op3)
@@ -252,10 +259,8 @@ Each stack frame will also include its own variable pool. This is a name/value i
 0x0022 divf       {REG,REG,REG}        Convert and Divide to Float (op1=op2/op3)
 0x0023 divf       {REG,REG,FLOAT}      Convert and Divide to Float (op1=op2/op3)
 0x0024 divf       {REG,FLOAT,REG}      Convert and Divide to Float (op1=op2/op3)
-0x000f divi       {REG,REG,REG}        Convert and Divide to Integer (op1=op2/op3
-)
-0x0010 divi       {REG,REG,INT}        Convert and Divide to Integer (op1=op2/op3
-)
+0x000f divi       {REG,REG,REG}        Convert and Divide to Integer (op1=op2/op3)
+0x0010 divi       {REG,REG,INT}        Convert and Divide to Integer (op1=op2/op3)
 0x009f exit       no operand           Exit
 0x00a0 exit       {REG}                Exit op1
 0x00a1 exit       {INT}                Exit op1
@@ -286,10 +291,8 @@ Each stack frame will also include its own variable pool. This is a name/value i
 0x0015 fsub       {REG,REG,REG}        Float Subtract (op1=op2-op3)
 0x0016 fsub       {REG,REG,FLOAT}      Float Subtract (op1=op2-op3)
 0x0017 fsub       {REG,FLOAT,REG}      Float Subtract (op1=op2-op3)
-0x00a5 ftoi       {REG}                Set register int value from its float valu
-e
-0x00a3 ftos       {REG}                Set register string value from its float v
-alue
+0x00a5 ftoi       {REG}                Set register int value from its float value
+0x00a3 ftos       {REG}                Set register string value from its float value
 0x003e getstrpos  {REG,REG}            Get String (op2) charpos into op1
 0x0079 gmap       {REG,REG}            Map op1 to global var name in op2
 0x007a gmap       {REG,STRING}         Map op1 to global var name op2
@@ -324,10 +327,8 @@ alue
 0x00a7 ipow       {REG,REG,INT}        op1=op2**op3
 0x0005 isub       {REG,REG,REG}        Integer Subtract (op1=op2-op3)
 0x0006 isub       {REG,REG,INT}        Integer Subtract (op1=op2-op3)
-0x00a4 itof       {REG}                Set register float value from its int valu
-e
-0x00a2 itos       {REG}                Set register string value from its int val
-ue
+0x00a4 itof       {REG}                Set register float value from its int value
+0x00a2 itos       {REG}                Set register string value from its int value
 0x0092 link       {REG,REG}            Link op2 to op1
 0x0095 load       {REG,INT}            Load op1 with op2
 0x0096 load       {REG,FLOAT}          Load op1 with op2
@@ -336,16 +337,11 @@ ue
 0x0073 map        {REG,REG}            Map op1 to var name in op2
 0x0074 map        {REG,STRING}         Map op1 to var name op2
 0x008c move       {REG,REG}            Move op2 to op1 (Deprecated use swap)
-0x001d multf      {REG,REG,REG}        Convert and Multiply to Float (op1=op2*op3
-)
-0x001e multf      {REG,REG,FLOAT}      Convert and Multiply to Float (op1=op2*op3
-)
-0x000b multi      {REG,REG,REG}        Convert and Multiply to Integer (op1=op2*o
-p3)
-0x000c multi      {REG,REG,INT}        Convert and Multiply to Integer (op1=op2*o
-p3)
-0x007b nsmap      {REG,REG,REG}        Map op1 to namespace in op2 var name in op
-3
+0x001d multf      {REG,REG,REG}        Convert and Multiply to Float (op1=op2*op3)
+0x001e multf      {REG,REG,FLOAT}      Convert and Multiply to Float (op1=op2*op3)
+0x000b multi      {REG,REG,REG}        Convert and Multiply to Integer (op1=op2*op3)
+0x000c multi      {REG,REG,INT}        Convert and Multiply to Integer (op1=op2*op3)
+0x007b nsmap      {REG,REG,REG}        Map op1 to namespace in op2 var name in op3
 0x007c nsmap      {REG,REG,STRING}     Map op1 to namespace in op2 var name op3
 0x007e nsmap      {REG,STRING,REG}     Map op1 to namespace op2 var name in op3
 0x007d nsmap      {REG,STRING,STRING}  Map op1 to namespace op2 var name op3
@@ -389,30 +385,20 @@ p3)
 0x003c strchar    {REG,REG}            op1 (as int) = op2[charpos]
 0x003b strchar    {REG,REG,REG}        op1 (as int) = op2[op3]
 0x003a strlen     {REG,REG}            String Length op1 = length(op2)
-0x0018 subf       {REG,REG,REG}        Convert and Subtract to Float (op1=op2-op3
-)
-0x0019 subf       {REG,REG,FLOAT}      Convert and Subtract to Float (op1=op2-op3
-)
-0x001a subf       {REG,FLOAT,REG}      Convert and Subtract to Float (op1=op2-op3
-)
-0x0007 subi       {REG,REG,REG}        Convert and Subtract to Integer (op1=op2-o
-p3)
-0x0008 subi       {REG,REG,INT}        Convert and Subtract to Integer (op1=op2-o
-p3)
+0x0018 subf       {REG,REG,REG}        Convert and Subtract to Float (op1=op2-op3)
+0x0019 subf       {REG,REG,FLOAT}      Convert and Subtract to Float (op1=op2-op3)
+0x001a subf       {REG,FLOAT,REG}      Convert and Subtract to Float (op1=op2-op3)
+0x0007 subi       {REG,REG,REG}        Convert and Subtract to Integer (op1=op2-op3)
+0x0008 subi       {REG,REG,INT}        Convert and Subtract to Integer (op1=op2-op3)
 0x003f substr     {REG,REG,REG}        op1 = op2[charpos]...op2[charpos+op3-1]
 0x008d swap       {REG,REG}            Swap op1 and op2
 0x0072 time       {REG}                Put time into op1
 0x0034 triml      {REG,REG}            Trim String (op1) from Left by (op2) Chars
-
-0x0037 triml      {REG,REG,REG}        Trim String (op2) from Left by (op3) Chars
- into op1
-0x0035 trimr      {REG,REG}            Trim String (op1) from Right by (op2) Char
-s
-0x0038 trimr      {REG,REG,REG}        Trim String (op2) from Right by (op3) Char
-s into op1
+0x0037 triml      {REG,REG,REG}        Trim String (op2) from Left by (op3) Chars into op1
+0x0035 trimr      {REG,REG}            Trim String (op1) from Right by (op2) Chars
+0x0038 trimr      {REG,REG,REG}        Trim String (op2) from Right by (op3) Chars into op1
 0x0036 trunc      {REG,REG}            Trunc String (op1) to (op2) Chars
 0x0039 trunc      {REG,REG,REG}        Trunc String (op2) to (op3) Chars into op1
-
 0x0093 unlink     {REG}                Unlink op1
 0x007f unmap      {REG}                Unmap op1
 ```
