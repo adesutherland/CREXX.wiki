@@ -220,11 +220,11 @@ This sets the register r1 ptable to the entry "class_name" in the constant pool.
 
 Finally the entry can be used at runtime:
 
-    getproc r2,"interface_name",3
+    srcptable r2,"interface_name",3
 
 In this example r2 is a class instance (object) implementing interface "interface_name". This instruction looks up the object's procedure implementing member #3 of interface "interface_name" and sets the procedure pointer of r2 to this. Then
 
-    call r0, r2, r3
+    dyncall r0, r2, r3
 
 calls the procedure in r2, with arguments from r3 and puts the result in r0. 
 
