@@ -21,7 +21,7 @@
 - [Level B Grammar](Level-B-Grammar)
 - [Level C (Classic REXX) Grammar](Level-C-Grammar)
 - [REXX VM](Logical-REXX-VM)
-- [REXX Assembler Specification](REXX-Assembler)
+- [REXX Assembler Specification](REXX-Assembler-(RXAS))
 
 ## Physical
 - [Physical Home](Physical)
