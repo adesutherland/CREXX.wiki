@@ -63,6 +63,7 @@ RXAS supports the following directives.
 | .file = {STRING} | Defines the logical source file name for error reporting and debugging purposes | Not Implemented |  
 | .line = {INT} [{STRING}] | Defines the logical source line number for error reporting and debugging purposes | Not Implemented |
 | .clause | Defines a clause boundary for debugging purposes | Not Implemented |
+| .regname | Defines the variable name of a register for debugging purposes | Not Implemented |
 
 ### File Scope Global Registers
 
@@ -153,6 +154,8 @@ cREXX needs to support appropriate error messages (including source line number 
 ```
 .file = "testfile.rexx"   * Source file name 
 proc()   .locals=3
+   .regname r1,a          * Maps r1 to an id for debugging purposes 
+   .regname r2,b
    .line 9 "a=5; b=6"     * The line number and source string
    .clause                * REXX clause boundary
    load r1,5
@@ -171,6 +174,10 @@ proc()   .locals=3
 The directives are processed at "build time" and the debug constant pool is created which allow assembler instructions to be mapped back to source lines. In this way error messages can be generated as if the source file was being interpreted "classically" but with no run-time overhead.
 
 In addition, tracing/debugging is implemented by the VM machine using the clause boundaries stored in the debug pool. The VM can set a breakpoint by replacing the instruction at the appropriate address with a breakpoint instruction. When the breakpoint is reached it uses the clause boundary information to determine where the next breakpoint should be set. Tools can be made available to allow a REXX programmer to set a breakpoint at a REXX source code line number.
+
+The debug pool also contains the information to display the rexx variable name stored in a register.
+
+Note that accessing debug information is a significant overhead as the debug pool will need repeated searching, and will only be used for debugging/tracing (or creating an error message) where performance is not critical. The reason this approach is used is that when there is no debugging in action there is no runtime performance overhead at all (obviously the size of the rxbin binary file is made larger with the debug pool).
 
 ### Constant Pool
 
@@ -200,9 +207,9 @@ These convert the value to integer, string etc. from whatever is the most approp
 
 ### Dynamic Procedure Pointers
 
-This capability is to support interfaces. Where the compiler knows the object's class it can link statically to the correct member by using the procedure name (i.e. class_name.member_name(), however when the object is only known to implement an interface (the class is not known) then the VM needs to dynamically link interface members to the object's class specific implementation.
+This capability is to support interfaces. Where the compiler knows the object's class it can link statically to the correct member by using the procedure name (i.e. class_name.member_name(), however when the object is only known to implement an interface (i.e. its class is not known) then the VM needs to dynamically link interface members to the object's class specific implementation.
 
-Each register, that contains an object whose call implements an interface, has a pointer to a entry in the constant pool. This entry allows the the interface name and member number to be searched at runtime, returning its implementation procedure pointer. This is known as the register's static ptable.
+Each register, that contains an object whose call implements an interface, has a pointer to a entry in the constant pool. This entry allows the the interface name and member number to be searched at runtime, returning its implementation procedure pointer. This is known as the register's static ptable. The static ptable also stores the name of the objects class. 
 
 *Note: Where an object members are dynamically assigned at runtime (not an immediately required capability) the dynamic mapping from member name to procedure pointer will be done within the REXX runtime library (i.e. not applicable to RXAS).*
 
@@ -235,7 +242,7 @@ calls the procedure in r2, with arguments from r3 and puts the result in r0.
 ### Instructions
 
 #### Type coding
-Instructions have prefix to determine type: s=string, i=integer, f-float, d-decimal
+Instructions have prefix to determine type: s=string, i=integer, f=float, o=object
 
 #### Maths
 As an example, the add family will have 
@@ -348,17 +355,33 @@ or dynamically via an instruction.
 
 ### Registers
 
-1. Each register holds 5 values (more to be added w.r.t. objects later) - String, float, integer and object, and a type flag which indicates which values are valid. Note that arbitrary position maths is handled as objects,
+#### Register Data
 
-2. In most cases it is for the compiler to decide what values to use, and how/if to set the type flag. Only a few dynamic scenarios will need some extended functions (see following).
+Each register holds 5 values - String, float, integer and object, and a type flag which is used to indicate which values are valid. Note that arbitrary position maths is handled as objects.
 
-3. The type values are 0=unset, 1=string, 2=decimal, 4=float, 8=integer, 16=object (tbc). This means type promotion is guaranteed to work high-low (i.e. you can always convert an integer->float->decimal->string). Each register can have multiple types set as valid.
+In most cases it is for the compiler to decide what values to use, and how/if to set the type flag. Only a few dynamic scenarios will need some extended functions (see following). The type values are 0=unset, 1=string, 2=float, 4=integer, 8=object, 16=interface. Each register can have multiple types set as valid. The compiler sets the valid types explicitly with instructions - this is not an automatic runtime capability. At runtime the VM has no need nor the *ability* to validate data. Any caching has to be achieved by compiler logic.
 
-4. The compiler sets the valid types explicitly with instructions - this is not an automatic runtime capability.
+An Object has an pointer to its static ptable entry in the constant pool as well as an array of sub-registers. These sub-registers are the private attributes of the object.
 
-5. All registers will be initialized on entry to a procedure on the register "stack". The rationale is that all the memory can be malloced at once which is faster/safer. Registers hold references to their parent/owner for memory freeing purposes, the owner can change for example the owner of a returned register.
+#### Register Initialisation
 
-6. At runtime the VM has no need nor the *ability* to validate data - no "ifs" are needed to decide if a string value has been cached. Any caching has to be achieved by compiler logic.
+* All registers are initialized on entry to a procedure on the register "stack". The rationale is that all the memory can be malloced at once which is faster/safer. The pointers to globals and arguments are also setup. 
+
+In addition a shadow set of pointers to the procedure's registers are setup. These are used by the unlink instruction, they holding the base/initial register pointer, and unlink sets the register pointer to the pointer held in the respective shadow value. 
+
+Registers hold references to their parent/owner for memory freeing purposes. The owner can change, for example the owner of a returned register is set to the caller. When an object, stack frame, global pool is being deleted the registers are also freed/deleted if the registers owner is the same as the container being deleted.
+
+#### Register Re-Mapping Facilities
+
+There are a few scenarios where the contents of a register is needed in another register number: a call requires the arguments to be in consecutive registers, object sub-registers need to be copied to registers, or accessing an arbitrary argument registers (i.e. when the number of arguments is only known at runtime).
+
+Copying the contents of registers to achieve this would be slow (and for large strings or objects) very slow. Also it is inconsistent because an integer copy and an object pointer copy (which is a copy by reference) behave differently (integers become independent but a change to the object changes it in each "copy"). 
+
+We provide 2 facilities to allow very fast and safe register moves:
+
+* SWAP. This swaps two registers. This is very fast as it requires only 6 pointer copies (3 swapping the two register pointers and 3 swapping the two shadow pointers). It allows the programmer to swap two registers (arguments, globals, registers) to get the register into a convenient register number (perhaps for a call). Doing the swap again restores the register numbers.
+
+* LINK/UNLINK. The link instruction makes two register numbers point to the same register (one is primary, the other secondary). Unlink makes the secondary register revert back to it original state by using the shadow register pointer.
 
 ### Runtime Error Conditions and Exit Functions 
 
