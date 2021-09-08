@@ -1,6 +1,6 @@
 # REXX Assembler Specification
 
-## Overview
+## Overvie
 
 [Work in Progress]
 
@@ -11,7 +11,7 @@
 The following table maps REXX features to RXAS capabilities to explain the motivation for RXAS capabilities and approach for implementing REXX features. Details of the REXX Features themselves are documented in the REXX specifications, and more details of the RXAS capabilities follow.
 | REXX Features | RXAS Capabilities | REXX Implementation Approach / Notes | Available in RXAS |
 | --- | --- | --- | --- |
-| Error Reporting | - Source line annotation and debug pool<br />- Runtime Error Exits | Source line information stored in a "debug" pool to allow source line error reporting. Run time error conditions (signals) call REXX Exit functions | No |
+| Error Reporting | * Source line annotation and debug pool<br />* Runtime Error Exits | Source line information stored in a "debug" pool to allow source line error reporting. Run time error conditions (signals) call REXX Exit functions | No |
 | Program Flow (e.g. Loops, IF, SELECT) | conditional and unconditional branches | Compiler to code REXX Loops in RXAS code | Yes |
 | Simple Variables | Local Registers | | Yes |
 | STEM Variables | See Classes | STEMs implemented as a REXXb class | N/A |
@@ -23,7 +23,7 @@ The following table maps REXX features to RXAS capabilities to explain the motiv
 | INTERPRET | Dynamic Creation/linking of RXBIN Code | Complex. Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will requires advanced REXX parsing | No |
 | REXXb Classes | Registers contain sub-registers | Class Attributes (always private) are stored in sub-registers. Member functions are statically linked and use a naming convention "class.member". The first argument to the member is the object | No |
 | REXXc Singleton Classes | global registers | Singleton Classes replace static classes / members in other languages. The singleton is stored in a global register and exposed with a naming convention "class.@1". Note that "@" cannot be used from REXX programs directly | Yes |
-| REXXb Interface | - Registers can hold a function pointer which can be called dynamically<br />- The constant pool can hold a function lookup table (used by special lookup instructions) | Classes can implement multiple interfaces. When calling an interface instance's member the correct function can be looked up (using a naming convention "object_class_name:interface_name.member") from the static lookup table | No |
+| REXXb Interface | * Registers can hold a function pointer which can be called dynamically<br />* The constant pool can hold a function lookup table (used by special lookup instructions) | Classes can implement multiple interfaces. When calling an interface instance's member the correct function can be looked up (using a naming convention "object_class_name:interface_name.member") from the static lookup table | No |
 | Dynamic / Late binding | Registers can hold a function pointer which can be called dynamically | Dynamic Lookups will be done by REXXb class(s) | No | 
 | Arbitrary Precision Maths | No Additional | Implemented in REXXb class(s) | N/A |
 | ADDRESS | Generic RXAS shell instructions with platform specific implementations | | No |
@@ -46,12 +46,12 @@ The following table maps REXX features to RXAS capabilities to explain the motiv
 
 These have the format OP_CODE [ARG1[,ARG2[,ARG3]]] where each argument can be a
  
-- Register - e.g. r0...1 (for locals), a0...n (for arguments) or g0...n (for globals) 
-- String - e.g. "hello"
-- Integer - e.g. 5
-- Float - e.g. 5.0
-- Function - e.g. proc()
-- Identifiers / Label - e.g. label1
+* Register - e.g. r0...1 (for locals), a0...n (for arguments) or g0...n (for globals) 
+* String - e.g. "hello"
+* Integer - e.g. 5
+* Float - e.g. 5.0
+* Function - e.g. proc()
+* Identifiers / Label - e.g. label1
 
 ### Directives
 RXAS supports the following directives. 
@@ -64,6 +64,7 @@ RXAS supports the following directives.
 | .line = {INT} [{STRING}] | Defines the logical source line number for error reporting and debugging purposes | Not Implemented |
 | .clause | Defines a clause boundary for debugging purposes | Not Implemented |
 | .regname | Defines the variable name of a register for debugging purposes | Not Implemented |
+| .ptable | Defines the class procedures implementing the interfaces that the class supports | Not Implemented |
 
 ### File Scope Global Registers
 
@@ -175,11 +176,14 @@ The directives are processed at "build time" and the debug constant pool is crea
 
 In addition, tracing/debugging is implemented by the VM machine using the clause boundaries stored in the debug pool. The VM can set a breakpoint by replacing the instruction at the appropriate address with a breakpoint instruction. When the breakpoint is reached it uses the clause boundary information to determine where the next breakpoint should be set. Tools can be made available to allow a REXX programmer to set a breakpoint at a REXX source code line number.
 
+
 The debug pool also contains the information to display the rexx variable name stored in a register.
 
 Note that accessing debug information is a significant overhead as the debug pool will need repeated searching, and will only be used for debugging/tracing (or creating an error message) where performance is not critical. The reason this approach is used is that when there is no debugging in action there is no runtime performance overhead at all (obviously the size of the rxbin binary file is made larger with the debug pool).
 
 ### Constant Pool
+
+
 
 ### Dynamic Access to Registers (including Arguments)
 
@@ -189,21 +193,21 @@ The compiler will be able to manage which registers have what values most of the
 
 To handle this the compiler can use the reisters type flag,
 
-- gettp reg - This gets the type flag value (combined 0=unset, 1=string, 2=decimal, 4=float, 8=integer, 16=object)
+* gettp reg - This gets the type flag value (combined 0=unset, 1=string, 2=decimal, 4=float, 8=integer, 16=object)
 
-- getandtp reg, reg - This gets the flag value and does a bitwise AND on it so that a particular type can be checked
+* getandtp reg, reg - This gets the flag value and does a bitwise AND on it so that a particular type can be checked
 
-- settp reg - sets the flag
+* settp reg - sets the flag
 
-- setortp reg - sets the flag by doing a bitwise OR on it so that an additional particular type can be set
+* setortp reg - sets the flag by doing a bitwise OR on it so that an additional particular type can be set
 
 The following instructions are the only ones that actually use the flag. Other than these it is up to the compiler to generate the right code to process the type flag.
 
 These convert the value to integer, string etc. from whatever is the most appropriate value determined by the type flag
-- toi reg
-- tos reg
-- tof reg
-- tod reg
+* toi reg
+* tos reg
+* tof reg
+* tod reg
 
 ### Dynamic Procedure Pointers
 
@@ -246,29 +250,29 @@ Instructions have prefix to determine type: s=string, i=integer, f=float, o=obje
 
 #### Maths
 As an example, the add family will have 
-- iadd reg,reg,reg  
-- fadd reg,reg,reg
-- etc. 
+* iadd reg,reg,reg  
+* fadd reg,reg,reg
+* etc. 
 
 Each function just uses the corresponding registers value (int, float, etc).
 
 #### Load
-- [s/i/f/d]load - lost loads the corresponding type value only
-- load (i.e. with no prefix) copies all values and the type flag to the target register
+* [s/i/f/d]load - lost loads the corresponding type value only
+* load (i.e. with no prefix) copies all values and the type flag to the target register
 
 #### Conversion
 Converting means setting a value for a type based on the value on another type in the same register, e.g.
-- itos reg - sets the string value to the string representation of the integer value of reg 
-- ftos reg
-- stof reg - This converts the string to a float, or triggers a signal if it can't
+* itos reg - sets the string value to the string representation of the integer value of reg 
+* ftos reg
+* stof reg - This converts the string to a float, or triggers a signal if it can't
 
 Note: this replaces prime/master.
 
 #### SAY / ADDRESS etc.
 Where an instruction needs a string it will only have a string "version". For clarity we will have
 
- - say
- - address
+* say
+* address
 
 but there will not be a isay etc. Instead the compiler might need to do a "itos" first.
 
@@ -283,9 +287,9 @@ any number of registers can be assigned to a function (especially on a
 64-bit system!).
 
 In a function with `n` locals
-- R1 ... Rn - are registers to be used by the function
-- R(n+1) holds the number of arguments (a)
-- R(n+2) ... R(n+a+1) holds the arguments
+* R1 ... Rn - are registers to be used by the function
+* R(n+1) holds the number of arguments (a)
+* R(n+2) ... R(n+a+1) holds the arguments
 
 This ordering allows a dynamic numbers of arguments. 
 
@@ -409,9 +413,9 @@ In this way “80%” of the needs for REXX programs will be handled – but not
 
 Each stack frame will also include its own variable pool. This is a name/value index (via a HASH or TREE) whereby a variable can be found via the index string. *This will be implemented in REXXb.*
 
-- When a procedure exits and the stack frame is torn down, the corresponding variable pool and variables also need freeing.
-- To facilitate EXPOSE, a variable pool index can be linked to a parent pool variable. 
-- A register can point to an anonymous variable (as implemented today in the code) or mapped to a variable in the variable pool.
+* When a procedure exits and the stack frame is torn down, the corresponding variable pool and variables also need freeing.
+* To facilitate EXPOSE, a variable pool index can be linked to a parent pool variable. 
+* A register can point to an anonymous variable (as implemented today in the code) or mapped to a variable in the variable pool.
 
 
 # RXAS Instructions (4 Sept 2021)
