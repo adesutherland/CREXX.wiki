@@ -1,64 +1,10 @@
-Methods for strings {#refbmeth}
-===================
 
-This section describes the set of methods defined for the string class,
-**R[exx]{.smallcaps}**. These are called *built-in methods*, and include
-character manipulation, word manipulation, conversion, and arithmetic
-methods.
-
-Implementations will also provide other methods for the
-**R[exx]{.smallcaps}** class (for example, to implement the operators or
-to provide constructors with primitive arguments), but these are not
-part of the language. [^1]
-
-General notes on the built-in methods:
---------------------------------------
-
-1.  All methods work on a string of type **R[exx]{.smallcaps}**; this is
-    referred to by the name *string* in the descriptions of the methods.
-    For example, if the **word** method were invoked using the term:
-
-        "Three word phrase".word(2)
-
-    then in the description of **word** the name *string* refers to the
-    string \"**Three word phrase**\", and the name *n* refers to the
-    string \"**2**\".
-
-2.  All method arguments are of type **R[exx]{.smallcaps}** and all
-    methods return a string of type **R[exx]{.smallcaps}**; if a number
-    is returned, it will be formatted as though 0 had been added with no
-    rounding.
-
-3.  The first parenthesis in a method call must immediately follow the
-    name of the method, with no space in between.
-
-4.  The parentheses in a method call can be omitted if no arguments are
-    required and the method call is part of a *compound term* (see page
-    ) . [^2]
-
-5.  A position in a string is the number of a character in the string,
-    where the first character is at position 1, *etc.*
-
-6.  Where arguments are optional, commas may only be included between
-    arguments that are present (that is, trailing commas in argument
-    lists are not permitted).
-
-7.  A *pad* argument, if specified, must be exactly one character long.
-
-8.  If a method has a sub-option selected by the first character of a
-    string, that character may be in upper or lowercase.
-
-9.  Conversion between character encodings and decimal or hexadecimal is
-    dependent on the machine representation (encoding) of characters and
-    hence will return appropriately different results for Unicode,
-    ASCII, EBCDIC, and other implementations.
-
-The built-in methods {#builtinmethods}
+The built-in methods
 --------------------
 
 abbrev(info \[,length\])
 
-:   [\[refabbrev\]]{#refabbrev label="refabbrev"} returns 1 if *info* is
+:   returns 1 if *info* is
     equal to the leading characters of *string* and *info* is not less
     than the minimum length, *length*; 0 is returned if either of these
     conditions is not met. *length* must be a non-negative whole number;
@@ -85,7 +31,7 @@ abbrev(info \[,length\])
 
 abs()
 
-:   [\[refabs\]]{#refabs label="refabs"} returns the absolute value of
+:   returns the absolute value of
     *string*, which must be a number. Any sign is removed from the
     number, and it is then formatted by adding zero with a digits
     setting that is either nine or, if greater, the number of digits in
@@ -101,7 +47,7 @@ abs()
 
 b2d(\[n\])
 
-:   [\[refb2x\]]{#refb2x label="refb2x"} Binary to decimal. Converts
+:   Binary to decimal. Converts
     *string*, a string of at least one binary (**0** and/or **1**)
     digits, to an equivalent string of decimal characters (a number),
     without rounding. The returned string will use digits, and will not
@@ -143,7 +89,7 @@ b2d(\[n\])
 
 b2x()
 
-:   [\[refb2x\]]{#refb2x label="refb2x"} Binary to hexadecimal. Converts
+:   Binary to hexadecimal. Converts
     *string*, a string of at least one binary (**0** and/or **1**)
     digits, to an equivalent string of hexadecimal characters. The
     returned string will use uppercase Roman letters for the values A-F,
@@ -162,13 +108,13 @@ b2x()
 
 center(length \[,pad\])
 
-:   [\[refcenter\]]{#refcenter label="refcenter"}
+:  
 
     *or*
 
 centre(length \[,pad\])
 
-:   [\[refcentre\]]{#refcentre label="refcentre"}
+:   
 
     returns a string of length *length* with *string* centered in it,
     with *pad* characters added as necessary to make up the required
@@ -191,9 +137,7 @@ centre(length \[,pad\])
 
 changestr(needle, new)
 
-:   [\[refchastr\]]{#refchastr label="refchastr"}
-
-    returns a copy of *string* in which each occurrence of the *needle*
+:   returns a copy of *string* in which each occurrence of the *needle*
     string is replaced by the *new* string. Each unique
     (non-overlapping) occurrence of the *needle* string is changed,
     searching from left to right and starting from the first (leftmost)
@@ -217,7 +161,7 @@ changestr(needle, new)
 
 compare(target \[,pad\])
 
-:   [\[refcompar\]]{#refcompar label="refcompar"}
+:   
 
     returns 0 if *string* and *target* are the same. If they are not,
     the returned number is positive and is the position of the first
@@ -237,7 +181,7 @@ compare(target \[,pad\])
 
 copies(n)
 
-:   [\[refcopies\]]{#refcopies label="refcopies"} returns *n* directly
+:   returns *n* directly
     concatenated copies of *string*. *n* must be positive or 0; if 0,
     the null string is returned.
 
@@ -249,7 +193,7 @@ copies(n)
 
 copyindexed(sub)
 
-:   [\[refcopyind\]]{#refcopyind label="refcopyind"} copies the
+:   copies the
     collection of indexed sub-values (see page ) of *sub* into the
     collection associated with *string*, and returns the modified
     *string*. The resulting collection is the union of the two
@@ -279,7 +223,7 @@ copyindexed(sub)
 
 countstr(needle)
 
-:   [\[refcoustr\]]{#refcoustr label="refcoustr"} returns the count of
+:   returns the count of
     non-overlapping occurrences of the *needle* string in *string*,
     searching from left to right and starting from the first (leftmost)
     position in *string*.
@@ -297,7 +241,7 @@ countstr(needle)
 
 c2d()
 
-:   [\[refc2d\]]{#refc2d label="refc2d"}
+:   
 
     Coded character to decimal. Converts the encoding of the character
     in *string* (which must be exactly one character) to its decimal
@@ -317,7 +261,7 @@ c2d()
 
 c2x()
 
-:   [\[refc2x\]]{#refc2x label="refc2x"}
+:  
 
     Coded character to hexadecimal. Converts the encoding of the
     character in *string* (which must be exactly one character) to its
@@ -337,7 +281,7 @@ c2x()
 
 datatype(option)
 
-:   [\[refdataty\]]{#refdataty label="refdataty"}
+:   
 
     returns 1 if *string* matches the description requested with the
     *option*, or 0 otherwise. If *string* is the null string, 0 is
@@ -349,40 +293,40 @@ datatype(option)
 
     A
 
-    :   [\[refdta\]]{#refdta label="refdta"} (Alphanumeric); returns 1
+    :  (Alphanumeric); returns 1
         if *string* only contains characters from the ranges \"a-z\",
         \"A-Z\", and \"0-9\".
 
     B
 
-    :   [\[refdtb\]]{#refdtb label="refdtb"} (Binary); returns 1 if
+    :   (Binary); returns 1 if
         *string* only contains the characters \"0\" and/or \"1\".
 
     D
 
-    :   [\[refdtd\]]{#refdtd label="refdtd"} (Digits); returns 1 if
+    :   (Digits); returns 1 if
         *string* only contains characters from the range \"0-9\".
 
     L
 
-    :   [\[refdtl\]]{#refdtl label="refdtl"} (Lowercase); returns 1 if
+    :   (Lowercase); returns 1 if
         *string* only contains characters from the range \"a-z\".
 
     M
 
-    :   [\[refdtm\]]{#refdtm label="refdtm"} (Mixed case); returns 1 if
+    :   (Mixed case); returns 1 if
         *string* only contains characters from the ranges \"a-z\" and
         \"A-Z\".
 
     N
 
-    :   [\[refdtn\]]{#refdtn label="refdtn"} (Number); returns 1 if
+    :   (Number); returns 1 if
         *string* is a syntactically valid number that could be added to
         **'0'** without error,
 
     S
 
-    :   [\[refdts\]]{#refdts label="refdts"} (Symbol); returns 1 if
+    :  (Symbol); returns 1 if
         *string* only contains characters that are valid in non-numeric
         symbols (the alphanumeric characters and underscore), and does
         not start with a digit. Note that both uppercase and lowercase
@@ -390,19 +334,19 @@ datatype(option)
 
     U
 
-    :   [\[refdtu\]]{#refdtu label="refdtu"} (Uppercase); returns 1 if
+    :   (Uppercase); returns 1 if
         *string* only contains characters from the range \"A-Z\".
 
     W
 
-    :   [\[refdtw\]]{#refdtw label="refdtw"} (Whole Number); returns 1
+    :   (Whole Number); returns 1
         if *string* is a syntactically valid number that can be added to
         **'0'** without error, and whose decimal part after that
         addition, with no rounding, is zero.
 
     X
 
-    :   [\[refdtx\]]{#refdtx label="refdtx"} (heXadecimal); returns 1 if
+    :   (heXadecimal); returns 1 if
         *string* only contains characters from the ranges \"a-f\",
         \"A-F\", and \"0-9\".
 
@@ -432,7 +376,7 @@ date()
 
 delstr(n \[,length\])
 
-:   [\[refdelstr\]]{#refdelstr label="refdelstr"}
+:  
 
     returns a copy of *string* with the sub-string of *string* that
     begins at the *nth* character, and is of length *length* characters,
@@ -451,7 +395,7 @@ delstr(n \[,length\])
 
 delword(n \[,length
 
-:   )\][\[refdelword\]]{#refdelword label="refdelword"}
+:   
 
     returns a copy of *string* with the sub-string of *string* that
     starts at the *nth* word, and is of length *length* blank-delimited
@@ -472,7 +416,7 @@ delword(n \[,length
 
 d2b(\[n\])
 
-:   [\[refd2b\]]{#refd2b label="refd2b"} Decimal to binary. Returns a
+:    Decimal to binary. Returns a
     string of binary characters of length as needed or of length n,
     which is the binary representation of the decimal number. The
     returned string will use 0 and 1 characters for binary values.
@@ -506,7 +450,7 @@ d2b(\[n\])
 
 d2c()
 
-:   [\[refd2c\]]{#refd2c label="refd2c"} Decimal to coded character.
+:   Decimal to coded character.
     Converts the *string* (a *number*) to a single character, where the
     number is used as the encoding of the character.
 
@@ -524,7 +468,7 @@ d2c()
 
 d2x(\[n
 
-:   )\][\[refd2x\]]{#refd2x label="refd2x"}
+:   
 
     Decimal to hexadecimal. Returns a string of hexadecimal characters
     of length as needed or of length *n*, which is the hexadecimal
@@ -558,7 +502,7 @@ d2x(\[n
 
 exists(index)
 
-:   [\[refexists\]]{#refexists label="refexists"}
+:   
 
     returns 1 if *index* names a sub-value (see page ) of *string* that
     has explicitly been assigned a value, or 0 otherwise.
@@ -578,7 +522,7 @@ exists(index)
 
 format(\[before \[,after
 
-:   \])\][\[refformat\]]{#refformat label="refformat"}
+:   
 
     formats (lays out) *string*, which must be a number.
 
@@ -672,7 +616,7 @@ format(\[before \[,after
 
 insert(new \[,n \[,length \[,pad\]\]\])
 
-:   [\[refinsert\]]{#refinsert label="refinsert"}
+:   
 
     inserts the string *new*, padded or truncated to length *length*,
     into a copy of the target *string* after the *nth* character; the
@@ -693,7 +637,7 @@ insert(new \[,n \[,length \[,pad\]\]\])
 
 lastpos(needle \[,start\])
 
-:   [\[reflastpos\]]{#reflastpos label="reflastpos"} returns the
+:   returns the
     position of the last occurrence of the string *needle* in *string*
     (the \"haystack\"), searching from right to left. If the string
     *needle* is not found, or is the null string, 0 is returned. By
@@ -714,7 +658,7 @@ lastpos(needle \[,start\])
 
 left(length \[,pad\])
 
-:   [\[refleft\]]{#refleft label="refleft"} returns a string of length
+:   returns a string of length
     *length* containing the left-most *length* characters of *string*.
     The string is padded with *pad* characters (or truncated) on the
     right as needed. The default *pad* character is a blank. *length*
@@ -729,8 +673,7 @@ left(length \[,pad\])
 
 length()
 
-:   [\[reflength\]]{#reflength label="reflength"} returns the number of
-    characters in *string*.
+:   returns the number of characters in *string*.
 
     **Examples:**
 
