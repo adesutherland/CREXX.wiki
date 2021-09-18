@@ -682,7 +682,7 @@ length()
 
 lower(\[n \[,length\]
 
-:   )\][\[reflower\]]{#reflower label="reflower"}
+:   
 
     returns a copy of *string* with any uppercase characters in the
     sub-string of *string* that begins at the *nth* character, and is of
@@ -707,7 +707,7 @@ lower(\[n \[,length\]
 
 max(number)
 
-:   [\[refmax\]]{#refmax label="refmax"}
+:  
 
     returns the larger of *string* and *number*, which must both be
     numbers. If they compare equal (that is, when subtracted, the result
@@ -735,7 +735,7 @@ max(number)
 
 min(number)
 
-:   [\[refmin\]]{#refmin label="refmin"}
+:  
 
     returns the smaller of *string* and *number*, which must both be
     numbers. If they compare equal (that is, when subtracted, the result
@@ -763,7 +763,7 @@ min(number)
 
 overlay(new \[,n \[,length \[,pad\]\]\])
 
-:   [\[refoverlay\]]{#refoverlay label="refoverlay"} overlays the string
+:   overlays the string
     *new*, padded or truncated to length *length*, onto a copy of the
     target *string* starting at the *nth* character; the string with any
     overlays is returned. Overlays may extend beyond the end of the
@@ -784,7 +784,7 @@ overlay(new \[,n \[,length \[,pad\]\]\])
 
 pos(needle \[,start\])
 
-:   [\[refpos\]]{#refpos label="refpos"} returns the position of the
+:   returns the position of the
     string *needle*, in *string* (the \"haystack\"), searching from left
     to right. If the string *needle* is not found, or is the null
     string, 0 is returned. By default the search starts at the first
@@ -801,7 +801,7 @@ pos(needle \[,start\])
 
 reverse()
 
-:   [\[refreverse\]]{#refreverse label="refreverse"} returns a copy of
+:    returns a copy of
     *string*, swapped end for end.
 
     **Examples:**
@@ -812,7 +812,7 @@ reverse()
 
 right(length \[,pad\])
 
-:   [\[refright\]]{#refright label="refright"}
+:   
 
     returns a string of length *length* containing the right-most
     *length* characters of *string* - that is, padded with *pad*
@@ -827,7 +827,7 @@ right(length \[,pad\])
 
 sequence(final)
 
-:   [\[refsequen\]]{#refsequen label="refsequen"} returns a string of
+:   returns a string of
     all characters, in ascending order of encoding, between and
     including the character in *string* and the character in *final*.
     *string* and *final* must be single characters; if *string* is
@@ -841,7 +841,7 @@ sequence(final)
 
 sign()
 
-:   [\[refsign\]]{#refsign label="refsign"} returns a number that
+:   returns a number that
     indicates the sign of *string*, which must be a number. *string* is
     first formatted, just as though the operation \"**string+0**\" had
     been carried out with sufficient digits to avoid rounding. If the
@@ -856,7 +856,7 @@ sign()
 
 soundex()
 
-:   [\[refsoundex\]]{#refsoundex label="refsoundex"} returns the
+:  returns the
     normalized soundex value of the string. This implementation is for
     the English language.
 
@@ -866,7 +866,7 @@ soundex()
 
 space(\[n \[,pad\]\])
 
-:   [\[refspace\]]{#refspace label="refspace"} returns a copy of
+:   returns a copy of
     *string* with the blank-delimited words in *string* formatted with
     *n* (and only *n*) *pad* characters between each word. *n* must be a
     non-negative whole number. If *n* is 0, all blanks are removed.
@@ -883,7 +883,7 @@ space(\[n \[,pad\]\])
 
 strip(\[option \[,char\]\]
 
-:   )\][\[refstrip\]]{#refstrip label="refstrip"} returns a copy of
+:   returns a copy of
     *string* with Leading, Trailing, or Both leading and trailing
     characters removed, when the first character of *option* is L, T, or
     B respectively (these may be given in either uppercase or
@@ -901,7 +901,7 @@ strip(\[option \[,char\]\]
 
 substr(n \[,length \[,pad\]\])
 
-:   [\[refsubstr\]]{#refsubstr label="refsubstr"} returns the sub-string
+:   returns the sub-string
     of *string* that begins at the *nth* character, and is of length
     *length*, padded with *pad* characters if necessary. *n* must be a
     positive whole number, and *length* must be a non-negative whole
@@ -925,7 +925,7 @@ substr(n \[,length \[,pad\]\])
 
 subword(n \[,length\])
 
-:   [\[refsubword\]]{#refsubword label="refsubword"} returns the
+:   returns the
     sub-string of *string* that starts at the *nth* word, and is up to
     *length* blank-delimited words long. *n* must be a positive whole
     number; if greater than the number of words in the string then the
@@ -947,7 +947,7 @@ time()
 
 translate(tableo, tablei \[,pad\])
 
-:   [\[reftrans\]]{#reftrans label="reftrans"} returns a copy of
+:   returns a copy of
     *string* with each character in *string* either unchanged or
     translated to another character.
 
@@ -986,7 +986,7 @@ translate(tableo, tablei \[,pad\])
 
 trunc(\[n\])
 
-:   [\[reftrunc\]]{#reftrunc label="reftrunc"} returns the integer part
+:   returns the integer part
     of *string*, which must be a number, with *n* decimal places (digits
     after the decimal point). *n* must be a non-negative whole number,
     and defaults to zero.
@@ -1009,7 +1009,7 @@ trunc(\[n\])
 
 upper(\[n \[,length\]\])
 
-:   [\[refupper\]]{#refupper label="refupper"} returns a copy of
+:   returns a copy of
     *string* with any lowercase characters in the sub-string of *string*
     that begins at the *nth* character, and is of length *length*
     characters, replaced by their uppercase equivalent.
@@ -1035,7 +1035,7 @@ upper(\[n \[,length\]\])
 
 verify(reference \[,option \[,start\]\])
 
-:   [\[refverify\]]{#refverify label="refverify"} verifies that *string*
+:   verifies that *string*
     is composed only of characters from *reference*, by returning the
     position of the first character in *string* that is not also in
     *reference*. If all the characters were found in *reference*, 0 is
@@ -1065,7 +1065,7 @@ verify(reference \[,option \[,start\]\])
 
 word(n)
 
-:   [\[refword\]]{#refword label="refword"} returns the *nth*
+:   returns the *nth*
     blank-delimited word in *string*. *n* must be positive. If there are
     fewer than *n* words in *string*, the null string is returned. This
     method is exactly equivalent to *string***.subword(***n*,**1)**.
@@ -1077,7 +1077,7 @@ word(n)
 
 wordindex(n)
 
-:   [\[refwordind\]]{#refwordind label="refwordind"} returns the
+:   returns the
     character position of the *nth* blank-delimited word in *string*.
     *n* must be positive. If there are fewer than *n* words in the
     string, 0 is returned.
@@ -1089,7 +1089,7 @@ wordindex(n)
 
 wordlength(n)
 
-:   [\[refwordlen\]]{#refwordlen label="refwordlen"} returns the length
+:   returns the length
     of the *nth* blank-delimited word in *string*. *n* must be positive.
     If there are fewer than *n* words in the string, 0 is returned.
 
@@ -1101,7 +1101,7 @@ wordlength(n)
 
 wordpos(phrase \[,start\])
 
-:   [\[refwordpos\]]{#refwordpos label="refwordpos"} searches *string*
+:   searches *string*
     for the first occurrence of the sequence of blank-delimited words
     *phrase*, and returns the word number of the first word of *phrase*
     in *string*. Multiple blanks between words in either *phrase* or
@@ -1136,7 +1136,7 @@ words()
 
 x2b()
 
-:   [\[refx2b\]]{#refx2b label="refx2b"} Hexadecimal to binary. Converts
+:   Hexadecimal to binary. Converts
     *string* (a string of at least one hexadecimal characters) to an
     equivalent string of binary digits. Hexadecimal characters may be
     any decimal digit character (0-9) or any of the first six alphabetic
@@ -1153,7 +1153,7 @@ x2b()
 
 x2c()
 
-:   [\[refx2c\]]{#refx2c label="refx2c"} Hexadecimal to coded character.
+:   Hexadecimal to coded character.
     Converts the *string* (a string of hexadecimal characters) to a
     single character (packs). Hexadecimal characters may be any decimal
     digit character (0-9) or any of the first six alphabetic characters
@@ -1180,7 +1180,7 @@ x2c()
 
 x2d(\[n\])
 
-:   [\[refx2d\]]{#refx2d label="refx2d"} Hexadecimal to decimal.
+:   Hexadecimal to decimal.
     Converts the *string* (a string of hexadecimal characters) to a
     decimal number, without rounding. If *string* is the null string, 0
     is returned.
@@ -1219,9 +1219,3 @@ x2d(\[n\])
 
     The **c2d** method (see page ) can be used to convert a character to
     a decimal representation of its encoding.
-
-[^1]: *Details of the methods provided in the reference implementation
-    are included in Appendix C (see page ) .*
-
-[^2]: Unless an implementation-provided option to disallow parenthesis
-    omission is in force.
