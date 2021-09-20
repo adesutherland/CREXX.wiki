@@ -1125,7 +1125,7 @@ The built-in methods
 
 ## words()
 
-:   [\[refwords\]]{#refwords label="refwords"} returns the number of
+:   returns the number of
     blank-delimited words in *string*.
 
     **Examples:**
