@@ -2,7 +2,7 @@
 The built-in methods
 --------------------
 
-abbrev(info \[,length\])## 
+## abbrev(info \[,length\])
 
 :   returns 1 if *info* is
     equal to the leading characters of *string* and *info* is not less
@@ -29,7 +29,7 @@ abbrev(info \[,length\])##
           otherwise ...
           end
 
-abs()## 
+abs()
 
 :   returns the absolute value of
     *string*, which must be a number. Any sign is removed from the
