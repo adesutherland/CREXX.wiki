@@ -29,7 +29,7 @@ The built-in methods
           otherwise ...
           end
 
-abs()
+## abs()
 
 :   returns the absolute value of
     *string*, which must be a number. Any sign is removed from the
@@ -45,7 +45,7 @@ abs()
         '123.45E+16'.abs        == 1.2345E+18
         '- 1234567.7654321'.abs == 1234567.7654321
 
-b2d(\[n\])
+## b2d(\[n\])
 
 :   Binary to decimal. Converts
     *string*, a string of at least one binary (**0** and/or **1**)
@@ -87,7 +87,7 @@ b2d(\[n\])
         '1111000010000001'.b2d(4) == 1 
         '0000000000110001'.b2d(0) == 0
 
-b2x()
+## b2x()
 
 :   Binary to hexadecimal. Converts
     *string*, a string of at least one binary (**0** and/or **1**)
@@ -106,13 +106,13 @@ b2x()
         '101'.b2x       == '5'
         '111110000'.b2x == '1F0'
 
-center(length \[,pad\])
+## center(length \[,pad\])
 
 :  
 
     *or*
 
-centre(length \[,pad\])
+## centre(length \[,pad\])
 
 :   
 
@@ -135,7 +135,7 @@ centre(length \[,pad\])
     which avoids difficulties due to the difference between the British
     and American spellings.
 
-changestr(needle, new)
+## changestr(needle, new)
 
 :   returns a copy of *string* in which each occurrence of the *needle*
     string is replaced by the *new* string. Each unique
@@ -159,7 +159,7 @@ changestr(needle, new)
     The **countstr** method (see page ) can be used to count the number
     of changes that could be made to a string in this fashion.
 
-compare(target \[,pad\])
+## compare(target \[,pad\])
 
 :   
 
@@ -179,7 +179,7 @@ compare(target \[,pad\])
         'ab '.compare('ab','x')   == 3
         'ab-- '.compare('ab','-') == 5
 
-copies(n)
+## copies(n)
 
 :   returns *n* directly
     concatenated copies of *string*. *n* must be positive or 0; if 0,
@@ -191,7 +191,7 @@ copies(n)
         'abc'.copies(0) == ''
         ''.copies(2)    == ''
 
-copyindexed(sub)
+## copyindexed(sub)
 
 :   copies the
     collection of indexed sub-values (see page ) of *sub* into the
@@ -221,7 +221,7 @@ copyindexed(sub)
         merged['c'] == 'C'
         merged['d'] == 'def'
 
-countstr(needle)
+## countstr(needle)
 
 :   returns the count of
     non-overlapping occurrences of the *needle* string in *string*,
@@ -239,7 +239,7 @@ countstr(needle)
     The **changestr** method (see page ) can be used to change
     occurrences of *needle* to some other string.
 
-c2d()
+## c2d()
 
 :   
 
@@ -259,7 +259,7 @@ c2d()
     The **c2x** method (see page ) can be used to convert the encoding
     of a character to a hexadecimal representation.
 
-c2x()
+## c2x()
 
 :  
 
@@ -279,7 +279,7 @@ c2x()
     The **c2d** method (see page ) can be used to convert the encoding
     of a character to a decimal number.
 
-datatype(option)
+## datatype(option)
 
 :   
 
@@ -370,11 +370,11 @@ datatype(option)
     which treat extra digits whose value is in the range 0-9 as though
     they were the corresponding Arabic numeral.
 
-date()
+## date()
 
 :   see page
 
-delstr(n \[,length\])
+## delstr(n \[,length\])
 
 :  
 
@@ -393,7 +393,7 @@ delstr(n \[,length\])
         'abcde'.delstr(3,2) == 'abe'
         'abcde'.delstr(6)   == 'abcde'
 
-delword(n \[,length
+## delword(n \[,length
 
 :   
 
@@ -414,7 +414,7 @@ delword(n \[,length
         'Now is the time '.delword(3)   == 'Now is '
         'Now  time'.delword(5)          == 'Now  time'
 
-d2b(\[n\])
+## d2b(\[n\])
 
 :    Decimal to binary. Returns a
     string of binary characters of length as needed or of length n,
@@ -448,7 +448,7 @@ d2b(\[n\])
         '-127'.d2b(16) == 1111111110000001 
         '12'.d2b(0) == 
 
-d2c()
+## d2c()
 
 :   Decimal to coded character.
     Converts the *string* (a *number*) to a single character, where the
@@ -466,7 +466,7 @@ d2c()
         '247'.d2c == '7' -- EBCDIC
         '0'.d2c   == '\textbackslash 0'
 
-d2x(\[n
+## d2x(\[n
 
 :   
 
@@ -500,7 +500,7 @@ d2x(\[n
         '-127'.d2x(4) == 'FF81'
         '12'.d2x(0)   == ''
 
-exists(index)
+## exists(index)
 
 :   
 
@@ -520,7 +520,7 @@ exists(index)
         vowel.exists('b') == '0'
         vowel.exists('c') == '0'
 
-format(\[before \[,after
+## format(\[before \[,after
 
 :   
 
@@ -614,7 +614,7 @@ format(\[before \[,after
     999999999. Therefore, values for *explaces* of up to 9 should also
     be supported.
 
-insert(new \[,n \[,length \[,pad\]\]\])
+## insert(new \[,n \[,length \[,pad\]\]\])
 
 :   
 
@@ -635,7 +635,7 @@ insert(new \[,n \[,length \[,pad\]\]\])
         'abc'.insert('123',5,6,'+') == 'abc++123+++'
         'abc'.insert('123',0,5,'-') == '123--abc'
 
-lastpos(needle \[,start\])
+## lastpos(needle \[,start\])
 
 :   returns the
     position of the last occurrence of the string *needle* in *string*
@@ -656,7 +656,7 @@ lastpos(needle \[,start\])
         'abcdefghi'.lastpos('cd')    == 3
         ''.lastpos('?')              == 0
 
-left(length \[,pad\])
+## left(length \[,pad\])
 
 :   returns a string of length
     *length* containing the left-most *length* characters of *string*.
@@ -671,7 +671,7 @@ left(length \[,pad\])
         'abc d'.left(8,'.') == 'abc d...'
         'abc defg'.left(6)  == 'abc de'
 
-length()
+## length()
 
 :   returns the number of characters in *string*.
 
@@ -680,7 +680,7 @@ length()
         'abcdefgh'.length == 8
         ''.length         == 0
 
-lower(\[n \[,length\]
+## lower(\[n \[,length\]
 
 :   
 
@@ -705,7 +705,7 @@ lower(\[n \[,length\]
         'SUMB'.lower(2,2) == 'SumB'
         ''.lower          == ''
 
-max(number)
+## max(number)
 
 :  
 
@@ -733,7 +733,7 @@ max(number)
         '123456700000'.max(1234567E+5)   == '123456700000'
         '1234567E+5'.max('123456700000') == '1.234567E+11'
 
-min(number)
+## min(number)
 
 :  
 
@@ -761,7 +761,7 @@ min(number)
         '123456700000'.min(1234567E+5)   == '123456700000'
         '1234567E+5'.min('123456700000') == '1.234567E+11'
 
-overlay(new \[,n \[,length \[,pad\]\]\])
+## overlay(new \[,n \[,length \[,pad\]\]\])
 
 :   overlays the string
     *new*, padded or truncated to length *length*, onto a copy of the
@@ -782,7 +782,7 @@ overlay(new \[,n \[,length \[,pad\]\]\])
         'abcd'.overlay('qq',4)       == 'abcqq'
         'abc'.overlay('123',5,6,'+') == 'abc+123+++'
 
-pos(needle \[,start\])
+## pos(needle \[,start\])
 
 :   returns the position of the
     string *needle*, in *string* (the \"haystack\"), searching from left
@@ -799,7 +799,7 @@ pos(needle \[,start\])
         'abc def ghi'.pos(' ')   == 4
         'abc def ghi'.pos(' ',5) == 8
 
-reverse()
+## reverse()
 
 :    returns a copy of
     *string*, swapped end for end.
@@ -810,7 +810,7 @@ reverse()
         'XYZ '.reverse        == ' ZYX'
         'Tranquility'.reverse == 'ytiliuqnarT'
 
-right(length \[,pad\])
+## right(length \[,pad\])
 
 :   
 
@@ -825,7 +825,7 @@ right(length \[,pad\])
         'abc def'.right(5) == 'c def'
         '12'.right(5,'0')  == '00012'
 
-sequence(final)
+## sequence(final)
 
 :   returns a string of
     all characters, in ascending order of encoding, between and
@@ -839,7 +839,7 @@ sequence(final)
         '\\0'.sequence('\\x03')       == '\\x00\\x01\\x02\\x03'
         '\\ufffe'.sequence('\\uffff') == '\\ufffe\\uffff'
 
-sign()
+## sign()
 
 :   returns a number that
     indicates the sign of *string*, which must be a number. *string* is
@@ -854,7 +854,7 @@ sign()
         '0.0'.sign     ==  0
         ' -0.307'.sign == -1
 
-soundex()
+## soundex()
 
 :  returns the
     normalized soundex value of the string. This implementation is for
@@ -864,7 +864,7 @@ soundex()
 
         'EULER'.soundex()  == 'E460'
 
-space(\[n \[,pad\]\])
+## space(\[n \[,pad\]\])
 
 :   returns a copy of
     *string* with the blank-delimited words in *string* formatted with
@@ -881,7 +881,7 @@ space(\[n \[,pad\]\])
         'abc  def  '.space(0)     == 'abcdef'
         'abc  def  '.space(2,'+') == 'abc++def'
 
-strip(\[option \[,char\]\]
+## strip(\[option \[,char\]\]
 
 :   returns a copy of
     *string* with Leading, Trailing, or Both leading and trailing
@@ -899,7 +899,7 @@ strip(\[option \[,char\]\]
         '12.70000'.strip('t',0) == '12.7'
         '0012.700'.strip('b',0) == '12.7'
 
-substr(n \[,length \[,pad\]\])
+## substr(n \[,length \[,pad\]\])
 
 :   returns the sub-string
     of *string* that begins at the *nth* character, and is of length
@@ -923,7 +923,7 @@ substr(n \[,length \[,pad\]\])
     especially if more than one sub-string is to be extracted from a
     string.
 
-subword(n \[,length\])
+## subword(n \[,length\])
 
 :   returns the
     sub-string of *string* that starts at the *nth* word, and is up to
@@ -941,11 +941,11 @@ subword(n \[,length\])
         'Now is the  time'.subword(3)   == 'the  time'
         'Now is the  time'.subword(5)   == ''
 
-time()
+## time()
 
 :   see page
 
-translate(tableo, tablei \[,pad\])
+## translate(tableo, tablei \[,pad\])
 
 :   returns a copy of
     *string* with each character in *string* either unchanged or
@@ -984,7 +984,7 @@ translate(tableo, tablei \[,pad\])
     perhaps a date) might be re-formatted and merged with other
     characters using the **translate** method.
 
-trunc(\[n\])
+## trunc(\[n\])
 
 :   returns the integer part
     of *string*, which must be a number, with *n* decimal places (digits
@@ -1007,7 +1007,7 @@ trunc(\[n\])
         '127'.trunc(2)       == 127.00
         '0'.trunc(2)         == 0.00
 
-upper(\[n \[,length\]\])
+## upper(\[n \[,length\]\])
 
 :   returns a copy of
     *string* with any lowercase characters in the sub-string of *string*
@@ -1033,7 +1033,7 @@ upper(\[n \[,length\]\])
         'tinganon'.upper(1,1)  == 'Tinganon'
         ''.upper               == ''
 
-verify(reference \[,option \[,start\]\])
+## verify(reference \[,option \[,start\]\])
 
 :   verifies that *string*
     is composed only of characters from *reference*, by returning the
@@ -1063,7 +1063,7 @@ verify(reference \[,option \[,start\]\])
         'ABCDE'.verify('','n',3)            == 3
         'AB3CD5'.verify('1234567890','m',4) == 6
 
-word(n)
+## word(n)
 
 :   returns the *nth*
     blank-delimited word in *string*. *n* must be positive. If there are
@@ -1075,7 +1075,7 @@ word(n)
         'Now is the time'.word(3) == 'the'
         'Now is the time'.word(5) == ''
 
-wordindex(n)
+## wordindex(n)
 
 :   returns the
     character position of the *nth* blank-delimited word in *string*.
@@ -1087,7 +1087,7 @@ wordindex(n)
         'Now is the time'.wordindex(3) == 8
         'Now is the time'.wordindex(6) == 0
 
-wordlength(n)
+## wordlength(n)
 
 :   returns the length
     of the *nth* blank-delimited word in *string*. *n* must be positive.
@@ -1099,7 +1099,7 @@ wordlength(n)
         'Now comes the time'.wordlength(2) == 5
         'Now is the time'.wordlength(6)    == 0
 
-wordpos(phrase \[,start\])
+## wordpos(phrase \[,start\])
 
 :   searches *string*
     for the first occurrence of the sequence of blank-delimited words
@@ -1123,7 +1123,7 @@ wordpos(phrase \[,start\])
         'To be or not to be'.wordpos('be')     == 2
         'To be or not to be'.wordpos('be',3)   == 6
 
-words()
+## words()
 
 :   [\[refwords\]]{#refwords label="refwords"} returns the number of
     blank-delimited words in *string*.
@@ -1134,7 +1134,7 @@ words()
         ' '.words               == 0
         ''.words                == 0
 
-x2b()
+## x2b()
 
 :   Hexadecimal to binary. Converts
     *string* (a string of at least one hexadecimal characters) to an
@@ -1151,7 +1151,7 @@ x2b()
         '7'.x2b   == '0111'
         '1C1'.x2b == '000111000001'
 
-x2c()
+## x2c()
 
 :   Hexadecimal to coded character.
     Converts the *string* (a string of hexadecimal characters) to a
@@ -1178,7 +1178,7 @@ x2c()
     The **d2c** method (see page ) can be used to convert a number to
     the encoding of a character.
 
-x2d(\[n\])
+## x2d(\[n\])
 
 :   Hexadecimal to decimal.
     Converts the *string* (a string of hexadecimal characters) to a
