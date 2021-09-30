@@ -1,0 +1,59 @@
+The built-in methods planning for level C (in Level B)
+--------------------
+
+
+|name|rexx|tested|who|rxas|tested|who
+|---|---|---|---|---|---|---|
+| abbrev(string,info \[,length\])|   |   |   |   |   |
+| abs(number)|   |   |   |   |   |   |
+| address()|   |   |   |   |   |   |
+| b2d(string,\[n\])|   |   |   |   |   |   |
+| b2x(string,)|   |   |   |   |   |   |
+| center(string,length \[,pad\])|   |   |   |   |   |   |
+| centre(string,length \[,pad\])|   |   |   |   |   |   |
+| changestr(string,needle, new)|   |   |   |   |   |   |
+| compare(string,target \[,pad\])|   |   |   |   |   |   |
+| copies(string,n)|   |   |   |   |   |   |
+| countstr(string,needle)|   |   |   |   |   |   |
+| c2d(string)|   |   |   |   |   |   |
+| c2x(string)|   |   |   |   |   |   |
+| datatype(string,option)|   |   |   |   |   |   |
+| date(option)|   |   |   |   |   |   |
+| delstrstring,(n \[,length\])|   |   |   |   |   |   |
+| delword(string,n \[,length|   |   |   |   |   |   |
+| d2b(string,\[n\])|   |   |   |   |   |   |
+| d2c(string)|   |   |   |   |   |   |
+| d2x(string,\[n|   |   |   |   |   |   |
+| exists(string,index)|   |   |   |   |   |   |
+| format(number\[before \[,after|   |   |   |   |   |   |
+| insert(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
+| lastpos(string,needle \[,start\])|   |   |   |   |   |   |
+| left(string,length \[,pad\])|   |   |   |   |   |   |
+| length(string)|   |   |   |   |   |   |
+| lower(string,\[n \[,length\]|   |   |   |   |   |   |
+| max(number)|   |   |   |   |   |   |
+| min(number)|   |   |   |   |   |   |
+| overlay(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
+| pos(string,needle \[,start\])|   |   |   |   |   |   |
+| reverse(string)|   |   |   |   |   |   |
+| right(string,length \[,pad\])|   |   |   |   |   |   |
+| sequence(string,final)|   |   |   |   |   |   |
+| sign(number)|   |   |   |   |   |   |
+| soundex(string)|   |   |   |   |   |   |
+| space(string,\[n \[,pad\]\])|   |   |   |   |   |   |
+| strip(string,\[option \[,char\]\]|   |   |   |   |   |   |
+| substr(string,n \[,length \[,pad\]\])|   |   |   |   |   |   |
+| subword(string,n \[,length\])|   |   |   |   |   |   |
+| time(option)|   |   |   |   |   |   |
+| translate(string,tableo, tablei \[,pad\])|   |   |   |   |   |   |
+| trunc(string,\[n\])|   |   |   |   |   |   |
+| upper(string,\[n \[,length\]\])|   |   |   |   |   |   |
+| verify(string,reference \[,option \[,start\]\])|   |   |   |   |   |   |
+| word(string,n)|   |   |   |   |   |   |
+| wordindex(string,n)|   |   |   |   |   |   |
+| wordlength(string,n)|   |   |   |   |   |   |
+| wordpos(string,phrase \[,start\])|   |   |   |   |   |   |
+| words(string)|   |   |   |   |   |   |
+| x2b(number)|   |   |   |   |   |   |
+| x2c(number)|   |   |   |   |   |   |
+| x2d(number,\[n\])|   |   |   |   |   |   |
