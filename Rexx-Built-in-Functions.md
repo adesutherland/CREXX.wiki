@@ -4,7 +4,7 @@ The built-in methods
 
 ## abbrev(info \[,length\])
 
-:   returns 1 if *info* is
+   returns 1 if *info* is
     equal to the leading characters of *string* and *info* is not less
     than the minimum length, *length*; 0 is returned if either of these
     conditions is not met. *length* must be a non-negative whole number;
@@ -31,7 +31,7 @@ The built-in methods
 
 ## abs()
 
-:   returns the absolute value of
+   returns the absolute value of
     *string*, which must be a number. Any sign is removed from the
     number, and it is then formatted by adding zero with a digits
     setting that is either nine or, if greater, the number of digits in
@@ -47,7 +47,7 @@ The built-in methods
 
 ## b2d(\[n\])
 
-:   Binary to decimal. Converts
+   Binary to decimal. Converts
     *string*, a string of at least one binary (**0** and/or **1**)
     digits, to an equivalent string of decimal characters (a number),
     without rounding. The returned string will use digits, and will not
@@ -89,7 +89,7 @@ The built-in methods
 
 ## b2x()
 
-:   Binary to hexadecimal. Converts
+   Binary to hexadecimal. Converts
     *string*, a string of at least one binary (**0** and/or **1**)
     digits, to an equivalent string of hexadecimal characters. The
     returned string will use uppercase Roman letters for the values A-F,
@@ -108,13 +108,13 @@ The built-in methods
 
 ## center(length \[,pad\])
 
-:  
+  
 
     *or*
 
 ## centre(length \[,pad\])
 
-:   
+   
 
     returns a string of length *length* with *string* centered in it,
     with *pad* characters added as necessary to make up the required
@@ -137,7 +137,7 @@ The built-in methods
 
 ## changestr(needle, new)
 
-:   returns a copy of *string* in which each occurrence of the *needle*
+   returns a copy of *string* in which each occurrence of the *needle*
     string is replaced by the *new* string. Each unique
     (non-overlapping) occurrence of the *needle* string is changed,
     searching from left to right and starting from the first (leftmost)
@@ -181,7 +181,7 @@ The built-in methods
 
 ## copies(n)
 
-:   returns *n* directly
+   returns *n* directly
     concatenated copies of *string*. *n* must be positive or 0; if 0,
     the null string is returned.
 
@@ -193,7 +193,7 @@ The built-in methods
 
 ## copyindexed(sub)
 
-:   copies the
+   copies the
     collection of indexed sub-values (see page ) of *sub* into the
     collection associated with *string*, and returns the modified
     *string*. The resulting collection is the union of the two
@@ -223,7 +223,7 @@ The built-in methods
 
 ## countstr(needle)
 
-:   returns the count of
+   returns the count of
     non-overlapping occurrences of the *needle* string in *string*,
     searching from left to right and starting from the first (leftmost)
     position in *string*.
@@ -241,7 +241,7 @@ The built-in methods
 
 ## c2d()
 
-:   
+   
 
     Coded character to decimal. Converts the encoding of the character
     in *string* (which must be exactly one character) to its decimal
@@ -261,7 +261,7 @@ The built-in methods
 
 ## c2x()
 
-:  
+  
 
     Coded character to hexadecimal. Converts the encoding of the
     character in *string* (which must be exactly one character) to its
@@ -281,7 +281,7 @@ The built-in methods
 
 ## datatype(option)
 
-:   
+   
 
     returns 1 if *string* matches the description requested with the
     *option*, or 0 otherwise. If *string* is the null string, 0 is
@@ -376,7 +376,7 @@ The built-in methods
 
 ## delstr(n \[,length\])
 
-:  
+  
 
     returns a copy of *string* with the sub-string of *string* that
     begins at the *nth* character, and is of length *length* characters,
@@ -395,7 +395,7 @@ The built-in methods
 
 ## delword(n \[,length
 
-:   
+   
 
     returns a copy of *string* with the sub-string of *string* that
     starts at the *nth* word, and is of length *length* blank-delimited
@@ -416,7 +416,7 @@ The built-in methods
 
 ## d2b(\[n\])
 
-:    Decimal to binary. Returns a
+    Decimal to binary. Returns a
     string of binary characters of length as needed or of length n,
     which is the binary representation of the decimal number. The
     returned string will use 0 and 1 characters for binary values.
@@ -450,7 +450,7 @@ The built-in methods
 
 ## d2c()
 
-:   Decimal to coded character.
+   Decimal to coded character.
     Converts the *string* (a *number*) to a single character, where the
     number is used as the encoding of the character.
 
@@ -468,7 +468,7 @@ The built-in methods
 
 ## d2x(\[n
 
-:   
+   
 
     Decimal to hexadecimal. Returns a string of hexadecimal characters
     of length as needed or of length *n*, which is the hexadecimal
@@ -502,7 +502,7 @@ The built-in methods
 
 ## exists(index)
 
-:   
+   
 
     returns 1 if *index* names a sub-value (see page ) of *string* that
     has explicitly been assigned a value, or 0 otherwise.
@@ -522,7 +522,7 @@ The built-in methods
 
 ## format(\[before \[,after
 
-:   
+   
 
     formats (lays out) *string*, which must be a number.
 
@@ -616,7 +616,7 @@ The built-in methods
 
 ## insert(new \[,n \[,length \[,pad\]\]\])
 
-:   
+   
 
     inserts the string *new*, padded or truncated to length *length*,
     into a copy of the target *string* after the *nth* character; the
@@ -637,7 +637,7 @@ The built-in methods
 
 ## lastpos(needle \[,start\])
 
-:   returns the
+   returns the
     position of the last occurrence of the string *needle* in *string*
     (the \"haystack\"), searching from right to left. If the string
     *needle* is not found, or is the null string, 0 is returned. By
@@ -658,7 +658,7 @@ The built-in methods
 
 ## left(length \[,pad\])
 
-:   returns a string of length
+   returns a string of length
     *length* containing the left-most *length* characters of *string*.
     The string is padded with *pad* characters (or truncated) on the
     right as needed. The default *pad* character is a blank. *length*
@@ -673,7 +673,7 @@ The built-in methods
 
 ## length()
 
-:   returns the number of characters in *string*.
+   returns the number of characters in *string*.
 
     **Examples:**
 
@@ -682,7 +682,7 @@ The built-in methods
 
 ## lower(\[n \[,length\]
 
-:   
+   
 
     returns a copy of *string* with any uppercase characters in the
     sub-string of *string* that begins at the *nth* character, and is of
@@ -707,7 +707,7 @@ The built-in methods
 
 ## max(number)
 
-:  
+  
 
     returns the larger of *string* and *number*, which must both be
     numbers. If they compare equal (that is, when subtracted, the result
@@ -735,7 +735,7 @@ The built-in methods
 
 ## min(number)
 
-:  
+  
 
     returns the smaller of *string* and *number*, which must both be
     numbers. If they compare equal (that is, when subtracted, the result
@@ -763,7 +763,7 @@ The built-in methods
 
 ## overlay(new \[,n \[,length \[,pad\]\]\])
 
-:   overlays the string
+   overlays the string
     *new*, padded or truncated to length *length*, onto a copy of the
     target *string* starting at the *nth* character; the string with any
     overlays is returned. Overlays may extend beyond the end of the
@@ -784,7 +784,7 @@ The built-in methods
 
 ## pos(needle \[,start\])
 
-:   returns the position of the
+   returns the position of the
     string *needle*, in *string* (the \"haystack\"), searching from left
     to right. If the string *needle* is not found, or is the null
     string, 0 is returned. By default the search starts at the first
@@ -801,7 +801,7 @@ The built-in methods
 
 ## reverse()
 
-:    returns a copy of
+    returns a copy of
     *string*, swapped end for end.
 
     **Examples:**
@@ -812,7 +812,7 @@ The built-in methods
 
 ## right(length \[,pad\])
 
-:   
+   
 
     returns a string of length *length* containing the right-most
     *length* characters of *string* - that is, padded with *pad*
@@ -827,7 +827,7 @@ The built-in methods
 
 ## sequence(final)
 
-:   returns a string of
+   returns a string of
     all characters, in ascending order of encoding, between and
     including the character in *string* and the character in *final*.
     *string* and *final* must be single characters; if *string* is
@@ -841,7 +841,7 @@ The built-in methods
 
 ## sign()
 
-:   returns a number that
+   returns a number that
     indicates the sign of *string*, which must be a number. *string* is
     first formatted, just as though the operation \"**string+0**\" had
     been carried out with sufficient digits to avoid rounding. If the
@@ -856,7 +856,7 @@ The built-in methods
 
 ## soundex()
 
-:  returns the
+  returns the
     normalized soundex value of the string. This implementation is for
     the English language.
 
@@ -866,7 +866,7 @@ The built-in methods
 
 ## space(\[n \[,pad\]\])
 
-:   returns a copy of
+   returns a copy of
     *string* with the blank-delimited words in *string* formatted with
     *n* (and only *n*) *pad* characters between each word. *n* must be a
     non-negative whole number. If *n* is 0, all blanks are removed.
@@ -883,7 +883,7 @@ The built-in methods
 
 ## strip(\[option \[,char\]\]
 
-:   returns a copy of
+   returns a copy of
     *string* with Leading, Trailing, or Both leading and trailing
     characters removed, when the first character of *option* is L, T, or
     B respectively (these may be given in either uppercase or
@@ -901,7 +901,7 @@ The built-in methods
 
 ## substr(n \[,length \[,pad\]\])
 
-:   returns the sub-string
+   returns the sub-string
     of *string* that begins at the *nth* character, and is of length
     *length*, padded with *pad* characters if necessary. *n* must be a
     positive whole number, and *length* must be a non-negative whole
@@ -925,7 +925,7 @@ The built-in methods
 
 ## subword(n \[,length\])
 
-:   returns the
+   returns the
     sub-string of *string* that starts at the *nth* word, and is up to
     *length* blank-delimited words long. *n* must be a positive whole
     number; if greater than the number of words in the string then the
@@ -947,7 +947,7 @@ The built-in methods
 
 ## translate(tableo, tablei \[,pad\])
 
-:   returns a copy of
+   returns a copy of
     *string* with each character in *string* either unchanged or
     translated to another character.
 
@@ -986,7 +986,7 @@ The built-in methods
 
 ## trunc(\[n\])
 
-:   returns the integer part
+   returns the integer part
     of *string*, which must be a number, with *n* decimal places (digits
     after the decimal point). *n* must be a non-negative whole number,
     and defaults to zero.
@@ -1009,7 +1009,7 @@ The built-in methods
 
 ## upper(\[n \[,length\]\])
 
-:   returns a copy of
+   returns a copy of
     *string* with any lowercase characters in the sub-string of *string*
     that begins at the *nth* character, and is of length *length*
     characters, replaced by their uppercase equivalent.
@@ -1035,7 +1035,7 @@ The built-in methods
 
 ## verify(reference \[,option \[,start\]\])
 
-:   verifies that *string*
+   verifies that *string*
     is composed only of characters from *reference*, by returning the
     position of the first character in *string* that is not also in
     *reference*. If all the characters were found in *reference*, 0 is
@@ -1065,7 +1065,7 @@ The built-in methods
 
 ## word(n)
 
-:   returns the *nth*
+   returns the *nth*
     blank-delimited word in *string*. *n* must be positive. If there are
     fewer than *n* words in *string*, the null string is returned. This
     method is exactly equivalent to *string***.subword(***n*,**1)**.
@@ -1077,7 +1077,7 @@ The built-in methods
 
 ## wordindex(n)
 
-:   returns the
+   returns the
     character position of the *nth* blank-delimited word in *string*.
     *n* must be positive. If there are fewer than *n* words in the
     string, 0 is returned.
@@ -1089,7 +1089,7 @@ The built-in methods
 
 ## wordlength(n)
 
-:   returns the length
+   returns the length
     of the *nth* blank-delimited word in *string*. *n* must be positive.
     If there are fewer than *n* words in the string, 0 is returned.
 
@@ -1101,7 +1101,7 @@ The built-in methods
 
 ## wordpos(phrase \[,start\])
 
-:   searches *string*
+   searches *string*
     for the first occurrence of the sequence of blank-delimited words
     *phrase*, and returns the word number of the first word of *phrase*
     in *string*. Multiple blanks between words in either *phrase* or
@@ -1125,7 +1125,7 @@ The built-in methods
 
 ## words()
 
-:   returns the number of
+   returns the number of
     blank-delimited words in *string*.
 
     **Examples:**
@@ -1136,7 +1136,7 @@ The built-in methods
 
 ## x2b()
 
-:   Hexadecimal to binary. Converts
+   Hexadecimal to binary. Converts
     *string* (a string of at least one hexadecimal characters) to an
     equivalent string of binary digits. Hexadecimal characters may be
     any decimal digit character (0-9) or any of the first six alphabetic
@@ -1153,7 +1153,7 @@ The built-in methods
 
 ## x2c()
 
-:   Hexadecimal to coded character.
+   Hexadecimal to coded character.
     Converts the *string* (a string of hexadecimal characters) to a
     single character (packs). Hexadecimal characters may be any decimal
     digit character (0-9) or any of the first six alphabetic characters
@@ -1180,7 +1180,7 @@ The built-in methods
 
 ## x2d(\[n\])
 
-:   Hexadecimal to decimal.
+   Hexadecimal to decimal.
     Converts the *string* (a string of hexadecimal characters) to a
     decimal number, without rounding. If *string* is the null string, 0
     is returned.
