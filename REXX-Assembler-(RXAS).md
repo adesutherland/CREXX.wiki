@@ -296,9 +296,68 @@ This ordering allows a dynamic numbers of arguments.
 #### cREXX Calling Convention
 
 All arguments within RXAS are pass by reference, therefore arguments needs to be copied to another register if pass by reference is not wanted. 
-This approach is a way to support moves rather than copies - especially important to avoid slow object and string copies.*
+This approach is a way to support moves rather than copies - especially important to avoid slow object and string copies.
 
+**Register Type Flag Byte Values**
 
+The register typeflag is used to optimise function arguments.
+
+* Bit 1 - REGTP_VAL - Used for optional arguments ONLY, set (1) means the register has a specified value
+
+* Bit 2 - REGTP_NOTSYM - Used for "pass be value" large (strings, objects) registers ONLY, set (2) means that
+it is not a symbol so does not need copying as even if it is changed the caller will not use its original value. 
+Note: Small registers (int, float) are always copied as this is faster than setting and checking this flag anyway
+
+The following examples demonstrate the calling convention.
+
+**Basic Call by Reference**
+
+REXX Program
+<pre>
+/* test appendchar */
+options levelb
+
+a = 4
+call func a
+say a
+
+func: procedure = .int
+  arg expose x = .int
+  x = x * 2
+  return 0
+</pre>
+Annotated Generated RXAS
+<pre>
+/*
+ * cREXX COMPILER VERSION : cREXX F0034
+ * SOURCE                 : scratch
+ * BUILT                  : 2021-10-02 17:00:02
+ */
+
+.globals=0
+
+main() .locals=5 .expose=scratch.main
+   * Line 3: a = 4
+   load r1,4
+   * Line 4: call func a
+   * Line 4: func a
+   load r2,1                 <b>* Indicated that there is one Argument</b>
+   swap r3,r1                <b>* Moves the register for the call (i.e. after r2)</b>
+   call r4,func(),r2
+   swap r1,r3                <b>* Moves the register back</b>
+   * Line 5: say a
+   itos r1
+   say r1
+   * Line 5: 
+   ret 0
+
+func() .locals=1 .expose=scratch.func
+   * Line 8: x = .int
+   * Line 9: x = x * 2
+   imult a1,a1,2             <b>* Pass by reference - so nothing extra needs to be done</b>     
+   * Line 10: return 0
+   ret 0
+</pre>
 
 #### REXX Language Consideration
 The previous is how the Assembler works; at the REXX level the argument list starts with
