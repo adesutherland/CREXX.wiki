@@ -28,7 +28,7 @@ The built-in methods planning for level C (in Level B)
 | format(number\[before \[,after|   |   |   |   |   |   |
 | insert(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
 | lastpos(string,needle \[,start\])|   |   |   |   |   |   |
-| left(string,length \[,pad\])|   |   |   |   |   |   |
+| left(string,length \[,pad\])|   |   |   | Y  |   |  RJ |
 | length(string)|   |   |   |   |   |   |
 | lower(string,\[n \[,length\]|   |   |   |   |   |   |
 | max(number)|   |   |   |   |   |   |
@@ -36,7 +36,7 @@ The built-in methods planning for level C (in Level B)
 | overlay(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
 | pos(string,needle \[,start\])|   |   |   |   |   |   |
 | reverse(string)|   |   |   |   |   |   |
-| right(string,length \[,pad\])|   |   |   |   |   |   |
+| right(string,length \[,pad\])|   |   |   | Y  |   | RJ  |
 | sequence(string,final)|   |   |   |   |   |   |
 | sign(number)|   |   |   |   |   |   |
 | soundex(string)|   |   |   |   |   |   |
@@ -49,11 +49,11 @@ The built-in methods planning for level C (in Level B)
 | trunc(string,\[n\])|   |   |   |   |   |   |
 | upper(string,\[n \[,length\]\])|   |   |   |   |   |   |
 | verify(string,reference \[,option \[,start\]\])|   |   |   |   |   |   |
-| word(string,n)|   |   |   | Y  |   |   |
-| wordindex(string,n)|   |   |  Y |   |   |   |
+| word(string,n)|   |   |   | Y  |   |  PJ |
+| wordindex(string,n)|   |   |  | Y  |   | PJ  |
 | wordlength(string,n)|   |   |   |   |   |   |
 | wordpos(string,phrase \[,start\])|   |   |   |   |   |   |
-| words(string)|   |   |   | Y |   |   |
+| words(string)|   |   |   | Y |   | PJ  |
 | x2b(number)|   |   |   |   |   |   |
 | x2c(number)|   |   |   |   |   |   |
 | x2d(number,\[n\])|   |   |   |   |   |   |
