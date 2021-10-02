@@ -34,7 +34,7 @@ The built-in methods planning for level C (in Level B)
 | max(number)|   |   |   |   |   |   |
 | min(number)|   |   |   |   |   |   |
 | overlay(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
-| pos(string,needle \[,start\])|   |   |   |   |   |   |
+| pos(string,needle \[,start\])|   |   |   | Y |   | PJ  |
 | reverse(string)|   |   |   |   |   |   |
 | right(string,length \[,pad\])|   |   |   | Y  |   | RJ  |
 | sequence(string,final)|   |   |   |   |   |   |
