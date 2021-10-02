@@ -27,7 +27,7 @@ The built-in methods planning for level C (in Level B)
 | exists(string,index)|   |   |   |   |   |   |
 | format(number\[before \[,after|   |   |   |   |   |   |
 | insert(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
-| lastpos(string,needle \[,start\])|   |   |   |   |   |   |
+| lastpos(string,needle \[,start\])|   |   |   | Y  |   |  PJ |
 | left(string,length \[,pad\])|   |   |   | Y  |   |  RJ |
 | length(string)|   |   |   |   |   |   |
 | lower(string,\[n \[,length\]|   |   |   |   |   |   |
@@ -42,7 +42,7 @@ The built-in methods planning for level C (in Level B)
 | soundex(string)|   |   |   |   |   |   |
 | space(string,\[n \[,pad\]\])|   |   |   |   |   |   |
 | strip(string,\[option \[,char\]\]|   |   |   |   |   |   |
-| substr(string,n \[,length \[,pad\]\])|   |   |   | Y  |   | RJ  |
+| substr(string,n \[,length \[,pad\]\])| Y  |   | AS  | Y  |   | RJ  |
 | subword(string,n \[,length\])|   |   |   |  Y |   | PJ  |
 | time(option)|   |   |   |   |   |   |
 | translate(string,tableo, tablei \[,pad\])|   |   |   |   |   |   |
