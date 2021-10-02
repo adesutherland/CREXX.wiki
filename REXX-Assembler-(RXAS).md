@@ -197,25 +197,15 @@ glink secondary_reg, global_reg_num * Links secondary_reg to the global register
 ```
 ### Dynamic Type Instructions
 
-The compiler will be able to manage which registers have what values most of the time but there will be certain dynamic situations where the value type is not known (we will know details of this better with experience but let's predict the future problem now!)
-
-To handle this the compiler can use the reisters type flag,
-
-* gettp reg - This gets the type flag value (combined 0=unset, 1=string, 2=decimal, 4=float, 8=integer, 16=object)
-
-* getandtp reg, reg - This gets the flag value and does a bitwise AND on it so that a particular type can be checked
-
-* settp reg - sets the flag
-
-* setortp reg - sets the flag by doing a bitwise OR on it so that an additional particular type can be set
-
-The following instructions are the only ones that actually use the flag. Other than these it is up to the compiler to generate the right code to process the type flag.
-
-These convert the value to integer, string etc. from whatever is the most appropriate value determined by the type flag
-* toi reg
-* tos reg
-* tof reg
-* tod reg
+The compiler will be able to manage which registers have what values most of the time but there will be certain dynamic situations where the value type or status is not known. To handle this the compiler use the registers type flag:
+```
+gettp - gets the register type flag (op1 = op2.typeflag)
+settp - sets the register type flag (op1.typeflag = op2)
+setortp - or the register type flag (op1.typeflag = op1.typeflag || op2)
+brtpt - if op2.typeflag true then goto op1
+brtpandt - if op2.typeflag && op3 true then goto op1
+```
+The typeflag is a 64bit integer and its usage is defined by convention only (see arguments section).
 
 ### Dynamic Procedure Pointers
 
@@ -291,20 +281,24 @@ means that the called function has its own set of registers.
 
 The function header defines how many registers (called
 locals) the function can access - for practical purposes we can consider that 
-any number of registers can be assigned to a function (especially on a 
-64-bit system!).
+any number of registers can be assigned to a function.
 
-In a function with `n` locals
-* R1 ... Rn - are registers to be used by the function
-* R(n+1) holds the number of arguments (a)
-* R(n+2) ... R(n+a+1) holds the arguments
+In addition, each file defines a number of global registers that can be shared between procedures.
+
+In a function with 'a' arguments, 'n' locals, and 'm' globals: 
+* R0 ... R(n-1) - are local registers to be used by the function
+* R(n) ... R(n+m-1) - are the global registers, i.e. g(0) ... g(m-1)
+* R(n+m) - holds the number of arguments (a)
+* R(n+m+1) ... R(n+m+a) holds the arguments, i.e. a(1) ... a(a)
 
 This ordering allows a dynamic numbers of arguments. 
 
-*Note that all arguments are pass by reference, therefore arguments needs to be copied
-to another register by the caller or the callee if pass by reference is not wanted. 
-This approach is a way to support moves rather than copies - especially 
-important to avoid slow object and string copies.*
+#### cREXX Calling Convention
+
+All arguments within RXAS are pass by reference, therefore arguments needs to be copied to another register if pass by reference is not wanted. 
+This approach is a way to support moves rather than copies - especially important to avoid slow object and string copies.*
+
+
 
 #### REXX Language Consideration
 The previous is how the Assembler works; at the REXX level the argument list starts with
