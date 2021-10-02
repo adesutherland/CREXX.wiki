@@ -43,17 +43,17 @@ The built-in methods planning for level C (in Level B)
 | space(string,\[n \[,pad\]\])|   |   |   |   |   |   |
 | strip(string,\[option \[,char\]\]|   |   |   |   |   |   |
 | substr(string,n \[,length \[,pad\]\])|   |   |   |   |   |   |
-| subword(string,n \[,length\])|   |   |   |   |   |   |
+| subword(string,n \[,length\])|   |   |   |  Y | PJ  |   |
 | time(option)|   |   |   |   |   |   |
 | translate(string,tableo, tablei \[,pad\])|   |   |   |   |   |   |
 | trunc(string,\[n\])|   |   |   |   |   |   |
 | upper(string,\[n \[,length\]\])|   |   |   |   |   |   |
 | verify(string,reference \[,option \[,start\]\])|   |   |   |   |   |   |
-| word(string,n)|   |   |   |   |   |   |
-| wordindex(string,n)|   |   |   |   |   |   |
+| word(string,n)|   |   |   | Y  |   |   |
+| wordindex(string,n)|   |   |  Y |   |   |   |
 | wordlength(string,n)|   |   |   |   |   |   |
 | wordpos(string,phrase \[,start\])|   |   |   |   |   |   |
-| words(string)|   |   |   |   |   |   |
+| words(string)|   |   |   | Y |   |   |
 | x2b(number)|   |   |   |   |   |   |
 | x2c(number)|   |   |   |   |   |   |
 | x2d(number,\[n\])|   |   |   |   |   |   |
