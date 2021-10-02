@@ -42,8 +42,8 @@ The built-in methods planning for level C (in Level B)
 | soundex(string)|   |   |   |   |   |   |
 | space(string,\[n \[,pad\]\])|   |   |   |   |   |   |
 | strip(string,\[option \[,char\]\]|   |   |   |   |   |   |
-| substr(string,n \[,length \[,pad\]\])|   |   |   |   |   |   |
-| subword(string,n \[,length\])|   |   |   |  Y | PJ  |   |
+| substr(string,n \[,length \[,pad\]\])|   |   |   | Y  |   | RJ  |
+| subword(string,n \[,length\])|   |   |   |  Y |   | PJ  |
 | time(option)|   |   |   |   |   |   |
 | translate(string,tableo, tablei \[,pad\])|   |   |   |   |   |   |
 | trunc(string,\[n\])|   |   |   |   |   |   |
