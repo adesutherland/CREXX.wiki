@@ -641,9 +641,11 @@ l43a:                        <b>* Because x is a constant there is no need to wo
 
 #### Arbitrary number of arguments with ...
 
-TO BE IMPLEMENTED (requires arrays)
+**TO BE IMPLEMENTED** (requires arrays)
 
 #### EXPOSE
+
+**TO BE IMPLEMENTED**
 
 Syntax candy to provide familiar (but not the same) EXPOSE experience for REXX programmers.
 
