@@ -359,6 +359,81 @@ func() .locals=1 .expose=scratch.func
    ret 0
 </pre>
 
+**Optional Call by Reference**
+
+REXX Program
+<pre>
+/* test appendchar */
+options levelb
+
+a = 4
+call func a                  <b>/* Optional argument specified */</b>
+say a
+
+call func                    <b>/* Optional argument not specified */</b>
+
+func: procedure = .int
+  arg expose x = 0           <b>/* Expose makes the argument as pass by reference */</b>
+  x = x * 2
+  return 0
+</pre>
+Annotated Generated RXAS
+<pre>
+/*
+ * cREXX COMPILER VERSION : cREXX F0034
+ * SOURCE                 : scratch
+ * BUILT                  : 2021-10-02 17:41:44
+ */
+
+.globals=0
+
+main() .locals=6 .expose=scratch.main
+   * Line 3: a = 4
+   load r1,4
+   * Line 4: call func a
+   * Line 4: func a
+   load r2,1
+   imult a1,a1,2
+   settp r1,1                <b>* Set the typeflag to REGTP_VAL (1) indicating the value is specified </b>
+   swap r3,r1                <b>* The swap of registers also included the flags - the compiler does it this way round</b>
+   call r4,func(),r2
+   swap r1,r3
+   * Line 5: say a
+   itos r1
+   say r1
+   * Line 7: call func
+   * Line 7: func
+   load r2,1
+   settp r3,0                <b>* Set the typeflag to 0 - resetting REGTP_VAL - indicating the value is NOT specified</b>
+                             <b>* Note the compiler does not need to do a swap as it sets the flag on the r3 register</b>
+   call r5,func(),r2
+   * Line 7: 
+   ret 0
+
+func() .locals=1 .expose=scratch.func
+   * Line 10: x = 0          <b>* Branches on the REGTP_VAL (1) bit - if it is not set the default value is used</b>
+   brtpandt l15a,a1,1
+   load a1,0
+l15a:
+   * Line 11: x = x * 2
+   imult a1,a1,2
+   * Line 12: return 0
+   ret 0
+</pre>
+
+
+**XXX**
+
+REXX Program
+<pre>
+</pre>
+Annotated Generated RXAS
+<pre>
+</pre>
+
+
+
+
 #### REXX Language Consideration
 The previous is how the Assembler works; at the REXX level the argument list starts with
 exposed variables (exposed variables are essentially pass by reference arguments). 
