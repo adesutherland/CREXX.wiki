@@ -524,6 +524,137 @@ l39a:                        <b>* In func2 there is no need to copy x as it is n
    ret 0
 </pre>
 
+**Call By Value Strings and Optimisations (optional arguments)**
+
+In this example, REGTP_NOTSYM is used as the parameter is an string in optional arguments.
+
+REXX Program
+<pre>
+call func a                  <b>/* Call function with a variable */</b>
+
+/* Test Call By Value Strings and Optimisations (optional arguments) */
+options levelb
+
+a = "Peter"
+call func a
+a = a "and René"
+say a "were here"
+
+call func
+
+call func "Mike"
+
+call func2 "Mike"
+
+func: procedure = .int
+  arg x = "Adrian"
+  x = x "likes cREXX level B"
+  say x
+  return 0
+
+func2: procedure = .int
+  arg x = "Adrian"
+  say x "in func 2"
+  return 0
+</pre>
+
+Annotated Generated RXAS
+<pre>
+/*
+ * cREXX COMPILER VERSION : cREXX F0034
+ * SOURCE                 : scratch
+ * BUILT                  : 2021-10-03 12:56:52
+ */
+
+.globals=0
+
+main() .locals=8 .expose=scratch.main
+   * Line 3: a = "Peter"
+   load r1,"Peter"
+   * Line 4: call func a
+   * Line 4: func a
+   load r2,1
+   settp r1,1                <b>* Set the REGTP_VAL flag as the value is present</b>
+   swap r3,r1
+   call r4,func(),r2
+   swap r1,r3
+   * Line 5: a = a "and René"
+   sconcat r1,r1,"and René"  <b>* Make sure 'a' is not a constant</b>
+   * Line 6: say a "were here"
+   sconcat r3,r1,"were here"
+   say r3
+   * Line 8: call func
+   * Line 8: func
+   load r2,1
+   settp r3,2                <b>* This resets REGTP_VAL as there is no specified argument and</b> 
+                             <b>* sets REGTP_NOTSYM flag as the argument is not a variable.</b>
+                             <b>* Setting REGTP_NOTSYM is arguably pedantic and unnecessary but this is what the compiler does</b>
+   call r5,func(),r2
+   * Line 10: call func "Mike"
+   * Line 10: func "Mike"
+   load r2,1
+   load r3,"Mike"
+   settp r3,3                <b>* This sets both REGTP_VAL (there is an argument) and REGTP_NOTSYM (it is not a symbol)</b>
+   call r6,func(),r2
+   * Line 12: call func2 "Mike"
+   * Line 12: func2 "Mike"
+   load r2,1                 <b>* Calls func2() in the same way</b>
+   load r3,"Mike"
+   settp r3,3                <b>* This sets both REGTP_VAL and REGTP_NOTSYM</b>
+   call r7,func2(),r2
+   * Line 12: 
+   ret 0
+
+func() .locals=2 .expose=scratch.func
+   * Line 15: x = "Adrian"
+   brtpandt l28a,a1,1
+   load r1,"Adrian"
+   br l28d
+l28a:
+   brtpandt l28c,a1,2
+   scopy r1,a1
+   br l28d
+l28c:
+   swap r1,a1
+l28d:
+   * Line 16: x = x "likes cREXX level B"
+   sconcat r1,r1,"likes cREXX level B"
+   * Line 17: say x
+   say r1
+   * Line 18: return 0
+   ret 0
+
+func2() .locals=2 .expose=scratch.func2
+   * Line 21: x = "Adrian"
+   brtpandt l43a,a1,1
+   load a1,"Adrian"
+l43a:
+   * Line 22: say x "in func 2"
+   sconcat r1,a1,"in func 2"
+   say r1
+   * Line 23: return 0
+   ret 0
+</pre>
+
+
+**Call By Value Strings and Optimisations (mandatory arguments)**
+
+In this example, REGTP_NOTSYM is used as the parameter is an string in mandatory arguments.
+
+REXX Program
+<pre>
+call func a                  <b>/* Call function with a variable */</b>
+</pre>
+
+Annotated Generated RXAS
+<pre>
+   settp r1,1                <b>* Set the REGTP_VAL flag as the value is present</b>
+</pre>
+
+
+
+
+
 #### REXX Language Consideration
 The previous is how the Assembler works; at the REXX level the argument list starts with
 exposed variables (exposed variables are essentially pass by reference arguments). 
