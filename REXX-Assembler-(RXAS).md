@@ -298,15 +298,21 @@ This ordering allows a dynamic numbers of arguments.
 All arguments within RXAS are pass by reference, therefore arguments needs to be copied to another register if pass by reference is not wanted. 
 This approach is a way to support moves rather than copies - especially important to avoid slow object and string copies.
 
+It is mandatory to use this calling convention between REXX and RXAS procedures. Although not necessary, it is recommended to also use this convention between RXAS procedures.
+
+In this convention the caller is responsible for setting argument registers' typeflag. This is used to indicate if an optional argument is present, and if a pass-by-value string or object argument needs preserving.
+
+The callee (procedure) is responsible for applying default values for optional arguments, and for ensuring that pass-by-value arguments are kept constant (so they are not changed, effecting the caller logic) if required. The callee uses the typeflag for this.   
+
 **Register Type Flag Byte Values**
 
 The register typeflag is used to optimise function arguments.
 
-* Bit 1 - REGTP_VAL - Used for optional arguments ONLY, set (1) means the register has a specified value
+* Bit 1 - REGTP_VAL - ONLY used for optional arguments; setting (1) means the register has a specified value
 
-* Bit 2 - REGTP_NOTSYM - Used for "pass be value" large (strings, objects) registers ONLY, set (2) means that
-it is not a symbol so does not need copying as even if it is changed the caller will not use its original value. 
-Note: Small registers (int, float) are always copied as this is faster than setting and checking this flag anyway
+* Bit 2 - REGTP_NOTSYM - ONLY used for "pass be value" and ONLY large (strings, objects) registers; setting (2) means that
+it is not a symbol so does not need copying as even if it is changed as the caller will not use its original value. 
+Note: Small registers (int, float) are always copied as this is faster than setting and checking this flag; the REGTP_NOTSYM flag is not set or read for integers and floats.
 
 The following examples demonstrate the calling convention.
 
@@ -314,7 +320,7 @@ The following examples demonstrate the calling convention.
 
 REXX Program
 <pre>
-/* test appendchar */
+/* Test Basic Call by Reference */
 options levelb
 
 a = 4
@@ -363,7 +369,7 @@ func() .locals=1 .expose=scratch.func
 
 REXX Program
 <pre>
-/* test appendchar */
+/* Test Optional Call by Reference */
 options levelb
 
 a = 4
@@ -421,18 +427,102 @@ l15a:
    ret 0
 </pre>
 
+**Call By Value Integer and Optimisations**
 
-**XXX**
+In this example, REGTP_NOTSYM is not used as the parameter is an integer.
 
 REXX Program
 <pre>
+/* Test Call By Value Integer and Optimisations */
+options levelb
+
+a = 4
+call func a                  <b>/* Call function with a variable */</b>
+a = a + 1                    <b>/* The variable is not a constant - it needs preserving and should not be turned to a constant */</b>
+say a
+
+call func                    <b>/* Optional argument not specified */</b>
+
+call func 4                  <b>/* Call function with a constant */</b>
+
+call func2 4                 <b>/* Call function func2 with a constant */</b>
+
+func: procedure = .int
+  arg x = 0                  <b>/* Pass by value */</b>
+  x = x * 2                  <b>/* Argument is changed - the called must not be impacted by this modification */</b>
+  return 0
+
+func2: procedure = .int      <b>/* In this function x is a constant */</b>
+  arg x = 0
+  return 0
 </pre>
+
 Annotated Generated RXAS
 <pre>
+/*
+ * cREXX COMPILER VERSION : cREXX F0034
+ * SOURCE                 : scratch
+ * BUILT                  : 2021-10-02 20:59:44
+ */
+
+.globals=0
+
+main() .locals=7 .expose=scratch.main
+   * Line 3: a = 4
+   load r1,4
+   * Line 4: call func a
+   * Line 4: func a
+   load r2,1
+   settp r1,1                <b>* Set the REGTP_VAL flag as the value is present</b>
+   swap r3,r1
+   call r4,func(),r2
+   swap r1,r3
+   * Line 5: a = a + 1
+   iadd r1,r1,1
+   * Line 6: say a
+   itos r1
+   say r1
+   * Line 8: call func
+   * Line 8: func
+   load r2,1
+   settp r3,0                <b>* Reset the REGTP_VAL flag as the value is NOT present</b>
+   call r5,func(),r2
+   * Line 10: call func 4
+   * Line 10: func 4
+   load r2,1
+   load r3,4
+   settp r3,1                <b>* Set the REGTP_VAL flag as the value is present. Note that REGTP_NOTSYM is not used</b>
+   call r6,func(),r2
+   * Line 12: call func2 4   <b>* Call function 2 the same way</b>
+   * Line 12: func2 4
+   load r2,1
+   load r3,4
+   settp r3,1
+   call r7,func2(),r2
+   * Line 12: 
+   ret 0
+
+func() .locals=2 .expose=scratch.func
+   * Line 13: x = 0
+   brtpandt l23a,a1,1        <b>* Check REGTP_VAL</b>
+   load r1,0                 <b>* Default Value</b>
+   br l23b
+l23a:
+   icopy r1,a1               <b>* Always copy the integer value (fast) to protect the caller from the change to x</b>
+l23b:
+   * Line 14: x = x * 2
+   imult r1,r1,2
+   * Line 15: return 0
+   ret 0
+
+func2() .locals=1 .expose=scratch.func2
+   * Line 20: x = 0
+   brtpandt l39a,a1,1
+   load a1,0
+l39a:                        <b>* In func2 there is no need to copy x as it is not changed anyway</b>
+   * Line 21: return 0
+   ret 0
 </pre>
-
-
-
 
 #### REXX Language Consideration
 The previous is how the Assembler works; at the REXX level the argument list starts with
