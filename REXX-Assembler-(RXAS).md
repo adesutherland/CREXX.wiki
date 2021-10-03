@@ -205,7 +205,7 @@ setortp - or the register type flag (op1.typeflag = op1.typeflag || op2)
 brtpt - if op2.typeflag true then goto op1
 brtpandt - if op2.typeflag && op3 true then goto op1
 ```
-The typeflag is a 64bit integer and its usage is defined by convention only (see arguments section).
+The typeflag is a 64bit integer and its usage is defined by convention only [see cREXX Calling Convention](#crexx-calling-convention).
 
 ### Dynamic Procedure Pointers
 
@@ -276,6 +276,8 @@ but there will not be a isay etc. Instead the compiler might need to do a "itos"
 
 ### Procedures and Arguments
 
+A procedures registers are independent to the caller's registers. What happens is that the VM maps its registers to the registers in the caller.
+
 Each time a procedure/function is called a new "stack frame" is provided. This 
 means that the called function has its own set of registers.
 
@@ -311,7 +313,7 @@ The register typeflag is used to optimise function arguments.
 * Bit 1 - REGTP_VAL - ONLY used for optional arguments; setting (1) means the register has a specified value
 
 * Bit 2 - REGTP_NOTSYM - ONLY used for "pass be value" and ONLY large (strings, objects) registers; setting (2) means that
-it is not a symbol so does not need copying as even if it is changed as the caller will not use its original value. 
+it is not a symbol so does not need copying as, even if it is changed, the caller will not use its original value. 
 Note: Small registers (int, float) are always copied as this is faster than setting and checking this flag; the REGTP_NOTSYM flag is not set or read for integers and floats.
 
 The following examples demonstrate the calling convention.
@@ -537,7 +539,7 @@ options levelb
 
 a = "Peter"
 call func a
-a = a "and René"
+a = a "and René"             <b>/* Make sure 'a' is not a constant */</b>
 say a "were here"
 
 call func
@@ -579,7 +581,7 @@ main() .locals=8 .expose=scratch.main
    call r4,func(),r2
    swap r1,r3
    * Line 5: a = a "and René"
-   sconcat r1,r1,"and René"  <b>* Make sure 'a' is not a constant</b>
+   sconcat r1,r1,"and René"  
    * Line 6: say a "were here"
    sconcat r3,r1,"were here"
    say r3
@@ -588,7 +590,8 @@ main() .locals=8 .expose=scratch.main
    load r2,1
    settp r3,2                <b>* This resets REGTP_VAL as there is no specified argument and</b> 
                              <b>* sets REGTP_NOTSYM flag as the argument is not a variable.</b>
-                             <b>* Setting REGTP_NOTSYM is arguably pedantic and unnecessary but this is what the compiler does</b>
+                             <b>* Setting REGTP_NOTSYM is correct but arguably pedantic and</b>
+                             <b>* unnecessary but this is what the compiler does</b>
    call r5,func(),r2
    * Line 10: call func "Mike"
    * Line 10: func "Mike"
@@ -607,15 +610,15 @@ main() .locals=8 .expose=scratch.main
 
 func() .locals=2 .expose=scratch.func
    * Line 15: x = "Adrian"
-   brtpandt l28a,a1,1
-   load r1,"Adrian"
+   brtpandt l28a,a1,1        <b>* Check REGTP_VAL</b>
+   load r1,"Adrian"          <b>* Set default Value</b>
    br l28d
 l28a:
-   brtpandt l28c,a1,2
-   scopy r1,a1
+   brtpandt l28c,a1,2        <b>* Check REGTP_NOTSYM (unless the default value has been used)</b>
+   scopy r1,a1               <b>* Have to do a string copy</b>
    br l28d
 l28c:
-   swap r1,a1
+   swap r1,a1                <b>* Can just to a quick swap to get the register number right</b>
 l28d:
    * Line 16: x = x "likes cREXX level B"
    sconcat r1,r1,"likes cREXX level B"
@@ -626,9 +629,9 @@ l28d:
 
 func2() .locals=2 .expose=scratch.func2
    * Line 21: x = "Adrian"
-   brtpandt l43a,a1,1
+   brtpandt l43a,a1,1        <b>* Check REGTP_VAL</b>
    load a1,"Adrian"
-l43a:
+l43a:                        <b>* Because x is a constant there is no need to worry about REGTP_NOTSYM or to copy the string</b>
    * Line 22: say x "in func 2"
    sconcat r1,a1,"in func 2"
    say r1
@@ -636,81 +639,38 @@ l43a:
    ret 0
 </pre>
 
+#### Arbitrary number of arguments with ...
 
-**Call By Value Strings and Optimisations (mandatory arguments)**
+TO BE IMPLEMENTED (requires arrays)
 
-In this example, REGTP_NOTSYM is used as the parameter is an string in mandatory arguments.
+#### EXPOSE
 
-REXX Program
-<pre>
-call func a                  <b>/* Call function with a variable */</b>
-</pre>
+Syntax candy to provide familiar (but not the same) EXPOSE experience for REXX programmers.
 
-Annotated Generated RXAS
-<pre>
-   settp r1,1                <b>* Set the REGTP_VAL flag as the value is present</b>
-</pre>
-
-
-
-
-
-#### REXX Language Consideration
-The previous is how the Assembler works; at the REXX level the argument list starts with
-exposed variables (exposed variables are essentially pass by reference arguments). 
-
-After the fixed number of exposed variables, the are the actual arguments.
-
-So if we had
-    
-    CALL FUNC D
-    ...
-    FUNC: PROCEDURE EXPOSE A B.
-    ...
- 
-The first argument would be A, then B. and then D - again to allow a dynamic number 
-of `CALL` arguments.
-
-In addition, to support wildcard exposed `EXPOSE (a)` there are instructions to 
-dynamically line a register to a variable of the function or from the callers 
-variable pool. 
-
-*Note: If we need to support a dynamic list of EXPOSED variables then we need
-to define a protocol to support this*
-
-#### Register Mapping in a Call
-
-A functions Registers are independent to the caller's registers.
-
-What happens is that the VM maps its registers to the registers in the caller.
-
-This example demonstrates the process
-
+In this example:
 ```
-.def main: locals=3 ;
-  ... 
-  iconst r1, 10 ; put 10 into r1
-  iconst r2, 5  ; put 5 into r2
-  call2 f(), r3, r1, r2 ; call f with 2 arguments, arguments are r1, r2. result goes in r3
-  print r3 ; print return value
-  ...
-  halt
-  
-.def f: locals=2, minargs=2 ; return 2*(a+b) 
-  ; Note that r3 is 2, the number of arguments 
-  ; - not used here but this would be needed in dynamic senarios
-  iconst r1,2 ; 
-  iadd r2,r4,r5 ; a+b - r4 is the first arg, result put in r2
-  imult r0,r1,r2 ; mult by 2 and put the result in r0 
-  ret ; return value in r0
+exp = 100
+
+say test( "hello")
+exit
+
+test: procedure = .string expose exp = .int
+  arg message = .string
+  return message || exp
+```
+Is converted by the compiler to:
+```
+exp = 100
+
+say test(exp, "hello")
+exit
+
+test: procedure = .string 
+  arg expose exp = .int, message = .string
+  return message || exp
 ```
 
-In the above caller's r1 is mapped to callee's r4, and caller's
-r2 is mapped to callee's r5.
-
-As well as a stack frame a variable pool is created for each function. 
-A register can be mapped to a rexx variable either statically
-or dynamically via an instruction.
+This is designed to provide a familiar (but not the same) experience for REXX programmers
 
 ### Procedure Lookup Tables
 
