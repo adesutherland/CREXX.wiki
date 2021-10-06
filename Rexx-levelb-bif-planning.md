@@ -5,8 +5,8 @@ The built-in methods planning for level C (in Level B)
 |name|rexx|tested|who|rxas|tested|who
 |---|---|---|---|---|---|---|
 | abbrev(string,info \[,length\])|   |   |   |   |   |
-| abs(number)|   |   |   |   |   |   |
-| address()|x   |   |pej|   |   |   |
+| abs(number)|y   |   |pej|   |   |   |
+| address()|   |   |   |   |   |   |
 | b2d(string,\[n\])|   |   |   |   |   |   |
 | b2x(string,)|   |   |   |   |   |   |
 | center(string,length \[,pad\])|   |   |   |   |   |   |
