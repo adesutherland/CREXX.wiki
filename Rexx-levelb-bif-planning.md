@@ -13,7 +13,7 @@ The built-in methods planning for level C (in Level B)
 | centre(string,length \[,pad\])|   |   |   |   |   |   |
 | changestr(string,needle, new)|   |   |   |   |   |   |
 | compare(string,target \[,pad\])|   |   |   |   |   |   |
-| copies(string,n)|   |   |   | Y |   |   |
+| copies(string,n)|   |   |   | y |   |   |
 | countstr(string,needle)|   |   |   |   |   |   |
 | c2d(string)|   |   |   |   |   |   |
 | c2x(string)|   |   |   |   |   |   |
@@ -27,33 +27,33 @@ The built-in methods planning for level C (in Level B)
 | exists(string,index)|   |   |   |   |   |   |
 | format(number\[before \[,after|   |   |   |   |   |   |
 | insert(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
-| lastpos(string,needle \[,start\])|   |   |   | Y  |   |  PJ |
-| left(string,length \[,pad\])|   |   |   | Y  |   |  RJ |
+| lastpos(string,needle \[,start\])|   |   |   | y  |   |  pej |
+| left(string,length \[,pad\])|   |   |   | y  |   |  rvj |
 | length(string)|   |   |   |   |   |   |
 | lower(string,\[n \[,length\]|   |   |   |   |   |   |
 | max(number)|   |   |   |   |   |   |
 | min(number)|   |   |   |   |   |   |
 | overlay(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
-| pos(string,needle \[,start\])|   |   |   | Y |   | PJ  |
+| pos(string,needle \[,start\])|   |   |   | y |   | pej  |
 | reverse(string)|   |   |   |   |   |   |
-| right(string,length \[,pad\])|   |   |   | Y  |   | RJ  |
+| right(string,length \[,pad\])|   |   |   | y  |   | rvj  |
 | sequence(string,final)|   |   |   |   |   |   |
 | sign(number)|   |   |   |   |   |   |
 | soundex(string)|   |   |   |   |   |   |
 | space(string,\[n \[,pad\]\])|   |   |   |   |   |   |
 | strip(string,\[option \[,char\]\]|   |   |   |   |   |   |
-| substr(string,n \[,length \[,pad\]\])| Y  |   | AS  | Y  |   | RJ  |
-| subword(string,n \[,length\])|   |   |   |  Y |   | PJ  |
+| substr(string,n \[,length \[,pad\]\])| y  |   | as  | y  |   | rvj  |
+| subword(string,n \[,length\])|   |   |   |  y |   | pej  |
 | time(option)|   |   |   |   |   |   |
 | translate(string,tableo, tablei \[,pad\])|   |   |   |   |   |   |
 | trunc(string,\[n\])|   |   |   |   |   |   |
 | upper(string,\[n \[,length\]\])|   |   |   |   |   |   |
 | verify(string,reference \[,option \[,start\]\])|   |   |   |   |   |   |
-| word(string,n)|   |   |   | Y  |   |  PJ |
-| wordindex(string,n)|   |   |  | Y  |   | PJ  |
+| word(string,n)|   |   |   | y  |   |  pej |
+| wordindex(string,n)|   |   |  | y  |   | pej  |
 | wordlength(string,n)|   |   |   |   |   |   |
 | wordpos(string,phrase \[,start\])|   |   |   |   |   |   |
-| words(string)|   |   |   | Y |   | PJ  |
+| words(string)|   |   |   | y |   | pej  |
 | x2b(number)|   |   |   |   |   |   |
 | x2c(number)|   |   |   |   |   |   |
 | x2d(number,\[n\])|   |   |   |   |   |   |
