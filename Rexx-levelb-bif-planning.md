@@ -6,7 +6,7 @@ The built-in methods planning for level C (in Level B)
 |---|---|---|---|---|---|---|
 | abbrev(string,info \[,length\])|   |   |   |   |   |
 | abs(number)|   |   |   |   |   |   |
-| address()|PEJ |   |   |   |   |   |
+| address()|x   |   |pej|   |   |   |
 | b2d(string,\[n\])|   |   |   |   |   |   |
 | b2x(string,)|   |   |   |   |   |   |
 | center(string,length \[,pad\])|   |   |   |   |   |   |
