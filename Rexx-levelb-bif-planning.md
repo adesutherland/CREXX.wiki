@@ -29,8 +29,8 @@ The built-in methods planning for level C (in Level B)
 | insert(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
 | lastpos(string,needle \[,start\])|   |   |   | y  |   |  pej |
 | left(string,length \[,pad\])|   |   |   | y  |   |  rvj |
-| length(string)|   |   |   |   |   |   |
-| lower(string,\[n \[,length\]|   |   |   |   |   |   |
+| length(string)|  y |   |  as |   |   |   |
+| lower(string,\[n \[,length\]|   |   |   | y  |   |  raj |
 | max(number)|   |   |   |   |   |   |
 | min(number)|   |   |   |   |   |   |
 | overlay(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
