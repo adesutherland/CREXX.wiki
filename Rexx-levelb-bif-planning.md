@@ -51,7 +51,7 @@ The built-in methods planning for level C (in Level B)
 | verify(string,reference \[,option \[,start\]\])|   |   |   |   |   |   |
 | word(string,n)|   |   |   | y  |   |  pej |
 | wordindex(string,n)|   |   |  | y  |   | pej  |
-| wordlength(string,n)|   |   |   |   |   |   |
+| wordlength(string,n)| y  |   |  pej |   |   |   |
 | wordpos(string,phrase \[,start\])|   |   |   |   |   |   |
 | words(string)|   |   |   | y |   | pej  |
 | x2b(number)|   |   |   |   |   |   |
