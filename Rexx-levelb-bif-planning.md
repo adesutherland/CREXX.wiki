@@ -40,7 +40,7 @@ The built-in methods planning for level C (in Level B)
 | sequence(string,final)|   |   |   |   |   |   |
 | sign(number)|   |   |   |   |   |   |
 | soundex(string)|   |   |   |   |   |   |
-| space(string,\[n \[,pad\]\])|   |   |   |   |   |   |
+| space(string,\[n \[,pad\]\])|  y |   | pej  |   |   |   |
 | strip(string,\[option \[,char\]\]|   |   |   |   |   |   |
 | substr(string,n \[,length \[,pad\]\])| y  |   | as  | y  |   | rvj  |
 | subword(string,n \[,length\])|   |   |   |  y |   | pej  |
