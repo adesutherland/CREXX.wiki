@@ -9,8 +9,8 @@ The built-in methods planning for level C (in Level B)
 | address()|   |   |   |   |   |   |
 | b2d(string,\[n\])|   |   |   |   |   |   |
 | b2x(string,)|   |   |   |   |   |   |
-| center(string,length \[,pad\])|   |   |   |   |   |   |
-| centre(string,length \[,pad\])|   |   |   |   |   |   |
+| center(string,length \[,pad\])| y  |   | pej  |   |   |   |
+| centre(string,length \[,pad\])| y  |   | pej  |   |   |   |
 | changestr(string,needle, new)|   |   |   |   |   |   |
 | compare(string,target \[,pad\])|   |   |   |   |   |   |
 | copies(string,n)|   |   |   | y |   | rvj  |
