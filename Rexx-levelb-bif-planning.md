@@ -19,7 +19,7 @@ The built-in methods planning for level C (in Level B)
 | c2x(string)|   |   |   |   |   |   |
 | datatype(string,option)|   |   |   |   |   |   |
 | date(option)|   |   |   |   |   |   |
-| delstrstring,(n \[,length\])|   |   |   |   |   |   |
+| delstrstring,(n \[,length\])| y  |   |  pej |   |   |   |
 | delword(string,n \[,length|   |   |   |   |   |   |
 | d2b(string,\[n\])|   |   |   |   |   |   |
 | d2c(string)|   |   |   |   |   |   |
