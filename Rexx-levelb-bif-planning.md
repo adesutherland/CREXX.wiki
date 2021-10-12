@@ -14,7 +14,7 @@ The built-in methods planning for level C (in Level B)
 | changestr(string,needle, new)|   |   |   |   |   |   |
 | compare(string,target \[,pad\])|   |   |   |   |   |   |
 | copies(string,n)|   |   |   | y |   | rvj  |
-| countstr(string,needle)|  Y |   |pej   | Y  |   | pej  |
+| countstr(string,needle)|  y |   |pej   | y  |   | pej  |
 | c2d(string)|   |   |   |   |   |   |
 | c2x(string)|   |   |   |   |   |   |
 | datatype(string,option)|   |   |   |   |   |   |
