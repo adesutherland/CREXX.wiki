@@ -33,7 +33,7 @@ The built-in methods planning for level C (in Level B)
 | lower(string,\[n \[,length\]|   |   |   |   |   |   |
 | max(number)|   |   |   |   |   |   |
 | min(number)|   |   |   |   |   |   |
-| overlay(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
+| overlay(new,string,\[,n \[,length \[,pad\]\]\])| y  |   |  pej |   |   |   |
 | pos(string,needle \[,start\])|   |   |   | y |   | pej  |
 | reverse(string)|   |   |   | y  |   | pej  |
 | right(string,length \[,pad\])|   |   |   | y  |   | rvj  |
@@ -52,7 +52,7 @@ The built-in methods planning for level C (in Level B)
 | word(string,n)|   |   |   | y  |   |  pej |
 | wordindex(string,n)|   |   |  | y  |   | pej  |
 | wordlength(string,n)| y  |   |  pej |   |   |   |
-| wordpos(string,phrase \[,start\])|   |   |   |   |   |   |
+| wordpos(string,phrase \[,start\])| y  |   | pej  |   |   |   |
 | words(string)|   |   |   | y |   | pej  |
 | x2b(number)|   |   |   |   |   |   |
 | x2c(number)|   |   |   |   |   |   |
