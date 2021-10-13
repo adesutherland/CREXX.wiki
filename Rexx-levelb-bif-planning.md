@@ -20,13 +20,13 @@ The built-in methods planning for level C (in Level B)
 | datatype(string,option)|   |   |   |   |   |   |
 | date(option)|   |   |   |   |   |   |
 | delstrstring,(n \[,length\])| y  |   |  pej |   |   |   |
-| delword(string,n \[,length|   |   |   |   |   |   |
+| delword(string,n \[,number-words]| y  |   | pej  |   |   |   |
 | d2b(string,\[n\])|   |   |   |   |   |   |
 | d2c(string)|   |   |   |   |   |   |
 | d2x(string,\[n|   |   |   |   |   |   |
 | exists(string,index)|   |   |   |   |   |   |
 | format(number\[before \[,after|   |   |   |   |   |   |
-| insert(string,new \[,n \[,length \[,pad\]\]\])|   |   |   |   |   |   |
+| insert(new,string \[,n \[,length \[,pad\]\]\])| y  |   | pej  |   |   |   |
 | lastpos(string,needle \[,start\])|   |   |   | y  |   |  pej |
 | left(string,length \[,pad\])|   |   |   | y  |   |  rvj |
 | length(string)|  y |   |  as |  y |   | rvj  |
