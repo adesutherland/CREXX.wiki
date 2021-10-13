@@ -12,7 +12,7 @@ The built-in methods planning for level C (in Level B)
 | center(string,length \[,pad\])| y  |   | pej  |   |   |   |
 | centre(string,length \[,pad\])| y  |   | pej  |   |   |   |
 | changestr(string,needle, new)|   |   |   |   |   |   |
-| compare(string,target \[,pad\])|   |   |   |   |   |   |
+| compare(string,target \[,pad\])| y  |   | pej |   |   |   |
 | copies(string,n)|   |   |   | y |   | rvj  |
 | countstr(string,needle)|  y |   |pej   | y  |   | pej  |
 | c2d(string)|   |   |   |   |   |   |
