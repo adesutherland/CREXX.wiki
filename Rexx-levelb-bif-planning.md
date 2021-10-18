@@ -4,7 +4,7 @@ The built-in methods planning for level C (in Level B)
 
 |name|rexx|tested|who|rxas|tested|who
 |---|---|---|---|---|---|---|
-| abbrev(string,info \[,length\])|   |   |   |   |   |
+| abbrev(string,info \[,length\])| y  |   | pej  |   |   |
 | abs(number)|y   |   |pej|   |   |   |
 | address()|   |   |   |   |   |   |
 | b2d(string,\[n\])|   |   |   |   |   |   |
@@ -54,6 +54,6 @@ The built-in methods planning for level C (in Level B)
 | wordlength(string,n)| y  |   |  pej |   |   |   |
 | wordpos(string,phrase \[,start\])| y  |   | pej  |   |   |   |
 | words(string)|   |   |   | y |   | pej  |
-| x2b(number)|   |   |   |   |   |   |
+| x2b(number)| y  |   | pej  |   |   |   |
 | x2c(number)|   |   |   |   |   |   |
-| x2d(number,\[n\])|   |   |   |   |   |   |
+| x2d(number,\[n\])|  y |   |pej   |   |   |   |
