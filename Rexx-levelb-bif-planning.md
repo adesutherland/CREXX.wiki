@@ -23,7 +23,7 @@ The built-in methods planning for level C (in Level B)
 | delword(string,n \[,number-words]| y  |   | pej  |   |   |   |
 | d2b(string,\[n\])|   |   |   |   |   |   |
 | d2c(string)|   |   |   |   |   |   |
-| d2x(string,\[n|   |   |   |   |   |   |
+| d2x(string,\[n| y  |   | pej  |   |   |   |
 | exists(string,index)|   |   |   |   |   |   |
 | format(number\[before \[,after|   |   |   |   |   |   |
 | insert(new,string \[,n \[,length \[,pad\]\]\])| y  |   | pej  |   |   |   |
