@@ -7,8 +7,8 @@ The built-in methods planning for level C (in Level B)
 | abbrev(string,info \[,length\])| y  |   | pej  |   |   |
 | abs(number)|y   |   |pej|   |   |   |
 | address()|   |   |   |   |   |   |
-| b2d(string,\[n\])|   |   |   |   |   |   |
-| b2x(string,)|   |   |   |   |   |   |
+| b2d(string,\[n\])| y  |    | pej  |   |   |   |
+| b2x(string,)|  y |   | pej |  |   |   |
 | center(string,length \[,pad\])| y  |   | pej  |   |   |   |
 | centre(string,length \[,pad\])| y  |   | pej  |   |   |   |
 | changestr(string,needle, new)| y  |   | pej  |   |   |   |
@@ -21,7 +21,7 @@ The built-in methods planning for level C (in Level B)
 | date(option)|   |   |   |   |   |   |
 | delstrstring,(n \[,length\])| y  |   |  pej |   |   |   |
 | delword(string,n \[,number-words]| y  |   | pej  |   |   |   |
-| d2b(string,\[n\])|   |   |   |   |   |   |
+| d2b(string,\[n\])|  y |   | pej  |   |   |   |
 | d2c(string)|   |   |   |   |   |   |
 | d2x(string,\[n| y  |   | pej  |   |   |   |
 | exists(string,index)|   |   |   |   |   |   |
