@@ -41,7 +41,7 @@ The built-in methods planning for level C (in Level B)
 | sign(number)|   |   |   |   |   |   |
 | soundex(string)|   |   |   |   |   |   |
 | space(string,\[n \[,pad\]\])|  y |   | pej  |   |   |   |
-| strip(string,\[option \[,char\]\]|   |   |   |   |   |   |
+| strip(string,\[option \[,char\]\]| y  |   | pej  |   |   |   |
 | substr(string,n \[,length \[,pad\]\])| y  |   | as  | y  |   | rvj  |
 | subword(string,n \[,length\])|   |   |   |  y |   | pej  |
 | time(option)|   |   |   |   |   |   |
