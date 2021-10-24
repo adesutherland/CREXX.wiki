@@ -30,7 +30,7 @@ The built-in methods planning for level C (in Level B)
 | lastpos(string,needle \[,start\])|   |   |   | y  |   |  pej |
 | left(string,length \[,pad\])|   |   |   | y  |   |  rvj |
 | length(string)|  y |   |  as |  y |   | rvj  |
-| lower(string,\[n \[,length\]|   |   |   |   |   |   |
+| lower(string,\[n \[,length\]| y  |   | pej  |   |   |   |
 | max(number)|   |   |   |   |   |   |
 | min(number)|   |   |   |   |   |   |
 | overlay(new,string,\[,n \[,length \[,pad\]\]\])| y  |   |  pej |   |   |   |
@@ -47,7 +47,7 @@ The built-in methods planning for level C (in Level B)
 | time(option)|   |   |   |   |   |   |
 | translate(string,tableo, tablei \[,pad\])|   |   |   |   |   |   |
 | trunc(string,\[n\])|   |   |   |   |   |   |
-| upper(string,\[n \[,length\]\])|   |   |   |   |   |   |
+| upper(string,\[n \[,length\]\])| y  |   | pej  |   |   |   |
 | verify(string,reference \[,option \[,start\]\])|   |   |   |   |   |   |
 | word(string,n)|   |   |   | y  |   |  pej |
 | wordindex(string,n)|   |   |  | y  |   | pej  |
