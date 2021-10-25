@@ -22,6 +22,7 @@
 - [Level C (Classic REXX) Grammar](Level-C-Grammar)
 - [REXX VM](Logical-REXX-VM)
 - [REXX Assembler Specification](REXX-Assembler-(RXAS))
+- [REXX Assembler Keyhole Optimiser "Covid-Rule-Optimiser"](RXAS-CovidOptimiser)
 
 ## Physical
 - [Physical Home](Physical)
