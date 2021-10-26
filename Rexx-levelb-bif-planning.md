@@ -48,7 +48,7 @@ The built-in methods planning for level C (in Level B)
 | translate(string,tableo, tablei \[,pad\])|   |   |   |   |   |   |
 | trunc(string,\[n\])| y  |   | pej  |   |   |   |
 | upper(string,\[n \[,length\]\])| y  |   | pej  |   |   |   |
-| verify(string,reference \[,option \[,start\]\])|   |   |   |   |   |   |
+| verify(string,reference \[,option \[,start\]\])| y  |   | pej  |   |   |   |
 | word(string,n)|   |   |   | y  |   |  pej |
 | wordindex(string,n)|   |   |  | y  |   | pej  |
 | wordlength(string,n)| y  |   |  pej |   |   |   |
