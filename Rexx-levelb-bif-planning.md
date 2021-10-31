@@ -18,7 +18,7 @@ The built-in methods planning for level C (in Level B)
 | c2d(string)|   |   |   |   |   |   |
 | c2x(string)|   |   |   |   |   |   |
 | datatype(string,option)|   |   |   |   |   |   |
-| date(option)|   |   |   |   |   |   |
+| date(option)| y  |   | pej  |   |   |   |
 | delstrstring,(n \[,length\])| y  |   |  pej |   |   |   |
 | delword(string,n \[,number-words]| y  |   | pej  |   |   |   |
 | d2b(string,\[n\])|  y |   | pej  |   |   |   |
