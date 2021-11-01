@@ -44,7 +44,7 @@ The built-in methods planning for level C (in Level B)
 | strip(string,\[option \[,char\]\]| y  |   | pej  |   |   |   |
 | substr(string,n \[,length \[,pad\]\])| y  |   | as  | y  |   | rvj  |
 | subword(string,n \[,length\])|   |   |   |  y |   | pej  |
-| time(option)|   |   |   |   |   |   |
+| time(option)| y  |   | pej  |   |   |   |
 | translate(string,tableo, tablei \[,pad\])|   |   |   |   |   |   |
 | trunc(string,\[n\])| y  |   | pej  |   |   |   |
 | upper(string,\[n \[,length\]\])| y  |   | pej  |   |   |   |
