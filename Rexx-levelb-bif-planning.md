@@ -25,7 +25,7 @@ The built-in methods planning for level C (in Level B)
 | d2c(string)|   |   |   |   |   |   |
 | d2x(string,\[n| y  |   | pej  |   |   |   |
 | exists(string,index)|   |   |   |   |   |   |
-| format(number\[before \[,after|   |   |   |   |   |   |
+| format(number\[before \[,after| y  |   | pej  |   |   |   |
 | insert(new,string \[,n \[,length \[,pad\]\]\])| y  |   | pej  |   |   |   |
 | lastpos(string,needle \[,start\])|   |   |   | y  |   |  pej |
 | left(string,length \[,pad\])|   |   |   | y  |   |  rvj |
