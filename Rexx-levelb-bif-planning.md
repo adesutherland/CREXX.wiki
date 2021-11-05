@@ -15,14 +15,14 @@ The built-in methods planning for level C (in Level B)
 | compare(string,target \[,pad\])| y  |   | pej |   |   |   |
 | copies(string,n)|   |   |   | y |   | rvj  |
 | countstr(string,needle)|  y |   |pej   | y  |   | pej  |
-| c2d(string)| y  | pej  |   |   |   |   |
-| c2x(string)| y  | pej  |   |   |   |   |
+| c2d(string)| y  |    | pej   |   |   |   |
+| c2x(string)| y  |    | pej  |   |   |   |
 | datatype(string,option)|   |   |   |   |   |   |
 | date(option)| y  |   | pej  |   |   |   |
 | delstrstring,(n \[,length\])| y  |   |  pej |   |   |   |
 | delword(string,n \[,number-words]| y  |   | pej  |   |   |   |
 | d2b(string,\[n\])|  y |   | pej  |   |   |   |
-| d2c(string)|   |   |   |   |   |   |
+| d2c(string)| y  |   | pej  |   |   |   |
 | d2x(string,\[n| y  |   | pej  |   |   |   |
 | exists(string,index)|   |   |   |   |   |   |
 | format(number\[before \[,after| y  |   | pej  |   |   |   |
