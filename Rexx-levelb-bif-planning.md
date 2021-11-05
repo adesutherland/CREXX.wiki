@@ -15,8 +15,8 @@ The built-in methods planning for level C (in Level B)
 | compare(string,target \[,pad\])| y  |   | pej |   |   |   |
 | copies(string,n)|   |   |   | y |   | rvj  |
 | countstr(string,needle)|  y |   |pej   | y  |   | pej  |
-| c2d(string)|   |   |   |   |   |   |
-| c2x(string)|   |   |   |   |   |   |
+| c2d(string)| y  | pej  |   |   |   |   |
+| c2x(string)| y  | pej  |   |   |   |   |
 | datatype(string,option)|   |   |   |   |   |   |
 | date(option)| y  |   | pej  |   |   |   |
 | delstrstring,(n \[,length\])| y  |   |  pej |   |   |   |
@@ -55,5 +55,5 @@ The built-in methods planning for level C (in Level B)
 | wordpos(string,phrase \[,start\])| y  |   | pej  |   |   |   |
 | words(string)|   |   |   | y |   | pej  |
 | x2b(number)| y  |   | pej  |   |   |   |
-| x2c(number)|   |   |   |   |   |   |
+| x2c(number)| y  |   | pej  |   |   |   |
 | x2d(number,\[n\])|  y |   |pej   |   |   |   |
