@@ -38,7 +38,7 @@ The built-in methods planning for level C (in Level B)
 | reverse(string)|   |   |   | y  |   | pej  |
 | right(string,length \[,pad\])|   |   |   | y  |   | rvj  |
 | sequence(string,final)|   |   |   |   |   |   |
-| sign(number)|   |   |   |   |   |   |
+| sign(number)| y  |   | pej  |   |   |   |
 | soundex(string)|   |   |   |   |   |   |
 | space(string,\[n \[,pad\]\])|  y |   | pej  |   |   |   |
 | strip(string,\[option \[,char\]\]| y  |   | pej  |   |   |   |
