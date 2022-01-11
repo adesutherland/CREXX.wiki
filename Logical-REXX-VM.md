@@ -199,7 +199,7 @@ The loader / threader will need to convert as need be.
 
 #### 32 / 64 bit
 Although we are only expecting a few hundred opcodes (if that!!), we need to store
-then in an integer of the same size as the machine address pointer size because 
+them in an integer of the same size as the machine address pointer size because 
 of the need to overwrite the op_code with its implementation address.
 
 For a 64bit OS we therefore need to store all opcodes and register numbers as 64-bit
