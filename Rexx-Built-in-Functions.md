@@ -1,5 +1,5 @@
 
-The built-in methods
+The built-in methods (here an implicit first argument of type rexx is assumed)
 --------------------
 
 ## abbrev(info \[,length\])
