@@ -8,26 +8,55 @@
 
 ## Features Required to Support cREXX Languages
 
-The following table maps REXX features to RXAS capabilities to explain the motivation for RXAS capabilities and approach for implementing REXX features. Details of the REXX Features themselves are documented in the REXX specifications, and more details of the RXAS capabilities follow.
-| REXX Features | RXAS Capabilities | REXX Implementation Approach / Notes | Available in RXAS |
-| --- | --- | --- | --- |
-| Error Reporting | * Source line annotation and debug pool<br />* Runtime Error Exits | Source line information stored in a "debug" pool to allow source line error reporting. Run time error conditions (signals) call REXX Exit functions | No |
-| Program Flow (e.g. Loops, IF, SELECT) | conditional and unconditional branches | Compiler to code REXX Loops in RXAS code | Yes |
-| Simple Variables | Local Registers | | Yes |
-| STEM Variables | See Classes | STEMs implemented as a REXXb class | N/A |
-| PROCEDURES | procedures || Yes |
-| SIGNAL / Labels | branches / labels | Issue: Compiler may need to duplicate code if jumps between procedures are required | Yes |
-| Static EXPOSE | pass by reference arguments | EXPOSED variables are passed by reference as arguments | Yes |
-| Dynamic EXPOSE | No Additional | Supported by a variable pool implemented in REXX | N/A |
-| VALUE() | No Additional | Supported by a variable pool implemented in REXX | N/A |
-| INTERPRET | Dynamic Creation/linking of RXBIN Code | Complex. Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will requires advanced REXX parsing | No |
-| REXXb Classes | Registers contain sub-registers | Class Attributes (always private) are stored in sub-registers. Member functions are statically linked and use a naming convention "class.member". The first argument to the member is the object | No |
-| REXXc Singleton Classes | global registers | Singleton Classes replace static classes / members in other languages. The singleton is stored in a global register and exposed with a naming convention "class.@1". Note that "@" cannot be used from REXX programs directly | Yes |
-| REXXb Interface | * Registers can hold a function pointer which can be called dynamically<br />* The constant pool can hold a function lookup table (used by special lookup instructions) | Classes can implement multiple interfaces. When calling an interface instance's member the correct function can be looked up (using a naming convention "object_class_name:interface_name.member") from the static lookup table | No |
-| Dynamic / Late binding | Registers can hold a function pointer which can be called dynamically | Dynamic Lookups will be done by REXXb class(s) | No | 
-| Arbitrary Precision Maths | No Additional | Implemented in REXXb class(s) | N/A |
-| ADDRESS | Generic RXAS shell instructions with platform specific implementations | | No |
-| External Functions | Generic RXAS external functions instructions with platform/call type specific implementations | Dynamic discovery and linking, call-backs to access variable pool. Classic REXX implementation will need to ensure all required variables are available in the variable pool | No |
+The following table maps REXX features to RXAS capabilities to explain
+the motivation for RXAS capabilities and approach for implementing
+REXX features. Details of the REXX Features themselves are documented
+in the REXX specifications, and more details of the RXAS capabilities
+follow.
+
+REXX&nbsp;Features| RXAS&nbsp;Capabilities| Implementation&nbsp;Approach| Available
+-------------|------------------|-----------------------------|------------------
+Program Flow | Branches | Generate loops in RX| Yes
+Simple Variables | Local Registers | | Yes
+STEM Variables | See Classes | STEMs implemented as class | N/A
+PROCEDURES | Procedures || Yes
+SIGNAL / Labels | branches / labels | may need  duplicate code| Yes
+Static EXPOSE | Pass by Reference args | EXPOSED vars by reference| Yes
+Dynamic EXPOSE | No Additional | Pool implemented in REXX | N/A
+VALUE() | No Additional | Pool implemented in REXX | N/A
+INTERPRET | Dynamically created rxbin| Complex[^1] | No
+REXXb Classes | Regs contain sub-regs | [^2]| No
+REXXc Singleton Classes | global regs | [^3] | Yes
+REXXb Interface | Regs hold function pointer|No
+Dynamic / Late binding | footnote | by REXXb class(s) | No
+Arbitrary Precision Maths | No Additional | in REXXb class(s) | N/A
+ADDRESS | Platform specific  | | No
+External Functions | Platform specific|[^4] | No
+Error Reporting | Annotation and debug pool |[^5] | No
+
+[^1]: Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will requires advanced REXX parsing.
+[^2]: Class Attributes (always private) are stored in
+    sub-registers. Member functions are statically linked and use a
+    naming convention "class.member". The first argument to the member
+    is the object
+[^3]: Singleton Classes replace static classes / members in other
+    languages. The singleton is stored in a global register and
+    exposed with a naming convention "class.@1". Note that "@" cannot
+    be used from REXX programs directly
+[^4]: Dynamic discovery and linking, call-backs to access variable
+    pool. Classic REXX implementation will need to ensure all required
+    variables are available in the variable pool 
+[^5]: Source line information stored in a "debug" pool to allow source line error reporting. Run time error conditions (signals) call REXX Exit functions
+
+<!-- INTERPRET | Dynamic Creation/linking of RXBIN Code | Complex. Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will requires advanced REXX parsing | No -->
+<!-- REXXb Classes | Registers contain sub-registers | Class Attributes (always private) are stored in sub-registers. Member functions are statically linked and use a naming convention "class.member". The first argument to the member is the object | No -->
+<!-- REXXc Singleton Classes | global registers | Singleton Classes replace static classes / members in other languages. The singleton is stored in a global register and exposed with a naming convention "class.@1". Note that "@" cannot be used from REXX programs directly | Yes -->
+<!-- REXXb Interface | * Registers can hold a function pointer which can be called dynamically<br />* The constant pool can hold a function lookup table (used by special lookup instructions) | Classes can implement multiple interfaces. When calling an interface instance's member the correct function can be looked up (using a naming convention "object_class_name:interface_name.member") from the static lookup table | No -->
+<!-- Dynamic / Late binding | Registers can hold a function pointer which can be called dynamically | Dynamic Lookups will be done by REXXb class(s) | No -->
+<!-- Arbitrary Precision Maths | No Additional | Implemented in REXXb class(s) | N/A -->
+<!-- ADDRESS | Generic RXAS shell instructions with platform specific implementations | | No -->
+<!-- External Functions | Generic RXAS external functions instructions with platform/call type specific implementations | Dynamic discovery and linking, call-backs to access variable pool. Classic REXX implementation will need to ensure all required variables are available in the variable pool | No -->
+<!-- Error Reporting | * Source line annotation and debug pool * Runtime Error Exits | Source line information stored in a "debug" pool to allow source line error reporting. Run time error conditions (signals) call REXX Exit functions | No -->
   
 ## RXAS Source Syntax and Structure  
    
@@ -54,17 +83,48 @@ These have the format OP_CODE [ARG1[,ARG2[,ARG3]]] where each argument can be a
 * Identifiers / Label - e.g. label1
 
 ### Directives
-RXAS supports the following directives. 
-| Directive | Description | Status |
-| --- | --- | --- |
-| .globals = {INT} | Defines the number of globals defined for the file | Implemented |
-| .locals = {INT} | Defines the number of local registers in a procedure | Implemented | 
-| .expose = {ID} | Defines the exposed index of a global register or procedure. These are used for linking between files/modules | Implemented |
-| .file = {STRING} | Defines the logical source file name for error reporting and debugging purposes | Not Implemented |  
-| .line = {INT} [{STRING}] | Defines the logical source line number for error reporting and debugging purposes | Not Implemented |
-| .clause | Defines a clause boundary for debugging purposes | Not Implemented |
-| .regname | Defines the variable name of a register for debugging purposes | Not Implemented |
-| .ptable | Defines the class procedures implementing the interfaces that the class supports | Not Implemented |
+RXAS supports the following directives.
+
+<!-- .globals = {INT} -->
+
+<!-- : Defines the number of globals defined for the file -->
+
+<!-- .locals = {INT} -->
+
+<!-- : Defines the number of local registers in a procedure -->
+
+<!-- .expose = {ID} -->
+
+<!-- : Defines the exposed index of a global register or procedure. These are used for linking between files/modules -->
+
+<!-- .file = {STRING} -->
+<!-- : Defines the logical source file name for error reporting and debugging purposes - Not Implemented  -->
+
+<!-- .line = {INT} [{STRING}] -->
+<!-- : Defines the logical source line number for error reporting and debugging purposes - Not Implemented -->
+
+<!-- .clause -->
+<!-- : Defines a clause boundary for debugging purposes - Not Implemented -->
+
+<!-- .regname -->
+<!-- : Defines the variable name of a register for debugging purposes - Not Implemented  -->
+
+<!-- .ptable -->
+<!-- : Defines the class procedures implementing the interfaces that the class supports - Not Implemented -->
+
+
+Directive | Description
+--------- | ----------------------------------------------------------------
+.globals = {INT} | Defines the number of globals defined for the file
+.locals = {INT} | Defines the number of local registers in a procedure
+.expose = {ID} | Defines the exposed index of a global register [^6]
+<!-- .file = {STRING} | Defines the logical source file name for error reporting and debugging purposes | Not Implemented | -->
+<!-- .line = {INT} [{STRING}] | Defines the logical source line number for error reporting and debugging purposes | Not Implemented | -->
+<!-- .clause | Defines a clause boundary for debugging purposes | Not Implemented | -->
+<!-- .regname | Defines the variable name of a register for debugging purposes | Not Implemented | -->
+<!-- .ptable | Defines the class procedures implementing the interfaces that the class supports | Not Implemented | -->
+
+[^6]: or Procedure. These are used for linking between files/modules 
 
 ### File Scope Global Registers
 
