@@ -53,7 +53,7 @@ flowchart LR
    source -- cmake --> build.ninja -- ninja --> executables -- ctest --> tests
 ```
 ## Explaining the build process
-Let's zoom in a little on what we did. The first step is to tell _cmake to validate your system environment and generate a build script (and a test script) for the chosen build tool. Cmake will read the file CmakeLists.txt and validate that your system can do what it asks it to do. This can yield error messages, for example if the C compiler lacks certain functions or header files. (When that happens, open an [issue](https://github.com/adesutherland/CREXX/issues) and someone will have a look at it - or peruse [stack overflow](https://stackoverflow.com) which is what we probably also will do).
+Let's zoom in a little on what we did. The first step is to tell CMake to validate your system environment and generate a build script (and a test script) for the chosen build tool. Cmake will read the file CmakeLists.txt and validate that your system can do what it asks it to do. This can yield error messages, for example if the C compiler lacks certain functions or header files. (When that happens, open an [issue](https://github.com/adesutherland/CREXX/issues) and someone will have a look at it - or peruse [stack overflow](https://stackoverflow.com) which is what we probably also will do).
 
 After CMake has successfully validated the build environment, it will generate a build script (a Makefile in the case of Make and a build.ninja file in the case of Ninja). This is specified after the '-G' flag. The '-DCMAKE_BUILD_TYPE=Release' flag makes sure we do an optimized build, which means we specify an '-o3' flag to the C compiler, which then will spend some time optimizing the executable modules, which makes them run faster (they do!). The alternative is a 'debug' build which will yield slower executables, but with more debugging information in them.
 
@@ -104,7 +104,7 @@ With all our cRexx executables on the PATH, we only need to do:
 ```
 rxc hello
 rxas hello
-rxvme hello
+rxvm hello
 ```
 to see 'hello cRexx world!' on the console.
 ```mermaid
@@ -113,7 +113,7 @@ flowchart LR
 ```
 
 
-It might be a good idea to make a shell script do execute these three programs in succession, and perhaps call it 'crexx'. But take into account that this really is a very simple case, in which no built-in functions are called. You can look into the generated rexx assembler (hello.rxas) file:
+It might be a good idea to make a shell script to execute these three programs in succession, and perhaps call it 'crexx'. But take into account that this really is a very simple case, in which no built-in functions are called. You can look into the generated rexx assembler (hello.rxas) file:
 ```
 ➜  crexx git:(master) ✗ cat hello.rxas
 /*
