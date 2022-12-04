@@ -34,7 +34,7 @@ ADDRESS | Platform specific  | | No
 External Functions | Platform specific|[^4] | No
 Error Reporting | Annotation and debug pool |[^5] | No
 
-[^1]: Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will requires advanced REXX parsing.
+[^1]: Version 1 will require the compiler / assembler linked into the runtime. Version 2 (REXX on REXX) will require advanced REXX parsing.
 [^2]: Class Attributes (always private) are stored in
     sub-registers. Member functions are statically linked and use a
     naming convention "class.member". The first argument to the member
