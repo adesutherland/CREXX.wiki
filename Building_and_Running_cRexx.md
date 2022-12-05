@@ -1,11 +1,12 @@
-# Building and Running cRexx
+## Building and Running cRexx
 
 This paragraph aims to show all you need to know about how to build cRexx from scratch, and then run it. It will show what you need, what to do and when it is build, how to make working programs with it.
 
-## Requirements
+### Requirements
 Currently cRexx is known to build on Windows, macOS and Linux[^1]. You need one of those and:
 
 [^1]: There is a separate instruction for VM/370 (and later) mainframe operating systems.
+
 Tool | Function 
 -----|-----
 Git  | source code version management
@@ -15,12 +16,13 @@ C compiler | gcc, clang
 
 
 and either
+
 Tool | Function
 -----|-----
 Make| conventional build tool
 Ninja| fast build tool
 
-### Platform specific info
+#### Platform specific info
 On Linux and macOS, this instruction is identical. For macOS, Xcode batch tools need to be installed, which will provide you with git, make and the compiler. Brew will give easy access to regina-rexx[^2] and Ninja-build.
 
 [^2]: ooRexx and brexx will also work, one of those needs to be on the path.
@@ -30,7 +32,7 @@ On Windows, you will need a compatibility layer like [msys](https://www.msys2.or
 
 [^3]: WSL: Windows subsystem for Linux.
 
-## Process
+### Process
 Here it is assumed that all tools are installed and working, and available on your PATH environment variable.
 
 Choose or make a suitably named directory on your system to contain the source code. Note that the cRexx source is kept in a different directory on you system than where it is built in, or will run from. Now run this command:
@@ -48,11 +50,11 @@ and cd into that directory. Now issue the following command (we assume that you 
 cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ../CREXX && ninja && ctest --output-on-failure
 ```
 This will do a lot of things. In fact, if all goes well, you will have a built and tested cRexx system.
-```mermaid
-flowchart LR
-   source -- cmake --> build.ninja -- ninja --> executables -- ctest --> tests
-```
-## Explaining the build process
+<!-- ```mermaid -->
+<!-- flowchart LR -->
+<!--    source -- cmake -\-> build.ninja -- ninja -\-> executables -- ctest -\-> tests -->
+<!-- ``` -->
+### Explaining the build process
 Let's zoom in a little on what we did. The first step is to tell CMake to validate your system environment and generate a build script (and a test script) for the chosen build tool. Cmake will read the file CmakeLists.txt and validate that your system can do what it asks it to do. This can yield error messages, for example if the C compiler lacks certain functions or header files. (When that happens, open an [issue](https://github.com/adesutherland/CREXX/issues) and someone will have a look at it - or peruse [stack overflow](https://stackoverflow.com) which is what we probably also will do).
 
 After CMake has successfully validated the build environment, it will generate a build script (a Makefile in the case of Make and a build.ninja file in the case of Ninja). This is specified after the '-G' flag. The '-DCMAKE_BUILD_TYPE=Release' flag makes sure we do an optimized build, which means we specify an '-o3' flag to the C compiler, which then will spend some time optimizing the executable modules, which makes them run faster (they do!). The alternative is a 'debug' build which will yield slower executables, but with more debugging information in them.
@@ -61,15 +63,15 @@ The two ampersands (&&) mean we do the next part only if the previous step was s
 
 After this, the generated test suite is run with the 'ctest' command. This knows what to do, and will show you successes and failures. If what you checked out if git is not a released version, there is a small change that some test cases fail, but generally these should indicate success.
 
-## Use of Rexx to build cRexx
+### Use of Rexx to build cRexx
 Rexx code is used twice during the build process. The first time is in an early stage: as the Rexx VM 'machine code' instructions are generated from a file, a Rexx script needs to work on these to generate two C sources. (The Rexx engine for this needs to be in working order on the building system - this is one of the things CMake checks, and it can flag down the build if it cannot locate a working 'rexx' executable).
 
 The second time Rexx is used, it is already our working cRexx instance: the library of built-in functions is written in Rexx (and Rexx Assembler) and needs to be compiled (carefully observing the dependencies on other Rexx built-in functions) before it is added to the library and the cRexx executables.
 
-## What do we have after a successful build process
+### What do we have after a successful build process
 When all went well, we have a set of native executables for the platform we built cRexx on. These are
 
-Name | Fumction
+Name | Function
 -----|------------
 rxc  | cRexx compiler
 rxas | cRexx assembler
@@ -86,10 +88,10 @@ Another salient fact from the above table is that 'rxdb', the cRexx debugger, is
 
 The executables in the above table need to be on the PATH environment variable. These are to be found in the compiler, assembler, disassembler, debugger and cpacker directories of the crexx-build directory we created earlier. It is up to you to add all these separately to the PATH environment, or to just collect them all into one directory that is already on the PATH.
 
-# Running cRexx
+## Running cRexx
 All Rexx scripts you run with cRexx are compiled by 'rxc' into Rexx assembler code (.rxas) and then assembled into an .rxbin file, which contains the Rexx bytecode for execution by the Rexx Virtual Machine 'rxvm'. This rxvm executable takes care of linking separately compiled modules together and executing them, so one function can find another.
 
-## An easy test - Hello World
+### An easy test - Hello World
 Let's say you have a Rexx exec you would like to run. To not have any surprises, it is of the 'hello world' kind.
 We have a file called hello.rexx, containing:
 ```
@@ -107,10 +109,10 @@ rxas hello
 rxvm hello
 ```
 to see 'hello cRexx world!' on the console.
-```mermaid
-flowchart LR
-   hello.rexx -- rxc hello --> hello.rxas -- rxas hello --> hello.rxbin
-```
+<!-- ```mermaid -->
+<!-- flowchart LR -->
+<!--    hello.rexx -- rxc hello -\-> hello.rxas -- rxas hello -\-> hello.rxbin -->
+<!-- ``` -->
 
 
 It might be a good idea to make a shell script to execute these three programs in succession, and perhaps call it 'crexx'. But take into account that this really is a very simple case, in which no built-in functions are called. You can look into the generated rexx assembler (hello.rxas) file:
@@ -134,7 +136,7 @@ main() .locals=1 .expose=hello.main
 ```
 and you can see here that the compiler actually has generated a 'say' assembler instruction for the Rexx 'say' instruction. (Assembler became a whole lot easier with Rexx assembler.) But we did not yet call any function.
 
-## Using built-in functions
+### Using built-in functions
 Most Rexx programs use the extremely well designed built-in functions. Now with these functions written in Rexx, and not hidden in the compiler somewhere, we must tell it to import those from the library where we put them earlier during the build process. Let's say we want to add a display of the current weekday to our hello program. This will now be:
 ```
 /* rexx */
@@ -165,7 +167,7 @@ hello cRexx world!
 today is Saturday
 ```
 
-## Building a standalone executable
+### Building a standalone executable
 To end this short tour of building and running cRexx, we are taking that last example and will build a standalone executable out of it. If your neighbor, family member or sports club runs the same OS as you, they can now run your rexx program from a USB stick, without ever installing anything.
 
 For this, we need the next set of commands, expressed as a Rexx exec:
