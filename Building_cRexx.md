@@ -1,8 +1,8 @@
-# Building cRexx
+# Building the \crexx{} toolchain
 
 This paragraph aims to show all you need to know about how to build cRexx from scratch, and then run it. It will show what you need, what to do and when it is build, how to make working programs with it.
 
-### Requirements
+# Requirements
 Currently cRexx is known to build on Windows, macOS and Linux[^1]. You need one of those and:
 
 [^1]: There is a separate instruction for VM/370 (and later) mainframe operating systems.
@@ -14,26 +14,20 @@ CMake| build tool
 Rexx | used during build process (brexx, ooRexx, Regina will all do)
 C compiler | gcc, clang (install g++ as some C++ elements are used) 
 Bison | parser generator
-
-
-and either
-
-Tool | Function
------|-----
-Make| conventional build tool
+Make| conventional build tool __or__
 Ninja| fast build tool
 
-#### Platform specific info
+# Platform specific info
 On Linux and macOS, this instruction is identical. For macOS, Xcode batch tools need to be installed, which will provide you with git, make and the compiler. Brew will give easy access to regina-rexx[^2] and Ninja-build.
 
 [^2]: ooRexx and brexx will also work, one of those needs to be on the path.
 For Linux, you will need to install git (which will be there on most distributions), cmake and gcc or clang.
 
-On Windows, you will need a compatibility layer like [msys](https://www.msys2.org) - installing this has the additional advantage of easy access to git, gcc, cmake and the rest of the necessary tools. On more modern Windows, the WSL[^3}] and Ubuntu is not a bad choice.
+On Windows, you will need a compatibility layer like [msys](https://www.msys2.org) - installing this has the additional advantage of easy access to git, gcc, cmake and the rest of the necessary tools. On more modern Windows, the WSL[^3] and Ubuntu is not a bad choice.
 
 [^3]: WSL: Windows subsystem for Linux.
 
-### Process
+# Process
 Here it is assumed that all tools are installed and working, and available on your PATH environment variable.
 
 Choose or make a suitably named directory on your system to contain the source code. Note that the cRexx source is kept in a different directory on you system than where it is built in, or will run from. Now run this command:
@@ -48,14 +42,15 @@ mkdir crexx-build
 ```
 and cd into that directory. Now issue the following command (we assume that you installed ninja, otherwise subsitute 'make' for the two instances of 'ninja'):
 ```
-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ../CREXX && ninja && ctest --output-on-failure
+cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ../CREXX && ninja && ctest
 ```
 This will do a lot of things. In fact, if all goes well, you will have a built and tested cRexx system.
 <!-- ```mermaid -->
 <!-- flowchart LR -->
 <!--    source -- cmake -\-> build.ninja -- ninja -\-> executables -- ctest -\-> tests -->
 <!-- ``` -->
-### Explaining the build process
+
+# Explaining the build process
 Let's zoom in a little on what we did. The first step is to tell CMake to validate your system environment and generate a build script (and a test script) for the chosen build tool. Cmake will read the file CmakeLists.txt and validate that your system can do what it asks it to do. This can yield error messages, for example if the C compiler lacks certain functions or header files. (When that happens, open an [issue](https://github.com/adesutherland/CREXX/issues) and someone will have a look at it - or peruse [stack overflow](https://stackoverflow.com) which is what we probably also will do).
 
 After CMake has successfully validated the build environment, it will generate a build script (a Makefile in the case of Make and a build.ninja file in the case of Ninja). This is specified after the '-G' flag. The '-DCMAKE_BUILD_TYPE=Release' flag makes sure we do an optimized build, which means we specify an '-o3' flag to the C compiler, which then will spend some time optimizing the executable modules, which makes them run faster (they do!). The alternative is a 'debug' build which will yield slower executables, but with more debugging information in them.
@@ -64,12 +59,12 @@ The two ampersands (&&) mean we do the next part only if the previous step was s
 
 After this, the generated test suite is run with the 'ctest' command. This knows what to do, and will show you successes and failures. If what you checked out if git is not a released version, there is a small change that some test cases fail, but generally these should indicate success.
 
-### Use of Rexx to build cRexx
+# Use of Rexx to build cRexx
 Rexx code is used twice during the build process. The first time is in an early stage: as the Rexx VM 'machine code' instructions are generated from a file, a Rexx script needs to work on these to generate two C sources. (The Rexx engine for this needs to be in working order on the building system - this is one of the things CMake checks, and it can flag down the build if it cannot locate a working 'rexx' executable).
 
 The second time Rexx is used, it is already our working cRexx instance: the library of built-in functions is written in Rexx (and Rexx Assembler) and needs to be compiled (carefully observing the dependencies on other Rexx built-in functions) before it is added to the library and the cRexx executables.
 
-### What do we have after a successful build process
+# What do we have after a successful build process
 When all went well, we have a set of native executables for the platform we built cRexx on. These are
 
 Name | Function
