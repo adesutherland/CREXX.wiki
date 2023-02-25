@@ -99,7 +99,6 @@ We have a file called hello.rexx, containing:
 /* rexx */
 options levelb
 say 'hello cRexx world!'
-return 0
 ```
 When cRexx level 'C' (for 'Classic') is available, the 'options levelb' (on line 2) statement can be left out; for the moment, level B is all we have, and the compiler will refuse to compile without it.
 
@@ -110,6 +109,7 @@ rxas hello
 rxvm hello
 ```
 to see 'hello cRexx world!' on the console.
+
 <!-- ```mermaid -->
 <!-- flowchart LR -->
 <!--    hello.rexx -- rxc hello -\-> hello.rxas -- rxas hello -\-> hello.rxbin -->

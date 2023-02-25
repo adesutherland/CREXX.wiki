@@ -1,6 +1,6 @@
 # Building the \crexx{} toolchain
 
-This paragraph aims to show all you need to know about how to build cRexx from scratch, and then run it. It will show what you need, what to do and when it is build, how to make working programs with it.
+This paragraph aims to show what is needed to build cRexx from scratch. Not only the \crexx{} Virtual Machine will be built, but also the compiler, the assembler, and the \crexx{} packer, which enables building native executables on different instruction set architecture/operating system combinations.
 
 # Requirements
 Currently cRexx is known to build on Windows, macOS and Linux[^1]. You need one of those and:

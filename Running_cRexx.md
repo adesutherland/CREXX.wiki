@@ -65,7 +65,7 @@ The assembler runs unchanged, because it trusts the compiler to have checked if 
 ```
 rxas hello
 ```
-To run it, we can employ the 'rxvme' executable - this one is extended with linked-in versions of all the functions in the library:
+To run it, we can employ the ```rxvme``` executable - this one is extended with linked-in versions of all the functions in the library:
 ```
 rxvme hello
 ```
