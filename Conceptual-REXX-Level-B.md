@@ -95,22 +95,36 @@ Arguments can be pass by reference or pass by value
 
 By example:
 
-`ARG a1 = 0, a2 = .Int, a3 .ACLASS, a3 = .ACLASS(), ... = .STRING`
+`ARG a1 = 0, a2 = .int, expose a3 = .aclass, a4 = .aclass(), a5 = .string[]`
 
-- Arg 1 is an optional int (and 0 if not specified in the call)
-- Arg 2 is a mandatory int (pass by value)
-- Arg 3 is a mandatory ACLASS pass by reference (no "=")
-- Arg 4 is a optional ACLASS pass by value, value from the default factory if not specified in the call
-- "... =" means there are additional string pass by value arguments. Without the '=' they would be pass by reference
+- Arg a1 is an optional integer (and 0 if not specified in the call)
+- Arg a2 is a mandatory integer (pass by value)
+- Arg a3 is a mandatory class aclass pass by reference (no "=")
+- Arg a4 is a optional class aclass pass by value, value from the default factory if not specified in the call
+- Arg a5 is an array of strings and allows an arbitrary number of strings to be passed to the procedure
 
-PARSE ARG is more like Classic REXX (converts to strings), and using ARG() and "..." 
-allows a user to be bypass argument number checking  
+If the last argument is an array there is syntax candy for the caller, e.g.
 
-### Type promotion/safety
+    /* Returns the smallest integer */
+    min: procedure = .int
+      arg values = int[]
+      ...
+      return min
+
+This can be called like:
+
+    say min(10,30,22,1,4,-1)
+
+In this case cREXX automatically created the expected array for the procedure. 
+
+### Calling Convention
+In cRexx the caller passes the argument registers by reference. There is a register flag to indicate if a argument value has been given or if a default value should be used. The caller is responsible to any required register copies needed for "pass by value" registers that are changed by the procedure.  
+
+## Type promotion/safety
 REXX will automatically convert / promote variable types between Integer, Float
 and String - **this may cause a compile time or run time error (signal)**.
 
-### Constants
+## Constants
 Constants are symbols that are unassigned REXX variables, these are read-only and
 have a value equal to their name.
 
