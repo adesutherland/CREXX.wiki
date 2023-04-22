@@ -312,13 +312,42 @@ introspection.
 
 ### Arrays
 
-These look like STEMS but actually are a 1 based array with .0 as the array size.
+These look like STEMS but actually are (at their simplistic default) 1 based dynamic arrays, with .0 giving the array size.
 
-Designed to be simple and fast and cover many use cases.
+Designed to be simple and fast and cover many basic use cases.
 
-    ARRAY.0 = 2
-    ARRAY.1 = "Value"
-    ARRAY.2 = "Last Value"
+    array.1 = "Value"
+    array.2 = "Last Value"
+
+In this case
+
+    array.0 has value 2
+
+This usage implicitly declares the array as 1-dimensional, 1-base array, which dynamically grows, and has type string.
+
+A 2-dimensional array of type float could be implicitly declared with
+
+    array.1.1 = 0.0
+
+#### Alternative Syntax
+
+Square brackets
+
+
+#### Explicit Declaration
+
+Arrays can be explicitly declared 
+
+    array.10 = .int
+    
+
+#### Arrays are Objects
+
+
+
+    
+
+
 
 Declared by
 
@@ -333,6 +362,9 @@ Usage
     say array.101; /* ERROR - reading out of bounds will case a SIGNAL */
 
     array.1.0 = 3  /* Automatically adds dimensions - so dimension 2 has 3 elements (1.1), (1.2) and (1.3) */
+
+### Alternative Syntax
+
 
 ### The Classic STEM object
 
