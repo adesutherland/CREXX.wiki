@@ -331,40 +331,79 @@ A 2-dimensional array of type float could be implicitly declared with
 
 #### Alternative Syntax
 
-Square brackets
+Square brackets can be used e.g.
+ 
+    array[2] 
 
+or
+
+    array.2 
+
+are equivalent.
 
 #### Explicit Declaration
 
 Arrays can be explicitly declared 
 
-    array.10 = .int
-    
+    array = .int[10]            /* 1 Dimensional, 1 base, 10 elements */
+    array = .int[10,10]         /* 2 Dimensional, 1 base, 10x10 elements */
+    array = .int[0 to 10]       /* 1 Dimensional, 0 base, 11 elements */
+    array = .int[-2 to *]       /* 1 Dimensional, -2 base, dynamic growth (-2, -1, 0, 1, ...) */
+    array = .string[0 to 5, 4 to 10]  
 
 #### Arrays are Objects
 
+Arrays can be passed to functions
 
+```
+/* Array as an object */
+options levelb
+import rxfnsb
 
-    
+/* Array Returned */
+array = create()
+call print_elements array
 
+/* Array exposed (pass by ref) */
+call change array, "change line 2", 2
+call print_elements array
 
+/* Copy an array */
+array2 =  array
+call print_elements array
 
-Declared by
+return
 
-    arrayInstance. = "";             /* Array of Strings */
-    arrayInstance. = .STRING;        /* Array of Strings */
-    arrayInstance. = 0;              /* Array of Integers */
+print_elements: procedure
+  arg input = .string[]
+  say "Printing Array"
+  do i = 1 to input.
+    say i" =" input.i
+  end
+  return
 
-Usage
-   
-    array.0 = 10 /* [re]sizes */
-    array.100 = "Hey 100>10!"; /* Will grow the array automatically if need be */
-    say array.101; /* ERROR - reading out of bounds will case a SIGNAL */
+change: procedure = .void
+  arg expose input = .string[], line="changed line", record = 1
+  input.record = line
+  return
 
-    array.1.0 = 3  /* Automatically adds dimensions - so dimension 2 has 3 elements (1.1), (1.2) and (1.3) */
-
-### Alternative Syntax
-
+create: procedure = .string[]
+  x.1  = "Line 1"
+  x.2  = "Line 2"
+  return x
+```
+Outputs
+```
+Printing Array
+1 = Line 1
+2 = Line 2
+Printing Array
+1 = Line 1
+2 = change line 2
+Printing Array
+1 = Line 1
+2 = change line 2
+```
 
 ### The Classic STEM object
 
