@@ -95,27 +95,37 @@ Arguments can be pass by reference or pass by value
 
 By example:
 
-`ARG a1 = 0, a2 = .int, expose a3 = .aclass, a4 = .aclass(), a5 = .string[]`
+`ARG a1 = 0, a2 = .int, expose a3 = .aclass, ?a4 = .aclass, a5 = .string[]`
 
 - Arg a1 is an optional integer (and 0 if not specified in the call)
 - Arg a2 is a mandatory integer (pass by value)
-- Arg a3 is a mandatory class aclass pass by reference (no "=")
+- Arg a3 is a mandatory class aclass pass by reference
 - Arg a4 is a optional class aclass pass by value, value from the default factory if not specified in the call
-- Arg a5 is an array of strings and allows an arbitrary number of strings to be passed to the procedure
+- Arg a5 is an array of strings and is one way to allow an arbitrary number of strings to be passed to the procedure (see also Ellipsis later)
 
-If the last argument is an array there is syntax candy for the caller, e.g.
+### Ellipsis (...) and ARG Operators
 
-    /* Returns the smallest integer */
-    min: procedure = .int
-      arg values = int[]
-      ...
-      return min
+The last arguments declaration can be an ellipsis ('...'), this is used to show that 0 or more arguments can be provided. For example:
 
-This can be called like:
+`ARG a1 = 0, a2 = .int, ... = .string`
 
-    say min(10,30,22,1,4,-1)
+The '...' shows that an arbitrary number of .string arguments can be added to the end of the call.
 
-In this case cREXX automatically created the expected array for the procedure. 
+The ? operator exist to access & query arguments:
+
+- `?a1` returns true if the optional arg a1 was specified. 
+- `?a2` will always be true as a2 is not optional.
+
+Pseudo Array `arg` allows access to the '...' arguments. Also see the Arrays section.
+- `arg[1]` or `arg.1` gives the first argument. These can signal OUTOFRANGE
+- `arg[0]`, `arg[]`, `arg.0` or `arg.` return the number of '...' arguments
+- The type of this Pseudo is the type of the '...' argument
+
+The compatibility `arg()` operator is designed to provide some compatibility with classic REXX; by example:
+- `arg()` is equivalent to `arg.0` etc. Type Integer.
+- `arg(1)` is equivalent to `arg.1` etc. The type of this operator is the same as the '...' argument
+- `arg(4,E)`, `arg(4,"E")`, `arg(4,Exxx)`, `arg(4,"Exxx")` etc. all return 1 (true) if there were 4 or more '...' arguments given or 0 (false) otherwise. E is Exists.
+- Likewise `arg(4,'O')` etc. (O is Omitted) is equivalent to `~arg(4,'E')`.
 
 ### Calling Convention
 In cRexx the caller passes the argument registers by reference. There is a register flag to indicate if a argument value has been given or if a default value should be used. The caller is responsible to any required register copies needed for "pass by value" registers that are changed by the procedure.  
