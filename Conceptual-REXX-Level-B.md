@@ -117,13 +117,13 @@ The ? operator exist to access & query arguments:
 - `?a2` will always be true as a2 is not optional.
 
 Pseudo Array `arg` allows access to the '...' arguments. Also see the Arrays section.
-- `arg[1]` or `arg.1` gives the first argument. These can signal OUTOFRANGE
+- `arg[1]` or `arg.1` gives the first '...' argument. These can signal OUTOFRANGE
 - `arg[0]`, `arg[]`, `arg.0` or `arg.` return the number of '...' arguments
 - The type of this Pseudo is the type of the '...' argument
 
 The compatibility `arg()` operator is designed to provide some compatibility with classic REXX; by example:
 - `arg()` is equivalent to `arg.0` etc. Type Integer.
-- `arg(1)` is equivalent to `arg.1` etc. The type of this operator is the same as the '...' argument
+- `arg(1)` is equivalent to `arg.1` etc. The type of this operator is the same as the '...' argument and like `arg.1` can signal OUTOFRANGE
 - `arg(4,E)`, `arg(4,"E")`, `arg(4,Exxx)`, `arg(4,"Exxx")` etc. all return 1 (true) if there were 4 or more '...' arguments given or 0 (false) otherwise. E is Exists.
 - Likewise `arg(4,'O')` etc. (O is Omitted) is equivalent to `~arg(4,'E')`.
 
