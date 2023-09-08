@@ -130,14 +130,14 @@ By adhering to this logical flow, the algorithm aims to provide an efficient, op
 
 In both canonical decomposition and composition, the "composition buffer" essentially holds data from one starter code point up to the next starter code point. This is because, in Unicode normalization, combining characters interact only with the preceding base character (starter) and not with any characters that come before it. Therefore, once a new starter is encountered, the previous sequence is considered complete and can be flushed to the output.
 
-    - **Role of Starters**: In Unicode normalization, a "starter" is a character with a Canonical Combining Class (CCC) of zero. It serves as the base character upon which subsequent combining characters (non-starters) are layered.
+- **Role of Starters**: In Unicode normalization, a "starter" is a character with a Canonical Combining Class (CCC) of zero. It serves as the base character upon which subsequent combining characters (non-starters) are layered.
 
-    - **Buffer Segmentation**: The composition buffer is segmented into blocks, each starting with a starter code point and ending just before the next starter. This block of characters is the unit of composition or decomposition.
+- **Buffer Segmentation**: The composition buffer is segmented into blocks, each starting with a starter code point and ending just before the next starter. This block of characters is the unit of composition or decomposition.
 
-    - **Real-time Composition**: As each new code point is read and added to the buffer, the algorithm checks for possible compositions within the current block. If a composition is possible, it is executed immediately, and the buffer is updated.
+- **Real-time Composition**: As each new code point is read and added to the buffer, the algorithm checks for possible compositions within the current block. If a composition is possible, it is executed immediately, and the buffer is updated.
 
-    - **Buffer Flushing**: When a new starter is encountered, it signifies the end of the current block and the beginning of a new one. At this point, the algorithm flushes the composed or decomposed characters from the current block to the output string, making room for the next block in the buffer.
+- **Buffer Flushing**: When a new starter is encountered, it signifies the end of the current block and the beginning of a new one. At this point, the algorithm flushes the composed or decomposed characters from the current block to the output string, making room for the next block in the buffer.
 
-    - **Efficiency and Compliance**: This starter-to-starter approach allows the algorithm to operate efficiently without backtracking, while still adhering to the principles laid out in Sections 3.7 and 3.11 of the Unicode Standard.
+- **Efficiency and Compliance**: This starter-to-starter approach allows the algorithm to operate efficiently without backtracking, while still adhering to the principles laid out in Sections 3.7 and 3.11 of the Unicode Standard.
 
 By understanding and implementing this starter-to-starter segmentation in the composition buffer, the algorithm optimizes its operations, making it both efficient and compliant with the Unicode Standard.
