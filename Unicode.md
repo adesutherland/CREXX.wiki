@@ -2,7 +2,7 @@
 
 The REXX code serves as a code generator that outputs C code tailored for the re2c lexer generator. Its purpose is to create efficient Unicode processors. The REXX script reads the Unicode data file, processes various Unicode attributes like canonical combining classes, decompositions, and more, and then generates C code that incorporates these attributes into a series of character classes and conditions.
 
-## How It Works
+## NFD Normalizer
 
 ### Preprocessing Steps
 
@@ -73,3 +73,17 @@ The REXX code serves as a code generator that outputs C code tailored for the re
 - Utilizing re2c for generating the state machine ensures high efficiency in the normalization process.
 
 By automating the tedious task of writing lexer conditions and actions for Unicode normalization, this REXX script makes it easier to create an efficient and accurate NFD normalizer.
+
+## NFKD Normalizer: A Canonical vs. Compatibility Variant of NFD
+
+The NFKD (Normalization Form KD) normalizer is fundamentally similar to the NFD (Normalization Form D) normalizer in its algorithmic framework. Both are designed to decompose Unicode characters into their constituent parts for easier processing. However, the key difference lies in the types of decompositions they handle:
+
+### Canonical vs. Compatibility Decompositions
+
+- **NFD**: Focuses solely on Canonical Decompositions, adhering to the Unicode Standard, Section 3.7, "Decomposition."
+  
+- **NFKD**: Extends this to include Compatibility Decompositions, in line with the Unicode Standard, Section 3.7, "Decomposition."
+
+This distinction allows NFKD to handle a broader range of Unicode characters, including those that have compatibility mappings, making it more versatile for certain applications.
+
+By understanding this core difference, one can appreciate how NFKD serves as an extension of NFD, built on the same algorithmic foundation but designed to handle additional types of Unicode characters.
