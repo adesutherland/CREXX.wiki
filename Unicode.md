@@ -141,3 +141,19 @@ In both canonical decomposition and composition, the "composition buffer" essent
 - **Efficiency and Compliance**: This starter-to-starter approach allows the algorithm to operate efficiently without backtracking, while still adhering to the principles laid out in Sections 3.7 and 3.11 of the Unicode Standard.
 
 By understanding and implementing this starter-to-starter segmentation in the composition buffer, the algorithm optimizes its operations, making it both efficient and compliant with the Unicode Standard.
+
+### Short-Circuiting Options in Unicode Normalization
+
+1. **Between Starters**: 
+    - Pre-calculate entire sequences that start and end with a starter.
+    - This is efficient and adheres to the Unicode Standard Section 3.11.
+
+2. **Starter Followed by Non-Starters**:
+    - Calculate the immediate composition or decomposition up to the point where a new starter or non-starter is introduced.
+    - This aligns with Canonical Ordering in Section 3.11 of the Unicode Standard.
+
+3. **Individual Starters Mapping to Another Starter**:
+    - Directly replace individual starters that map to another starter.
+    - This is a straightforward application of Section 3.7 of the Unicode Standard.
+
+By implementing these short-circuiting strategies, the normalization algorithm can significantly improve its efficiency while maintaining compliance with the Unicode Standard.
