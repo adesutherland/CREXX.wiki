@@ -90,7 +90,7 @@ By understanding this core difference, one can appreciate how NFKD serves as an 
 
 ## NFC Normalizer
 ### Logical Overview
-#### Initialization and Preprocessing
+#### Processing Principles
 
 1. **Initialize State Machine**: Utilize re2c to generate a state machine tailored for Unicode normalization tasks, adhering to the principles of optimization and efficiency.
 
