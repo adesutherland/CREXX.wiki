@@ -1,5 +1,25 @@
 # Normalisation Algorithms
 
+The REXX code serves as a code generator that outputs C code tailored for the re2c lexer generator. The purpose is to create an efficient Unicode processors. The REXX script reads the Unicode data file, processes the various Unicode attributes like canonical combining classes, decompositions, and so on, and then generates C code that incorporates these attributes into a series of character classes and conditions.
+
+### How It Works:
+
+1. **Reading Unicode Data**: The REXX script reads the Unicode data file line by line, parsing each line into various fields like code point, name, canonical combining class, and decomposition type.
+
+2. **Special Handling for Hangul**: If the script encounters the start and end of the Hangul syllables, it algorithmically generates all Hangul syllables and their attributes.
+
+3. **Storing Attributes**: For each code point, the script stores its various attributes in REXX associative arrays (stem variables).
+
+4. **Recursive Decomposition**: The script also recursively processes the canonical and compatibility decompositions for each code point.
+
+5. **Character Classes**: The script generates C code for character classes that group characters by their canonical combining classes. These character classes are used in the re2c lexer to efficiently match sequences of characters based on their combining classes.
+
+6. **Decomposition Handling**: The script generates C code that handles different types of decompositions—canonical, compatibility, and complex cases. This is done by creating conditions in the re2c lexer that match these decompositions and replace them as needed.
+
+7. **Output to File**: All the generated C code is written to an output file, which can then be used with re2c to generate the final lexer code for NFD normalization.
+
+By doing this, the REXX script automates the tedious and error-prone task of writing lexer conditions and actions for Unicode normalization, making it easier to create an efficient and accurate NFD normalizer.
+
 ### Algorithm Description for NFD Normalization with Preprocessing
 
 #### Preprocessing
