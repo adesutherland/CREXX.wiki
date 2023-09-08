@@ -23,7 +23,7 @@
 - [REXX VM](Logical-REXX-VM)
 - [REXX Assembler Specification](REXX-Assembler-(RXAS))
 - [REXX Assembler Keyhole Optimiser "Covid-Rule-Optimiser"](RXAS-CovidOptimiser)
-- [Unicode] (Unicode)
+- [Unicode](Unicode)
 
 ## Physical
 - [Physical Home](Physical)
