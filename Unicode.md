@@ -87,3 +87,39 @@ The NFKD (Normalization Form KD) normalizer is fundamentally similar to the NFD 
 This distinction allows NFKD to handle a broader range of Unicode characters, including those that have compatibility mappings, making it more versatile for certain applications.
 
 By understanding this core difference, one can appreciate how NFKD serves as an extension of NFD, built on the same algorithmic foundation but designed to handle additional types of Unicode characters.
+
+## NFC Normalizer
+### Logical Overview
+#### Initialization and Preprocessing
+
+1. **Initialize State Machine**: Utilize re2c to generate a state machine tailored for Unicode normalization tasks, adhering to the principles of optimization and efficiency.
+
+2. **UTF-8 Encoding**: Ensure that the input string is encoded in UTF-8, prioritizing this encoding format for all text processing steps.
+
+3. **Compile-time Hardcoding**: Use REXX pre-processors to generate C code with hardcoded Unicode properties, thereby eliminating the need for runtime database lookups.
+
+#### Input Analysis and Decomposition
+
+4. **Read and Analyze Input**: Read the UTF-8 encoded input string and use the re2c-generated state machine to determine if it can be short-circuited or requires full decomposition.
+
+    - **Short-Circuit Cases**: Identify sequences that are already in their composed form or that can be transformed without full decomposition, and output them as-is or with minimal changes.
+    
+    - **Full Decomposition**: For other cases, proceed to decompose the string into its constituent code points. If multiple combining characters are present, sort them by their Canonical Combining Class (CCC) as per Section 3.7 of the Unicode Standard.
+
+#### Composition and Output Generation
+
+5. **Initialize Composition Buffer**: Create a dynamic buffer to hold code points as they are processed, aiming for possible composition.
+
+6. **Dynamic Composition and Buffer Management**: 
+
+    - Add decomposed code points to the buffer.
+    
+    - Continuously check for composition opportunities based on predefined rules, which are hardcoded via REXX pre-processors.
+    
+    - If a composition is possible, replace the relevant code points in the buffer with the composed code point.
+    
+    - Upon encountering a starter code point, flush the buffer to the output string, as it marks the end of a possible composition sequence.
+
+7. **Generate and Validate Output**: Construct the output string from the buffer, ensuring it is in a normalized form. Implement error handling mechanisms based on Section 3.11 of the Unicode Standard to ensure compliance and robustness.
+
+By adhering to this logical flow, the algorithm aims to provide an efficient, optimized, and Unicode Standard-compliant method for text normalization.
