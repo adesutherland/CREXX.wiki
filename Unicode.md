@@ -89,6 +89,24 @@ By doing this, the REXX script automates the tedious and error-prone task of wri
 
     - **Reference**: Unicode Standard, Section 3.11, "Normalization Forms"
 
+#### Error Handling and End of Input
+1. **Anything Else**: This section is designed to catch any characters that don't fit into the defined categories. If such a character is encountered, an error message is printed, and the program returns 1.
+2. **Invalid Stuff**: Similar to the above, but this is a catch-all for any invalid input. An error message is printed, and the program returns 1.
+3. **End of Input**: This section handles the end of the input stream. When the end is reached, the loop breaks.
+
+#### Handling Starters and Non-Starters
+4. **Starter**: This is a branch target for handling single codepoint starters (those with a Canonical Combining Class, or CCC, of 0). It writes out any queued code points and then writes out the single code point.
+5. **Single**: This is a branch target for handling single codepoint non-starters (those with a CCC not equal to 0). It adds the new element to a queue, sorting it by its CCC value. This is done to avoid the slow bubble sort unless absolutely necessary.
+
+#### Handling Complex Cases
+6. **Starter Then Non-Starter**: This is a branch target for handling code points that start with a starter and are followed by a non-starter. It writes out any queued code points and then writes out the single code point. After that, it copies multiple code points to the queue.
+7. **Complex**: This is a branch target for handling complex cases, such as code points before a starter, between starters, or following the last starter. It loops through multiple code points, checking their CCC values. If a starter is found, it writes out any queued code points and the starter. If a non-starter is found, it adds it to the queue, again sorted by its CCC value.
+
+#### Final Write-Out
+8. **Write Out Any Queued Code Points**: After all the looping and branching, any remaining queued code points are written out.
+
+This tail portion of the C code ensures that all types of Unicode code points are handled efficiently and correctly, minimizing the need for slow sorting algorithms.
+
 #### Performance Optimization
 
 - The use of `goto` labels and pre-computed arrays for code points, lengths, and CCCs is aimed at optimizing performance.
