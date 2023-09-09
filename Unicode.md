@@ -156,9 +156,13 @@ By understanding and implementing this starter-to-starter segmentation in the co
     - Directly replace individual starters that map to another starter.
     - This is a straightforward application of Section 3.7 of the Unicode Standard.
 
+4. **Non-Combinable Codepoints**: 
+    - Codepoints that never combine with others (avoiding a search).
+    - **Standard Reference**: Unicode Standard Annex #15, Unicode Normalization Forms, Section 1.1.
+
 By implementing these short-circuiting strategies, the normalization algorithm can significantly improve its efficiency while maintaining compliance with the Unicode Standard.
 
-### Logical Outline of the End-to-End NFC Algorithm
+### Logical Outline of the End-to-End NFC Algorithm with Short-Circuits
 
 #### Preprocessing Steps
 
@@ -166,6 +170,9 @@ By implementing these short-circuiting strategies, the normalization algorithm c
     - **Standard Reference**: Unicode Standard Annex #15, Unicode Normalization Forms, Section 1.2.
 
 2. **Canonical Composition Mapping**: Pre-calculate the canonical composition for each pair of Unicode characters that can be composed into a single character. Store these in another lookup table.
+    - **Standard Reference**: Unicode Standard Annex #15, Unicode Normalization Forms, Section 1.1.
+
+3. **Non-Combinable Codepoints**: Identify codepoints that never combine with others and store them in a separate lookup table.
     - **Standard Reference**: Unicode Standard Annex #15, Unicode Normalization Forms, Section 1.1.
 
 #### Algorithm Steps
@@ -177,28 +184,32 @@ By implementing these short-circuiting strategies, the normalization algorithm c
 2. **Input Loop**:
     - Loop through each Unicode character in the input string.
 
-3. **Immediate Composition Check (`goto starter_to_starter`)**:
+3. **Non-Combinable Check (`goto non_combinable`)**:
+    - If the character is in the non-combinable lookup table, directly add it to the output buffer without further checks.
+    - **Standard Reference**: Section 3.11.
+
+4. **Immediate Composition Check (`goto starter_to_starter`)**:
     - If the character starts and ends a composition sequence (both are starters), replace it with the composed character.
     - **Standard Reference**: Section 3.11.
 
-4. **Starter Followed by Non-Starter Check (`goto starter_then_non_starter`)**:
+5. **Starter Followed by Non-Starter Check (`goto starter_then_non_starter`)**:
     - If a starter is followed by one or more non-starters, calculate the immediate composition or decomposition.
     - **Standard Reference**: Section 3.11.
 
-5. **Individual Starter Mapping (`goto individual_starter`)**:
+6. **Individual Starter Mapping (`goto individual_starter`)**:
     - If an individual starter maps directly to another starter, replace it immediately.
     - **Standard Reference**: Section 3.7.
 
-6. **Composition Buffer (`goto composition_buffer`)**:
+7. **Composition Buffer (`goto composition_buffer`)**:
     - Add the character to the composition buffer. If it's a starter, attempt to compose the sequence in the buffer, then flush it to the output.
 
-7. **Output (`goto output`)**:
+8. **Output (`goto output`)**:
     - Write the composed or decomposed characters to the output buffer.
 
-8. **End of Input (`goto end_of_input`)**:
+9. **End of Input (`goto end_of_input`)**:
     - Once the end of the input is reached, flush any remaining characters in the composition buffer to the output.
 
-9. **Return Output**:
+10. **Return Output**:
     - Return the output buffer and its length.
 
-By following this logical outline, the NFC algorithm can efficiently normalize Unicode strings while adhering to the Unicode Standard.
+By incorporating these short-circuits, the NFC algorithm can normalize Unicode strings more efficiently while still adhering to the Unicode Standard.
