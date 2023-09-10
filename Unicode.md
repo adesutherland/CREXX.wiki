@@ -98,6 +98,22 @@ By understanding this core difference, one can appreciate how NFKD serves as an 
 
 3. **Compile-time Hardcoding**: Use REXX pre-processors to generate C code with hardcoded Unicode properties, thereby eliminating the need for runtime database lookups.
 
+### New Definitions not used in the Unicode Standard but required for this algorithm
+
+#### Inert Starter
+An Inert Starter is a Starter character that does not participate in any canonical composition to form a Primary Composite. In other words, it is a Starter character for which there exists no sequence `<Inert Starter, C>` or `<L, Inert Starter>` that can be replaced by a Primary Composite in the Canonical Composition Algorithm.
+
+#### Leftmost Inert Starter
+A Leftmost Inert Starter is a Starter character that does not participate in any canonical composition as the first character in a sequence to form a Primary Composite. In other words, it is a Starter character for which there exists no sequence `<Leftmost Inert Starter, C>` that can be replaced by a Primary Composite in the Canonical Composition Algorithm.
+
+#### Rightmost Inert Starter
+A Rightmost Inert Starter is a Starter character that does not participate in any canonical composition as the second character in a sequence to form a Primary Composite. In essence, it is a Starter character for which there exists no sequence `<L, Rightmost Inert Starter>` that can be replaced by a Primary Composite in the Canonical Composition Algorithm.
+
+#### Inert Non-Starter
+An Inert Non-Starter is a non-starter character (Canonical Combining Class > 0) that does not participate in any canonical composition as either the preceding or succeeding character in a composition pair. While non-starters are generally found to the right of the starter they combine with in the Canonical Composition Algorithm, an Inert Non-Starter will not combine with any starter or non-starter, regardless of its position relative to them.
+
+This definition clarifies the role of an Inert Non-Starter in the context of Unicode normalization, specifically within the Canonical Composition Algorithm.
+
 #### Input Analysis and Decomposition
 
 4. **Read and Analyze Input**: Read the UTF-8 encoded input string and use the re2c-generated state machine to determine if it can be short-circuited or requires full decomposition.
