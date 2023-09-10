@@ -156,25 +156,21 @@ In both canonical decomposition and composition, the "composition buffer" essent
 
 By understanding and implementing this starter-to-starter segmentation in the composition buffer, the algorithm optimizes its operations, making it both efficient and compliant with the Unicode Standard.
 
-### Short-Circuiting Options in Unicode Normalization
+### Optimization Strategies in Unicode Normalization
 
-1. **Between Starters**: 
-    - Pre-calculate entire sequences that start and end with a starter.
-    - This is efficient and adheres to the Unicode Standard Section 3.11.
+1. **Between Inert Starters**:
+    - Pre-calculate entire sequences that start and end with an inert starter. This ensures that the sequence between these inert starters can be directly replaced by its precomputed normalized form without further checks.
+    - Reference: Unicode Standard Section 3.11.
 
-2. **Starter Followed by Non-Starters**:
-    - Calculate the immediate composition or decomposition up to the point where a new starter or non-starter is introduced.
-    - This aligns with Canonical Ordering in Section 3.11 of the Unicode Standard.
+2. **Inert Starter Followed by Non-Starters**:
+    - For sequences beginning with an inert starter followed by non-starters, calculate the immediate composition or decomposition up to the point where a new starter or non-starter is introduced. This ensures that any subsequent characters will not affect the already normalized sequence.
+    - Reference: Canonical Ordering in Section 3.11 of the Unicode Standard.
 
-3. **Individual Starters Mapping to Another Starter**:
-    - Directly replace individual starters that map to another starter.
-    - This is a straightforward application of Section 3.7 of the Unicode Standard.
+3. **Inert Characters (Starters and Non-Starters)**:
+    - Directly process inert characters without any need for further checks or transformations. These characters do not participate in any canonical composition. For inert non-starters, it's essential to note that while they typically appear to the right of the starters they combine with, the normalization process should be prepared for any valid Unicode sequence.
+    - Reference: Unicode Standard Annex #15, Unicode Normalization Forms, Section 1.1.
 
-4. **Non-Combinable Codepoints**: 
-    - Codepoints that never combine with others (avoiding a search).
-    - **Standard Reference**: Unicode Standard Annex #15, Unicode Normalization Forms, Section 1.1.
-
-By implementing these short-circuiting strategies, the normalization algorithm can significantly improve its efficiency while maintaining compliance with the Unicode Standard.
+By implementing these optimization strategies, the normalization algorithm can significantly improve its efficiency while ensuring adherence to the Unicode Standard.
 
 ### Logical Outline of the End-to-End NFC Algorithm with Short-Circuits
 
