@@ -1,9 +1,24 @@
-The architecture describes cREXX in varying levels of detail. This includes these abstraction levels:
+# Architecture Direction
 
-- [Contextual Model](Contextual). Includes motivation, principles, constraints, and assumptions related to cREXX, and summarises and evaluates existing REXX implementations. It also summarises key technologies that cREXX will leverage.
+cREXX uses a toolchain architecture because explicit stages make the system
+easier to inspect, test, package, and evolve.
 
-- [Conceptual Model](Conceptual). Describes an overall cREXX architecture and the major building blocks. It defines and assigns capabilities and technologies to individual components, and makes a first pass at application build, deployment and support processes.
+At the vision level, the important ideas are:
 
-- [Logical Model](Logical). Defines the next level of detail; it details implementation considerations for the components. It also defines interfaces among components as well as external interfaces.
+- source code should have a clear route through compiler, assembler, linker,
+  and runtime stages
+- bytecode should remain inspectable enough to support diagnostics and tooling
+- libraries and tools should become more self-describing over time
+- host integration should be deliberate rather than a pile of special cases
+- implementation layers should be separable enough that one area can improve
+  without rewriting the whole project
 
-- [Physical Model](Physical). Defines the physical software specifications and files, build/deployment scripts, and the support knowledge base, etc.
+This wiki does not describe current file formats, opcodes, AST structures, or
+API details. Those are implementation facts and belong in the repository docs.
+
+## Current Technical References
+
+- [Architecture notes](https://github.com/adesutherland/CREXX/blob/develop/docs/ai-context/CREXX_ARCHITECTURE.md)
+- [Assembler notes](https://github.com/adesutherland/CREXX/blob/develop/docs/ai-context/RXAS_ASSEMBLER.md)
+- [Linker notes](https://github.com/adesutherland/CREXX/blob/develop/docs/ai-context/RXLINK_LINKER.md)
+- [Interpreter notes](https://github.com/adesutherland/CREXX/blob/develop/docs/ai-context/RXVM_INTERPRETER.md)

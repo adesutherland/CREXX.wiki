@@ -1,37 +1,24 @@
-# CREXX Architecture
+# cREXX Wiki
 
-- [Project Home](Home)
-- [Architecture Home](cREXX-Architecture)
+This wiki is for vision, direction, and history.
 
-## Contextual
-- [Contextual Home](Contextual)
+For current technical documentation, use:
 
-## Conceptual
-- [Conceptual Home](Conceptual)
-- [REXX built with REXX](Use-of-REXX-to-build-CREXX)  
-- [REXX Structure](Conceptual-REXX-Structure)
-- [Candidate REXX extensions](REXX-extensions)
-- [REXX Level B](Conceptual-REXX-Level-B)
+- [Release docs](https://adesutherland.github.io/CREXX/)
+- [Repository README](https://github.com/adesutherland/CREXX/blob/develop/README.md)
+- [Documentation map](https://github.com/adesutherland/CREXX/blob/develop/docs/DOCS_MAP.md)
 
-## Logical
-- [Logical Home](Logical)
-- [Grammar Specification](Logical-Grammar-Specification)  
-- [AST Specification](Logical-AST-Specification)  
-- [Classic REXX Standard](REXX-ANSI-Reference-Syntax)  
-- [Level B Grammar](Level-B-Grammar)
-- [Level C (Classic REXX) Grammar](Level-C-Grammar)
-- [REXX VM](Logical-REXX-VM)
-- [REXX Assembler Specification](REXX-Assembler-(RXAS))
-- [REXX Assembler Keyhole Optimiser "Covid-Rule-Optimiser"](RXAS-CovidOptimiser)
-- [Unicode](Unicode)
+## Vision
 
-## Physical
-- [Physical Home](Physical)
+- [Home](Home)
+- [Project Aims](Project-Aims)
+- [Project Context and Principles](Contextual)
+- [Language Direction](Conceptual)
+- [Architecture Direction](cREXX-Architecture)
+- [Self-Hosting Direction](Use-of-REXX-to-build-CREXX)
+- [Platform Heritage and Direction](VM370)
 
-### Phase 0 - POC Prototype
-- [Level "Proto-B"](Physical-Phase-0-Level-B)
+## History
 
-### Phase 1
-- [RE2C Lexer](https://re2c.org/)
-- [Lemon Parser](Lemon-Parser-Generator)
-- [Level C (Classic REXX)](Physical-Phase-1-Level-C)
+- [Historical Notes](Historical-Notes)
+- [Current Documentation](Current-Documentation)

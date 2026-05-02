@@ -1,40 +1,34 @@
-# Contextual Model
-_Includes motivation, principles, constraints, and assumptions related to cREXX, and summarises and evaluates existing REXX implementations. It also summarises key technologies that cREXX will leverage._
+# Project Context and Principles
 
-## Project Aims (Motivation)
+cREXX is shaped by three overlapping contexts:
 
-See [Project Aims](Project-Aims.md) for a descriptions for the overall vision of
-the project.
+- REXX as a language with a strong tradition of readability and practical
+  automation
+- modern implementation work around compilers, bytecode, tools, and portable
+  runtimes
+- the desire to keep the language extensible without turning it into something
+  unrecognisable
 
-## Project Phases
+## Why A New Implementation
 
-The following diagam details how cREXX is planned to be delivered in four phases.
+The project explores what REXX can become when implemented from the ground up
+with a modern toolchain and explicit intermediate forms. That gives the project
+room to improve portability, packaging, host integration, and implementation
+clarity while still respecting the language's original human-centred design.
 
-[[/images/project-phases.svg|Project Phases]]
+## Direction Of Travel
 
-- Phase 0's goal is to prove the approach and the project - a jumping off point. This is where we are now
+cREXX development is expected to keep moving in these directions:
 
-- Phase 1 will produce a clean Classic REXX implementation
+- a stronger as-built release documentation set
+- a practical Level B foundation for libraries and tools
+- a clearer path for classic REXX compatibility work
+- a richer hosted and embedded integration story
+- more library functionality implemented in REXX itself
+- eventual self-hosting where that genuinely simplifies the system
 
-- Phase 2 will produce a true REXX compiler
+## Documentation Boundary
 
-- Phase 3 will modernise REXX and create REXX-language toolkit infrastructure that will self-host much of cREXX
-
-## Principles
-
-1. To allow for multiple implementations of components, the interfaces between components will be fully specified.  
-
-## Constraints
-
-## Assumptions
-
-## Technology Usage
-
-## Existing REXX Implementations
-
-### ooREXX
-
-### Regina
-
-### bREXX
-
+This page describes direction. It intentionally avoids current syntax,
+instruction formats, build commands, and API contracts. Those details belong in
+the release documentation and source tree.

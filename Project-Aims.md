@@ -1,9 +1,39 @@
-The aim of this project is to have an up-to-date, high performance, very portable, business tool.
+# Project Aims
 
-The first phase of the project was to stabilise and improve the bREXX interpreter on VM/370, to make it usable for interested parties on a freely available historic IBM operating system. A sister project has done the same for the OS/VS2 3.8 (MVS) OS. These two projects are now cooperating in the cREXX effort.
+cREXX exists to explore and deliver a modern REXX implementation while keeping
+the spirit that made REXX useful:
 
-The second phase is what we call cREXX for the moment, which will be constructed from the ground up with a new lexer/parser, a new bytecode ‘assembler’ and interpreter (and runtime). Parsing and translation will not be clause-based like the current Rexx/370 but follow the modern tradition of upfront translation of a whole source program. Interpreters can have most C compatible runtimes as backend, but also have LLVM as a target, and will be explicitly 64 bit. IBM did not react to our requests to upgrade the compiler from the current 31-bit to 64-bit addressing. A good design of the Rexx assembler will open the door to a 64-bit compiler for the most relevant platforms. 
+> make programming easier than before
 
-With much faster execution on modern hardware the first deliverable CREXX will be a 'small CREXX’ kernel with most of the runtime written in Rexx, following the ANSO/ISO/INCITS document. Where necessary additional layers can be written in C or other languages. ooRexx is not in scope, although an Object Rexx in Rexx seems feasible.
+The project is grounded in REXX heritage, but it is not only a preservation
+exercise. It aims to make REXX practical on current systems, pleasant to extend,
+and capable of supporting both classic scripting workflows and newer typed,
+toolchain-oriented use cases.
 
-What *is* in scope is to have a revived Classic Rexx ARB (Architecture Review Board) decide on the extensions of Rexx that we all like, like USE ARG and extending the Classic Rexx language in other respects.
+## Direction
+
+cREXX aims to:
+
+- provide a clean compiler, assembler, linker, and virtual-machine toolchain
+- keep REXX readable, direct, and approachable
+- support modern implementation techniques without losing REXX character
+- make libraries and language services increasingly expressible in REXX itself
+- support both desktop development platforms and historically important REXX
+  environments where practical
+- keep implementation facts in the repository, where code and tests can keep
+  them honest
+
+## Principles
+
+- The implemented release is more important than an old plan.
+- The language should remain friendly to people reading the program.
+- Advanced implementation features should not make simple programs harder.
+- Portability matters.
+- Project history should remain available, but not masquerade as current
+  technical documentation.
+
+## Current Technical Reference
+
+For current facts, start with the
+[release documentation](https://adesutherland.github.io/CREXX/) and the
+[repository README](https://github.com/adesutherland/CREXX/blob/develop/README.md).

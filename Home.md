@@ -1,41 +1,45 @@
-# cREXX
+# cREXX Project Vision
 
-_WIKI Documentation - 16 Jan 2021_
+This wiki is the place for cREXX vision, direction, and project history.
 
-## REXX Language Implementation Architecture
+It is not the current technical reference. Current build instructions,
+language behaviour, tool options, VM internals, and API details live in the
+repository documentation and release site.
 
-Project to develop a modern ground up implementation of a REXX 
-interpreter and compiler, and experiments with language improvements.
-To implement REXX using the best language tools available 
-today, including the LLVM Compiler Infrastructure. These tools will 
-allow a REXX compiler to be produced supporting multiple backends 
-(including 64 bit architectures). 
+## Current Documentation
 
-One aspect of the project is to revisit the REXX language - what can be
-improved? And most importantly how can it be improved while keeping the
-essence of REXX:
+- [Release documentation](https://adesutherland.github.io/CREXX/)
+- [Repository README](https://github.com/adesutherland/CREXX/blob/develop/README.md)
+- [Documentation map](https://github.com/adesutherland/CREXX/blob/develop/docs/DOCS_MAP.md)
+- [Repository source](https://github.com/adesutherland/CREXX)
 
-> to make programming easier than before
+## What This Wiki Is For
 
-cREXX will be targeted to run on VM/370 (a nod to REXX's heritage)
-and it will also run on Linux, Windows, OSX, and z/Architecture.
+- the motivation for cREXX
+- the REXX heritage and principles behind the project
+- long-term language and platform direction
+- historical notes about how the project evolved
+- links to current documentation
 
-Please see our [project aims](Project-Aims).
+## What This Wiki Is Not For
 
-## Wiki Based Documentation
+- command syntax
+- build recipes
+- grammar details
+- VM or RXAS instruction details
+- current API contracts
+- implementation status claims
 
-This represents the latest thoughts, aims, architecture, designs and details; some of this may have been built, some things may have been built to older designs and some may just be a future wish. This is the place where we are developing the cREXX Architecture.
+Those topics move too quickly and are easy to get wrong outside the repository.
+Use the release documentation and the code tree for current facts.
 
-Key Links:
+## Wiki Contents
 
-- [cREXX Architecture](cREXX-Architecture "cREXX Architecture")
-- [Issues](https://github.com/adesutherland/CREXX/issues "cREXX Issues")
-- [Discussions](https://github.com/adesutherland/CREXX/discussions "cREXX Discussions")
-- [Project Kanban](https://github.com/adesutherland/CREXX/projects/1 "cREXX Kanban")
-- And of course the [Github Home](https://github.com/adesutherland/CREXX "cREXX Github Home")
-
-## Release Based Documentation
-
-This is the "As Built" documentation, specific to its release; the current version is available as a [website](https://adesutherland.github.io/CREXX/). 
-
-The documentation is stored in the code repository branch under the [/doc](https://github.com/adesutherland/CREXX/tree/develop/docs) directory as markdown files.
+- [Project Aims](Project-Aims)
+- [Project Context and Principles](Contextual)
+- [Language Direction](Conceptual)
+- [Architecture Direction](cREXX-Architecture)
+- [Self-Hosting Direction](Use-of-REXX-to-build-CREXX)
+- [Platform Heritage and Direction](VM370)
+- [Historical Notes](Historical-Notes)
+- [Current Documentation](Current-Documentation)

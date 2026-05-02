@@ -1,2 +1,1 @@
-
-_(c) Adrian Sutherland / cREXX Project 2021-24_
+Vision and history only. For current technical documentation, use the CREXX release docs.
